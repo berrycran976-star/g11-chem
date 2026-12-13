@@ -1,0 +1,2080 @@
+<!DOCTYPE html>
+<html lang="my" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 4: Electrolysis — Grade 11 Chemistry 3D Lab</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Three.js r128 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- Google Fonts: Plus Jakarta Sans, JetBrains Mono & Padauk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Padauk:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Padauk', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                        myanmar: ['Padauk', 'sans-serif']
+                    },
+                    colors: {
+                        abyss: {
+                            800: '#102638',
+                            900: '#0b1c2a',
+                            950: '#06111a'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', 'Padauk', sans-serif;
+            background-color: #06111a;
+            overflow-x: hidden;
+        }
+        .myanmar-text {
+            font-family: 'Padauk', 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.9;
+            letter-spacing: 0.01em;
+        }
+        .glass-panel {
+            background: rgba(11, 28, 42, 0.84);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(34, 211, 238, 0.22);
+        }
+        .cyan-box {
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.16), rgba(34, 211, 238, 0.05));
+            border-left: 4px solid #22d3ee;
+        }
+        .copper-box {
+            background: linear-gradient(135deg, rgba(234, 88, 12, 0.16), rgba(250, 204, 21, 0.06));
+            border-left: 4px solid #f97316;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #06111a; }
+        ::-webkit-scrollbar-thumb { background: #163752; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #06b6d4; }
+    </style>
+</head>
+<body class="bg-abyss-950 text-cyan-50 min-h-screen flex flex-col">
+
+    <!-- =========================================================
+         TOP NAVIGATION BAR
+         ========================================================= -->
+    <nav class="sticky top-0 z-50 bg-abyss-950/92 backdrop-blur-md border-b border-cyan-900/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 gap-2">
+                <!-- Left: Index & Chapter 3 -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <a href="index.html" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-abyss-900 hover:bg-cyan-900/50 border border-cyan-800/70 text-xs sm:text-sm font-medium text-cyan-300 transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"></path></svg>
+                        <span>မာတိကာ <span class="hidden md:inline text-cyan-400/70">(Index)</span></span>
+                    </a>
+                    <a href="chapter3.html" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-abyss-900 hover:bg-cyan-900/50 border border-cyan-800/60 text-xs font-medium text-orange-300 transition" title="Previous: Chapter 3">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                        <span>Ch 3: Redox</span>
+                    </a>
+                </div>
+
+                <!-- Center: Chapter Badge -->
+                <div class="hidden md:flex items-center gap-2 px-3 py-1 rounded-full bg-abyss-900 border border-cyan-800/60 text-xs font-mono text-cyan-300">
+                    <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                    <span>CHAPTER 04 / 08 • ELECTROLYSIS LAB</span>
+                </div>
+
+                <!-- Right: Next Chapter -->
+                <a href="chapter5.html" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-gradient-to-r from-cyan-600 to-orange-600 hover:from-cyan-500 hover:to-orange-500 text-xs sm:text-sm font-semibold text-white shadow-md shadow-cyan-600/25 transition shrink-0">
+                    <span>Chapter 5 <span class="hidden sm:inline">: Chemical Energetics</span></span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                </a>
+            </div>
+
+            <!-- Mobile Section Jump Bar -->
+            <div class="flex lg:hidden overflow-x-auto py-2 space-x-2 border-t border-cyan-900/60 text-xs">
+                <a href="#sec-4-1" class="px-3 py-1.5 rounded-lg bg-abyss-900 text-cyan-300 whitespace-nowrap border border-cyan-800/80">4.1 Electrolytes</a>
+                <a href="#sec-4-2" class="px-3 py-1.5 rounded-lg bg-abyss-900 text-orange-300 whitespace-nowrap border border-cyan-800/80">4.2 3D Cell & Discharge</a>
+                <a href="#sec-4-3" class="px-3 py-1.5 rounded-lg bg-abyss-900 text-cyan-200 whitespace-nowrap border border-cyan-800/80">4.3 Chemical Cell</a>
+                <a href="#sec-4-4" class="px-3 py-1.5 rounded-lg bg-abyss-900 text-amber-300 whitespace-nowrap border border-cyan-800/80">4.4 Faraday's Laws</a>
+                <a href="#sec-4-5" class="px-3 py-1.5 rounded-lg bg-abyss-900 text-orange-300 whitespace-nowrap border border-cyan-800/80">4.5 3D Electroplating</a>
+                <a href="#sec-quiz" class="px-3 py-1.5 rounded-lg bg-abyss-900 text-cyan-200 whitespace-nowrap border border-cyan-800/80">Quiz</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- =========================================================
+         HERO HEADER BANNER
+         ========================================================= -->
+    <header class="relative overflow-hidden border-b border-cyan-900/80 bg-gradient-to-b from-abyss-900 via-abyss-950 to-abyss-950 py-10 sm:py-14">
+        <div class="absolute -top-24 right-10 w-80 h-80 bg-cyan-500/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 left-10 w-80 h-80 bg-orange-600/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-wrap items-center gap-2.5 mb-4">
+                <span class="px-3 py-1 rounded-lg bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 font-mono text-xs font-bold uppercase tracking-wider">
+                    CHAPTER 04 / 08 • GRADE 11 CHEMISTRY
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-orange-500/15 border border-orange-400/35 text-orange-300 text-xs font-medium">
+                    ⚡ Electric Cyan & Copper 3D Lab
+                </span>
+                <span class="text-xs text-cyan-300/70">Myanmar New Curriculum</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+                Chapter 4: Electrolysis
+            </h1>
+            <h2 class="text-xl sm:text-2xl font-bold text-orange-400 mt-2 myanmar-text">
+                လျှပ်စစ်သုံး ဓာတ်ခွဲခြင်း
+            </h2>
+
+            <p class="mt-4 text-cyan-100/90 text-sm sm:text-base myanmar-text max-w-4xl">
+                လျှပ်စစ်စွမ်းအင်ကို အသုံးပြု၍ အိုင်းယွန်းဒြပ်ပေါင်း အရည်ပျော်များနှင့် ရေဖျော်ရည်များကို ဓာတုဗေဒနည်းအရ ခွဲထုတ်ခြင်း (<strong>Electrolysis</strong>)၊ ဓာတုစွမ်းအင်မှ လျှပ်စစ်ထုတ်လုပ်သော <strong>Chemical Cells</strong>၊ <strong>Faraday ၏ လျှပ်စစ်ဓာတ်ခွဲခြင်း နိယာမများ</strong>နှင့် လက်တွေ့အသုံးဝင်သော <strong>သတ္တုရည်စိမ်ခြင်း (Electroplating)</strong> တို့ကို 3D Simulations များဖြင့် လေ့လာကြပါမည်။
+            </p>
+
+            <!-- Learning Badges & Quick-Jump Buttons -->
+            <div class="mt-6 flex flex-wrap gap-2">
+                <a href="#sec-4-1" class="px-3.5 py-1.5 rounded-xl bg-abyss-900 hover:bg-cyan-900/60 border border-cyan-700/70 text-xs font-semibold text-cyan-300 transition">4.1 Electrolytes</a>
+                <a href="#sec-4-2" class="px-3.5 py-1.5 rounded-xl bg-abyss-900 hover:bg-orange-900/50 border border-orange-600/60 text-xs font-semibold text-orange-300 transition">4.2 Selective Discharge</a>
+                <a href="#sec-4-3" class="px-3.5 py-1.5 rounded-xl bg-abyss-900 hover:bg-cyan-900/60 border border-cyan-700/70 text-xs font-semibold text-cyan-300 transition">4.3 Chemical Cells</a>
+                <a href="#sec-4-4" class="px-3.5 py-1.5 rounded-xl bg-abyss-900 hover:bg-amber-900/50 border border-amber-500/60 text-xs font-semibold text-amber-300 transition">4.4 Faraday's Laws</a>
+                <a href="#sec-4-5" class="px-3.5 py-1.5 rounded-xl bg-abyss-900 hover:bg-orange-900/50 border border-orange-600/60 text-xs font-semibold text-orange-300 transition">4.5 Electroplating</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         MAIN LAYOUT: STICKY LEFT SIDEBAR + CONTENT STREAM
+         ========================================================= -->
+    <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-grow">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+            <!-- LEFT STICKY SIDEBAR (Desktop) -->
+            <aside class="hidden lg:block lg:col-span-3 sticky top-20 space-y-5">
+                <!-- Table of Contents -->
+                <div class="glass-panel rounded-2xl p-4 space-y-2">
+                    <div class="text-xs font-mono font-bold uppercase tracking-wider text-cyan-400 px-2 pb-1 border-b border-cyan-900/80">
+                        Chapter Contents
+                    </div>
+                    <nav id="toc-nav" class="flex flex-col space-y-1 text-xs">
+                        <a href="#sec-4-1" data-target="sec-4-1" class="toc-link px-3 py-2 rounded-xl text-cyan-100/80 hover:bg-cyan-900/40 hover:text-cyan-300 transition">
+                            4.1 Introducing Electrolysis
+                        </a>
+                        <a href="#sec-4-2" data-target="sec-4-2" class="toc-link px-3 py-2 rounded-xl text-cyan-100/80 hover:bg-cyan-900/40 hover:text-cyan-300 transition">
+                            4.2 Selective Discharge & 3D Cell
+                        </a>
+                        <a href="#sec-4-3" data-target="sec-4-3" class="toc-link px-3 py-2 rounded-xl text-cyan-100/80 hover:bg-cyan-900/40 hover:text-cyan-300 transition">
+                            4.3 Chemical / Galvanic Cells
+                        </a>
+                        <a href="#sec-4-4" data-target="sec-4-4" class="toc-link px-3 py-2 rounded-xl text-cyan-100/80 hover:bg-cyan-900/40 hover:text-cyan-300 transition">
+                            4.4 Faraday's Laws & Calculator
+                        </a>
+                        <a href="#sec-4-5" data-target="sec-4-5" class="toc-link px-3 py-2 rounded-xl text-cyan-100/80 hover:bg-cyan-900/40 hover:text-cyan-300 transition">
+                            4.5 3D Electroplating Studio
+                        </a>
+                        <a href="#sec-quiz" data-target="sec-quiz" class="toc-link px-3 py-2 rounded-xl text-cyan-100/80 hover:bg-cyan-900/40 hover:text-cyan-300 transition">
+                            ✓ Concept Check Quiz
+                        </a>
+                    </nav>
+                </div>
+
+                <!-- Formula & Constant Quick-Reference Card -->
+                <div class="glass-panel rounded-2xl p-4 border border-orange-500/35 space-y-3">
+                    <div class="flex items-center justify-between border-b border-cyan-900/80 pb-2">
+                        <span class="text-xs font-mono font-bold uppercase text-amber-400">⚡ Quick Formulas</span>
+                        <span class="text-[10px] font-mono text-cyan-300/70">Sec 4.4</span>
+                    </div>
+                    <div class="space-y-2.5 font-mono text-xs">
+                        <div class="p-2.5 rounded-xl bg-abyss-950 border border-cyan-900/80">
+                            <div class="text-cyan-300 font-bold">Q = I × t</div>
+                            <div class="text-[11px] text-cyan-100/70 mt-0.5">Coulombs (C) = Amps (A) × sec (s)</div>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-abyss-950 border border-orange-800/60">
+                            <div class="text-amber-300 font-bold">1 F = 96,500 C mol⁻¹</div>
+                            <div class="text-[11px] text-cyan-100/70 mt-0.5">Charge of 1 mole of electrons (e⁻)</div>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-abyss-950 border border-cyan-900/80">
+                            <div class="text-orange-300 font-bold">m = (Q × M) / (n × F)</div>
+                            <div class="text-[11px] text-cyan-100/70 mt-0.5">M = molar mass, n = e⁻ per ion</div>
+                        </div>
+                        <div class="p-2 rounded-xl bg-cyan-950/60 border border-cyan-700/50 text-[11px] text-cyan-200 text-center">
+                            <strong>PANIC:</strong> Positive Anode, Negative Is Cathode<br>
+                            <strong>AN OX • RED CAT</strong>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- RIGHT MAIN CONTENT COLUMN -->
+            <main class="lg:col-span-9 space-y-16">
+
+                <!-- =========================================================
+                     SECTION 4.1: INTRODUCING ELECTROLYSIS
+                     ========================================================= -->
+                <section id="sec-4-1" class="scroll-mt-24 space-y-6">
+                    <div class="flex items-center gap-3 border-b border-cyan-900 pb-3">
+                        <span class="w-10 h-10 rounded-xl bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 font-mono font-bold flex items-center justify-center">4.1</span>
+                        <div>
+                            <h2 class="text-2xl font-bold text-white">Introducing Electrolysis</h2>
+                            <p class="text-sm text-orange-300 myanmar-text">လျှပ်စစ်သုံးဓာတ်ခွဲခြင်း မိတ်ဆက်နှင့် လျှပ်စစ်လျှောက်ကူးပစ္စည်းများ</p>
+                        </div>
+                    </div>
+
+                    <!-- Metallic Conductors vs Electrolytes -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="glass-panel rounded-2xl p-5 space-y-2.5 border border-orange-500/30">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-mono font-bold text-orange-400">01. METALLIC CONDUCTORS</span>
+                                <span class="text-xs px-2 py-0.5 rounded bg-orange-500/15 text-orange-300">Physical Flow</span>
+                            </div>
+                            <h3 class="text-base font-bold text-white">သတ္တုလျှပ်ကူးပစ္စည်းများ (e.g., Cu, Al, Graphite)</h3>
+                            <ul class="text-xs sm:text-sm text-cyan-100/90 space-y-1.5 myanmar-text list-disc list-inside">
+                                <li><strong>Charge Carriers:</strong> လွတ်လပ်သော <strong>အီလက်ထရွန်များ (Delocalized Electrons)</strong> ရွေ့လျားခြင်းဖြင့် လျှပ်စစ်စီးသည်။</li>
+                                <li><strong>Chemical Change:</strong> လျှပ်စစ်စီးနေစဉ် ဓာတုပြောင်းလဲမှု <strong>လုံးဝမဖြစ်ပေါ်ပါ</strong>။</li>
+                                <li><strong>Temperature Effect:</strong> အပူချိန်မြင့်လာလျှင် လျှပ်စစ်စီးကူးနိုင်စွမ်း <strong>လျော့ကျသွားသည်</strong>။</li>
+                            </ul>
+                        </div>
+
+                        <div class="glass-panel rounded-2xl p-5 space-y-2.5 border border-cyan-500/35">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-mono font-bold text-cyan-400">02. ELECTROLYTES</span>
+                                <span class="text-xs px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300">Chemical Decomposition</span>
+                            </div>
+                            <h3 class="text-base font-bold text-white">လျှပ်လိုက်ရည်များ (Molten / Aqueous Ionic)</h3>
+                            <ul class="text-xs sm:text-sm text-cyan-100/90 space-y-1.5 myanmar-text list-disc list-inside">
+                                <li><strong>Charge Carriers:</strong> လွတ်လပ်စွာ ရွေ့လျားနိုင်သော <strong>အိုင်းယွန်းများ (Mobile Cations & Anions)</strong> ဖြင့် လျှပ်စစ်စီးသည်။</li>
+                                <li><strong>Chemical Change:</strong> လျှပ်စစ်စီးကူးစဉ် ဓာတုနည်းအရ <strong>ပြိုကွဲပျက်စီးခြင်း (Decomposition)</strong> ဖြစ်ပေါ်သည်။</li>
+                                <li><strong>Temperature Effect:</strong> အပူချိန်မြင့်လာလျှင် အိုင်းယွန်းရွေ့လျားမှု မြန်လာသဖြင့် လျှပ်စစ်စီးကူးမှု <strong>တိုးလာသည်</strong>။</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Strong, Weak & Non-Electrolytes -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="glass-panel rounded-2xl p-4 space-y-1.5">
+                            <span class="text-xs font-mono font-bold text-cyan-300">STRONG ELECTROLYTES</span>
+                            <h4 class="text-sm font-bold text-white">အားပြင်း လျှပ်လိုက်ရည်</h4>
+                            <p class="text-xs text-cyan-100/85 myanmar-text">
+                                ရေထဲတွင် <strong>၁၀၀% အပြည့်အဝ</strong> အိုင်းယွန်းကွဲထွက် (Completely ionised) သောကြောင့် လျှပ်စစ်အားကောင်းစွာ စီးသည်။ <br>
+                                <code class="text-amber-300 font-mono">H₂SO₄, HCl, NaOH, NaCl(aq)</code>
+                            </p>
+                        </div>
+
+                        <div class="glass-panel rounded-2xl p-4 space-y-1.5">
+                            <span class="text-xs font-mono font-bold text-amber-400">WEAK ELECTROLYTES</span>
+                            <h4 class="text-sm font-bold text-white">အားပျော့ လျှပ်လိုက်ရည်</h4>
+                            <p class="text-xs text-cyan-100/85 myanmar-text">
+                                ရေထဲတွင် <strong>တစ်စိတ်တစ်ပိုင်းသာ</strong> အိုင်းယွန်းကွဲထွက် (Partially ionised) သောကြောင့် လျှပ်စစ်အနည်းငယ်သာ စီးသည်။ <br>
+                                <code class="text-amber-300 font-mono">CH₃COOH, NH₄OH, H₂CO₃</code>
+                            </p>
+                        </div>
+
+                        <div class="glass-panel rounded-2xl p-4 space-y-1.5">
+                            <span class="text-xs font-mono font-bold text-orange-400">NON-ELECTROLYTES</span>
+                            <h4 class="text-sm font-bold text-white">လျှပ်စစ်မလိုက်ရည်များ</h4>
+                            <p class="text-xs text-cyan-100/85 myanmar-text">
+                                အိုင်းယွန်း လုံးဝမထွက်ဘဲ မော်လီကျူးအဖြစ်သာ တည်ရှိသဖြင့် လျှပ်စစ် <strong>လုံးဝမစီးပါ</strong>။ <br>
+                                <code class="text-amber-300 font-mono">Sugar, Ethanol, Distilled H₂O</code>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Arrhenius Theory & Electrode Roles (PANIC / AN OX / RED CAT) -->
+                    <div class="glass-panel rounded-2xl p-6 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="text-lg font-bold text-white">Arrhenius' Ionic Theory & Electrode Roles</h3>
+                            <span class="px-3 py-1 rounded-lg bg-amber-500/20 border border-amber-400/40 font-mono text-xs font-bold text-amber-300">
+                                PANIC • AN OX • RED CAT
+                            </span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-cyan-100/90 myanmar-text">
+                            <strong>Arrhenius ၏ အိုင်းယွန်းသီအိုရီ</strong> အရ လျှပ်လိုက်ရည်များသည် လျှပ်စစ်မလွှတ်မီကတည်းက အပေါင်းအိုင်းယွန်း (<strong>Cations</strong>) နှင့် အနုတ်အိုင်းယွန်း (<strong>Anions</strong>) များအဖြစ် ကွဲထွက်နေပြီး ဖြစ်သည်။ ဘက်ထရီနှင့် ဆက်သွယ်လိုက်သောအခါ-
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="copper-box p-4 rounded-xl space-y-1">
+                                <div class="font-mono text-xs font-bold text-orange-300">ANODE (+) — Positive Electrode</div>
+                                <div class="text-sm font-bold text-white">ဘက်ထရီ၏ အပေါင်းငုတ် (+) နှင့် ဆက်ထားသော လျှပ်ခေါင်း</div>
+                                <p class="text-xs text-cyan-100/85 myanmar-text">
+                                    • အနုတ်အိုင်းယွန်းများ (<strong>Anions</strong>) ကို ဆွဲငင်သည်။<br>
+                                    • <strong>AN OX:</strong> Anode တွင် အီလက်ထရွန်စွန့်လွှတ်သော <strong>Oxidation</strong> ဖြစ်ပေါ်သည်။
+                                </p>
+                            </div>
+
+                            <div class="cyan-box p-4 rounded-xl space-y-1">
+                                <div class="font-mono text-xs font-bold text-cyan-300">CATHODE (-) — Negative Electrode</div>
+                                <div class="text-sm font-bold text-white">ဘက်ထရီ၏ အနုတ်ငုတ် (-) နှင့် ဆက်ထားသော လျှပ်ခေါင်း</div>
+                                <p class="text-xs text-cyan-100/85 myanmar-text">
+                                    • အပေါင်းအိုင်းယွန်းများ (<strong>Cations</strong>) ကို ဆွဲငင်သည်။<br>
+                                    • <strong>RED CAT:</strong> Cathode တွင် အီလက်ထရွန်လက်ခံသော <strong>Reduction</strong> ဖြစ်ပေါ်သည်။
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- INTERACTIVE WIDGET: CONDUCTIVITY & ELECTROLYTE TESTER -->
+                        <div class="p-5 rounded-2xl bg-abyss-950 border border-cyan-500/35 space-y-4 shadow-xl mt-2">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div>
+                                    <span class="text-xs font-mono font-bold uppercase text-amber-400">Interactive Circuit Lab • Section 4.1</span>
+                                    <h4 class="text-base sm:text-lg font-bold text-white">Conductivity & Electrolyte Tester</h4>
+                                    <p class="text-xs text-cyan-200/80 myanmar-text">စမ်းသပ်လိုသော ပစ္စည်းကို ရွေးချယ်၍ မီးသီးအလင်းရောင်နှင့် အမှုန်ရွေ့လျားမှုကို ကြည့်ရှုပါ-</p>
+                                </div>
+
+                                <select id="cond-select" class="px-4 py-2.5 rounded-xl bg-abyss-900 border border-cyan-600 font-mono text-xs sm:text-sm text-white focus:outline-none focus:border-amber-400">
+                                    <option value="cu_wire">1. Copper Wire (Solid Metal)</option>
+                                    <option value="dist_water">2. Distilled Water (Pure H₂O)</option>
+                                    <option value="aq_nacl">3. Aqueous NaCl Solution</option>
+                                    <option value="dil_ch3cooh">4. Dilute Acetic Acid (CH₃COOH)</option>
+                                    <option value="molten_pbbr2">5. Molten Lead(II) Bromide (PbBr₂)</option>
+                                    <option value="sugar_sol">6. Aqueous Sugar Solution (C₁₂H₂₂O₁₁)</option>
+                                </select>
+                            </div>
+
+                            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+                                <!-- Live SVG Circuit with Light Bulb -->
+                                <div class="lg:col-span-6 bg-abyss-900/90 rounded-xl p-3 border border-cyan-900/80">
+                                    <svg id="cond-svg" viewBox="0 0 420 220" class="w-full h-auto">
+                                        <!-- Circuit Wires -->
+                                        <polyline points="90,55 45,55 45,155 140,155" fill="none" stroke="#38bdf8" stroke-width="3"/>
+                                        <polyline points="120,55 210,55 210,75" fill="none" stroke="#f97316" stroke-width="3"/>
+                                        <polyline points="235,88 345,88 345,155 280,155" fill="none" stroke="#f97316" stroke-width="3"/>
+
+                                        <!-- DC Battery Symbol -->
+                                        <line x1="90" y1="38" x2="90" y2="72" stroke="#38bdf8" stroke-width="3"/>
+                                        <line x1="102" y1="46" x2="102" y2="64" stroke="#f97316" stroke-width="5"/>
+                                        <line x1="112" y1="38" x2="112" y2="72" stroke="#38bdf8" stroke-width="3"/>
+                                        <line x1="122" y1="46" x2="122" y2="64" stroke="#f97316" stroke-width="5"/>
+                                        <text x="82" y="32" fill="#38bdf8" font-family="JetBrains Mono" font-size="11" font-weight="bold">-</text>
+                                        <text x="122" y="32" fill="#f97316" font-family="JetBrains Mono" font-size="11" font-weight="bold">+</text>
+
+                                        <!-- Light Bulb Glow & Glass -->
+                                        <circle id="bulb-glow" cx="222" cy="65" r="34" fill="#facc15" opacity="0.75"/>
+                                        <circle id="bulb-glass" cx="222" cy="65" r="18" fill="#fef08a" stroke="#eab308" stroke-width="2"/>
+                                        <path d="M 215 78 L 218 62 L 222 68 L 226 62 L 229 78" fill="none" stroke="#b45309" stroke-width="2"/>
+                                        <rect x="214" y="81" width="16" height="10" rx="2" fill="#64748b"/>
+                                        <text id="bulb-label" x="222" y="24" fill="#fde047" font-family="JetBrains Mono" font-size="11" font-weight="bold" text-anchor="middle">BRIGHT GLOW</text>
+
+                                        <!-- Test Beaker / Sample Chamber -->
+                                        <rect x="125" y="115" width="170" height="88" rx="8" fill="#0c2438" stroke="#22d3ee" stroke-width="2"/>
+                                        <!-- Electrodes inside beaker -->
+                                        <rect x="140" y="105" width="10" height="75" rx="2" fill="#94a3b8"/>
+                                        <rect x="270" y="105" width="10" height="75" rx="2" fill="#94a3b8"/>
+                                        <!-- Sample Particles Group -->
+                                        <g id="cond-particles"></g>
+                                    </svg>
+                                </div>
+
+                                <!-- Readout Explanation -->
+                                <div id="cond-info" class="lg:col-span-6 space-y-3">
+                                    <!-- Filled by JS -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =========================================================
+                     SECTION 4.2: ELECTROLYTIC PROCESS & SELECTIVE DISCHARGE
+                     ========================================================= -->
+                <section id="sec-4-2" class="scroll-mt-24 space-y-6">
+                    <div class="flex items-center gap-3 border-b border-cyan-900 pb-3">
+                        <span class="w-10 h-10 rounded-xl bg-orange-500/20 border border-orange-400/40 text-orange-300 font-mono font-bold flex items-center justify-center">4.2</span>
+                        <div>
+                            <h2 class="text-2xl font-bold text-white">Electrolytic Process & Selective Discharge of Ions</h2>
+                            <p class="text-sm text-cyan-300 myanmar-text">လျှပ်စစ်ဓာတ်ခွဲခြင်း ဖြစ်စဉ်နှင့် အိုင်းယွန်းရွေးချယ်ထွက်ရှိမှု အချက် (၃) ချက်</p>
+                        </div>
+                    </div>
+
+                    <!-- Molten vs Aqueous Explanation -->
+                    <div class="glass-panel rounded-2xl p-6 space-y-4">
+                        <p class="text-xs sm:text-sm text-cyan-100/90 myanmar-text">
+                            <strong>1. Molten Electrolytes (အရည်ပျော် လျှပ်လိုက်ရည်များ):</strong> ဥပမာ- အရည်ပျော်နေသော $\text{NaCl}(l)$ တွင် $\text{Na}^+$ နှင့် $\text{Cl}^-$ နှစ်မျိုးသာ ရှိသောကြောင့် ရွေးချယ်စရာမလိုဘဲ Cathode တွင် $\text{Na}$ သတ္တုနှင့် Anode တွင် $\text{Cl}_2$ ဓာတ်ငွေ့တို့ တိုက်ရိုက်ထွက်ရှိပါသည်။<br>
+                            <strong>2. Aqueous Electrolytes (ရေဖျော်ရည်များ):</strong> ရေမှ ကိုယ်ပိုင်အိုင်းယွန်းများဖြစ်သော $\text{H}^+$ နှင့် $\text{OH}^-$ တို့ပါ အတူရောနှောနေသဖြင့် လျှပ်ခေါင်းတစ်ခုစီတွင် အိုင်းယွန်းနှစ်မျိုး အပြိုင်ရောက်ရှိလာပါသည်။ ထိုအခါ <strong>အောက်ပါ အချက် (၃) ချက်</strong> ပေါ်မူတည်၍ တစ်မျိုးကိုသာ ရွေးချယ်ဓာတ်ပြယ်စေ (<strong>Selective Discharge</strong>) ပါသည်-
+                        </p>
+
+                        <!-- 3 Factors Cards -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+                            <div class="p-4 rounded-xl bg-abyss-900/95 border border-cyan-700/70 space-y-1.5 myanmar-text">
+                                <span class="font-mono text-xs font-bold text-cyan-400">FACTOR 01</span>
+                                <h4 class="font-bold text-white">Position in ECS (လျှပ်စစ်ဓာတုစဉ်တန်း)</h4>
+                                <p class="text-cyan-100/85">
+                                    ECS စဉ်တန်းတွင် <strong>အောက်ဘက်ပိုကျသော အိုင်းယွန်း</strong> သည် အီလက်ထရွန် အပေးအယူ ပိုလွယ်သဖြင့် ဦးစားပေး ထွက်ရှိသည်။
+                                </p>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-abyss-900/95 border border-amber-600/70 space-y-1.5 myanmar-text">
+                                <span class="font-mono text-xs font-bold text-amber-400">FACTOR 02</span>
+                                <h4 class="font-bold text-white">Concentration of Ions (ပြင်းအား)</h4>
+                                <p class="text-cyan-100/85">
+                                    Halide အိုင်းယွန်း ($\text{Cl}^-, \text{Br}^-, \text{I}^-$) များ၏ ပြင်းအားအလွန်များပါက (Brine) $\text{OH}^-$ အစား ၎င်းတို့က ဦးစားပေး ထွက်ရှိသည်။
+                                </p>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-abyss-900/95 border border-orange-600/70 space-y-1.5 myanmar-text">
+                                <span class="font-mono text-xs font-bold text-orange-400">FACTOR 03</span>
+                                <h4 class="font-bold text-white">Nature of Electrodes (လျှပ်ခေါင်း အမျိုးအစား)</h4>
+                                <p class="text-cyan-100/85">
+                                    Active Electrode (ဥပမာ- $\text{CuSO}_4$ ပျော်ရည်တွင် $\text{Cu}$ Anode) သုံးပါက Anion များ မထွက်ဘဲ ကြေးနီ Anode ကိုယ်တိုင် အရည်ပျော်ဝင်သွားသည်။
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Dual-Column Electrochemical Series (ECS) Chart -->
+                        <div class="p-5 rounded-2xl bg-abyss-950 border border-cyan-800/80 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <span class="text-xs font-mono font-bold text-cyan-400">INTERACTIVE ECS REFERENCE</span>
+                                    <h4 class="text-base font-bold text-white">Electrochemical Series (Ease of Discharge Chart)</h4>
+                                </div>
+                                <span class="text-xs text-amber-300 font-mono">Click any ion to inspect discharge rule</span>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <!-- Cations Column -->
+                                <div class="p-3.5 rounded-xl bg-abyss-900 border border-cyan-900 space-y-2">
+                                    <div class="flex justify-between text-xs font-bold text-cyan-300 border-b border-cyan-900 pb-1.5">
+                                        <span>CATIONS (At Cathode -)</span>
+                                        <span>↓ Easier to Discharge</span>
+                                    </div>
+                                    <div id="ecs-cations" class="flex flex-wrap gap-1.5 font-mono text-xs">
+                                        <!-- Filled by JS -->
+                                    </div>
+                                </div>
+
+                                <!-- Anions Column -->
+                                <div class="p-3.5 rounded-xl bg-abyss-900 border border-orange-900/70 space-y-2">
+                                    <div class="flex justify-between text-xs font-bold text-orange-300 border-b border-orange-900/70 pb-1.5">
+                                        <span>ANIONS (At Anode +)</span>
+                                        <span>↓ Easier to Discharge</span>
+                                    </div>
+                                    <div id="ecs-anions" class="flex flex-wrap gap-1.5 font-mono text-xs">
+                                        <!-- Filled by JS -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="ecs-detail-banner" class="cyan-box p-3 rounded-xl text-xs sm:text-sm text-cyan-100 myanmar-text">
+                                💡 <strong>Tip:</strong> အိုင်းယွန်းတစ်ခုခုကို နှိပ်ကြည့်ပါ။ ECS စဉ်တန်း အောက်ဆုံးရှိ $\text{Au}^{3+}, \text{Ag}^+, \text{Cu}^{2+}$ နှင့် $\text{OH}^-$ တို့သည် အလွယ်ကူဆုံး ဓာတ်ပြယ်ထွက်ရှိကြပါသည်။
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- THREE.JS 3D ELECTROLYTIC CELL & SELECTIVE DISCHARGE SIMULATOR -->
+                    <div class="glass-panel rounded-2xl overflow-hidden border border-cyan-400/40 shadow-2xl">
+                        <div class="bg-abyss-900/95 px-6 py-4 border-b border-cyan-900 flex flex-col gap-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <span class="text-xs font-mono uppercase tracking-wider text-amber-400 font-bold">Interactive 3D Lab 01 • Section 4.2</span>
+                                    <h3 class="text-lg font-bold text-white">3D Electrolytic Cell & Selective Discharge Simulator</h3>
+                                </div>
+
+                                <!-- Power Switch & Current Slider -->
+                                <div class="flex items-center gap-3">
+                                    <button onclick="toggleCellPower()" id="btn-cell-power" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-teal-500 text-abyss-950 font-mono text-xs font-extrabold shadow-lg shadow-cyan-500/25 transition">
+                                        ⚡ POWER: ON
+                                    </button>
+                                    <div class="flex items-center gap-2 bg-abyss-950 px-3 py-1.5 rounded-xl border border-cyan-800">
+                                        <span class="text-[11px] font-mono text-cyan-300">Current:</span>
+                                        <input id="cell-current-slider" type="range" min="1" max="5" value="3" class="w-16 sm:w-20 accent-amber-400">
+                                        <span id="cell-current-val" class="font-mono text-xs font-bold text-amber-300">3.0 A</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 5 Core Textbook Case Buttons -->
+                            <div class="flex flex-wrap gap-1.5">
+                                <button onclick="selectCellCase('molten_nacl')" id="case-btn-molten_nacl" class="cell-case-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-cyan-600 to-orange-600 text-white shadow transition">
+                                    1. Molten NaCl (Graphite)
+                                </button>
+                                <button onclick="selectCellCase('dil_nacl')" id="case-btn-dil_nacl" class="cell-case-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-abyss-950 hover:bg-cyan-900/50 text-cyan-200 border border-cyan-800 transition">
+                                    2. Dilute NaCl (Pt)
+                                </button>
+                                <button onclick="selectCellCase('conc_nacl')" id="case-btn-conc_nacl" class="cell-case-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-abyss-950 hover:bg-cyan-900/50 text-cyan-200 border border-cyan-800 transition">
+                                    3. Conc. NaCl / Brine (Pt)
+                                </button>
+                                <button onclick="selectCellCase('cuso4_pt')" id="case-btn-cuso4_pt" class="cell-case-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-abyss-950 hover:bg-cyan-900/50 text-cyan-200 border border-cyan-800 transition">
+                                    4. Aq. CuSO₄ (Inert Pt)
+                                </button>
+                                <button onclick="selectCellCase('cuso4_cu')" id="case-btn-cuso4_cu" class="cell-case-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-abyss-950 hover:bg-cyan-900/50 text-cyan-200 border border-cyan-800 transition">
+                                    5. Aq. CuSO₄ (Active Cu)
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12">
+                            <!-- 3D Viewport -->
+                            <div class="lg:col-span-7 relative bg-abyss-950 min-h-[390px] sm:min-h-[450px] flex flex-col">
+                                <div id="cell-3d-canvas" class="w-full h-full flex-grow cursor-grab active:cursor-grabbing"></div>
+
+                                <!-- Floating Top Legend -->
+                                <div id="cell-3d-legend" class="absolute top-3 left-3 right-3 flex flex-wrap gap-2 pointer-events-none text-xs"></div>
+
+                                <!-- Floating Bottom Observation Caption -->
+                                <div id="cell-3d-obs" class="absolute bottom-3 left-3 right-3 px-4 py-2.5 rounded-xl bg-abyss-900/95 border border-cyan-700/70 text-xs text-cyan-100 backdrop-blur-sm myanmar-text"></div>
+                            </div>
+
+                            <!-- Half-Equations & Overall Equation Readout Panel -->
+                            <div class="lg:col-span-5 p-5 sm:p-6 bg-abyss-900/65 border-t lg:border-t-0 lg:border-l border-cyan-900 flex flex-col justify-between space-y-4">
+                                <div class="space-y-3.5">
+                                    <div class="text-xs font-mono uppercase text-cyan-300/80">Ions Present in Electrolyte</div>
+                                    <div id="cell-ions-present" class="p-2.5 rounded-xl bg-abyss-950 border border-cyan-800 font-mono text-xs text-amber-300 font-semibold"></div>
+
+                                    <!-- Cathode (-) Half-Reaction -->
+                                    <div class="cyan-box p-3.5 rounded-xl space-y-1">
+                                        <div class="flex justify-between text-xs font-bold text-cyan-300">
+                                            <span>Cathode (-) • Reduction</span>
+                                            <span id="cell-cathode-prod" class="text-white">Na(l)</span>
+                                        </div>
+                                        <div id="cell-cathode-eq" class="font-mono text-xs sm:text-sm text-white font-bold"></div>
+                                        <div id="cell-cathode-note" class="text-xs text-cyan-100/85 myanmar-text"></div>
+                                    </div>
+
+                                    <!-- Anode (+) Half-Reaction -->
+                                    <div class="copper-box p-3.5 rounded-xl space-y-1">
+                                        <div class="flex justify-between text-xs font-bold text-orange-300">
+                                            <span>Anode (+) • Oxidation</span>
+                                            <span id="cell-anode-prod" class="text-white">Cl₂(g)</span>
+                                        </div>
+                                        <div id="cell-anode-eq" class="font-mono text-xs sm:text-sm text-white font-bold"></div>
+                                        <div id="cell-anode-note" class="text-xs text-orange-100/85 myanmar-text"></div>
+                                    </div>
+
+                                    <!-- Overall Equation -->
+                                    <div>
+                                        <div class="text-xs font-mono uppercase text-cyan-300/75 mb-1">Overall Cell Reaction</div>
+                                        <div id="cell-overall-eq" class="p-3 rounded-xl bg-abyss-950 border border-amber-500/40 font-mono text-xs sm:text-sm font-bold text-amber-300 text-center"></div>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center justify-between pt-2 border-t border-cyan-900">
+                                    <button onclick="resetCell3DProgress()" class="px-3 py-1.5 rounded-lg bg-abyss-950 hover:bg-cyan-900/50 border border-cyan-800 text-xs text-cyan-300 font-mono">
+                                        ↺ Reset Solution State
+                                    </button>
+                                    <span class="text-[11px] text-cyan-300/65">Drag to orbit 3D cell</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hofmann's Voltameter SVG Diagram -->
+                    <div class="glass-panel rounded-2xl p-6 overflow-x-auto">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                            <div>
+                                <h3 class="text-base sm:text-lg font-bold text-white">Hofmann's Voltameter — Electrolysis of Acidified Water</h3>
+                                <p class="text-xs text-cyan-200/85 myanmar-text">
+                                    ဆာလဖျူရစ်အက်ဆစ် အနည်းငယ်ရောထားသော ရေ ($\text{H}_2\text{O} + \text{dil. H}_2\text{SO}_4$) ကို လျှပ်စစ်ဓာတ်ခွဲသောအခါ Cathode တွင် <strong>$\text{H}_2$ (2 volumes)</strong> နှင့် Anode တွင် <strong>$\text{O}_2$ (1 volume)</strong> တိကျစွာ ထွက်ရှိပုံ-
+                                </p>
+                            </div>
+                            <span class="px-3 py-1 rounded-lg bg-cyan-900/70 border border-cyan-600 font-mono text-xs font-bold text-cyan-300 shrink-0">
+                                Volume Ratio H₂ : O₂ = 2 : 1
+                            </span>
+                        </div>
+
+                        <svg viewBox="0 0 760 250" class="w-full min-w-[640px] h-auto">
+                            <!-- Left Tube (Cathode - Hydrogen 2 Vol) -->
+                            <rect x="130" y="25" width="44" height="175" rx="6" fill="#0b1c2a" stroke="#22d3ee" stroke-width="2"/>
+                            <!-- Gas space in Left Tube (larger: 70px) -->
+                            <rect x="132" y="27" width="40" height="72" rx="4" fill="#164e63" opacity="0.65"/>
+                            <!-- Water level in Left Tube -->
+                            <rect x="132" y="99" width="40" height="99" fill="#0284c7" opacity="0.5"/>
+                            <text x="152" y="58" fill="#67e8f9" font-family="JetBrains Mono" font-size="12" font-weight="bold" text-anchor="middle">H₂ Gas</text>
+                            <text x="152" y="75" fill="#fde047" font-family="JetBrains Mono" font-size="11" font-weight="bold" text-anchor="middle">2 Vols</text>
+
+                            <!-- Center Reservoir Tube -->
+                            <rect x="260" y="15" width="36" height="185" rx="6" fill="#0b1c2a" stroke="#38bdf8" stroke-width="2"/>
+                            <ellipse cx="278" cy="20" rx="26" ry="12" fill="#0284c7" stroke="#38bdf8" stroke-width="2"/>
+                            <rect x="262" y="25" width="32" height="173" fill="#0284c7" opacity="0.5"/>
+
+                            <!-- Right Tube (Anode - Oxygen 1 Vol) -->
+                            <rect x="385" y="25" width="44" height="175" rx="6" fill="#0b1c2a" stroke="#f97316" stroke-width="2"/>
+                            <!-- Gas space in Right Tube (half of left: 36px) -->
+                            <rect x="387" y="27" width="40" height="36" rx="4" fill="#7c2d12" opacity="0.65"/>
+                            <!-- Water level in Right Tube -->
+                            <rect x="387" y="63" width="40" height="135" fill="#0284c7" opacity="0.5"/>
+                            <text x="407" y="48" fill="#fdba74" font-family="JetBrains Mono" font-size="11" font-weight="bold" text-anchor="middle">O₂ (1 Vol)</text>
+
+                            <!-- Bottom Connecting Bridge -->
+                            <rect x="130" y="185" width="299" height="16" rx="6" fill="#0284c7" stroke="#38bdf8" stroke-width="2"/>
+
+                            <!-- Platinum Electrodes & Wires -->
+                            <rect x="148" y="155" width="8" height="32" fill="#e2e8f0"/>
+                            <line x1="152" y1="187" x2="152" y2="225" stroke="#22d3ee" stroke-width="3"/>
+                            <line x1="152" y1="225" x2="255" y2="225" stroke="#22d3ee" stroke-width="3"/>
+
+                            <rect x="403" y="155" width="8" height="32" fill="#e2e8f0"/>
+                            <line x1="407" y1="187" x2="407" y2="225" stroke="#f97316" stroke-width="3"/>
+                            <line x1="407" y1="225" x2="305" y2="225" stroke="#f97316" stroke-width="3"/>
+
+                            <!-- DC Supply Label -->
+                            <rect x="255" y="212" width="50" height="24" rx="6" fill="#102638" stroke="#facc15" stroke-width="1.5"/>
+                            <text x="280" y="228" fill="#fde047" font-family="JetBrains Mono" font-size="11" font-weight="bold" text-anchor="middle">- DC +</text>
+
+                            <!-- Right-side Half-Equation Callout Box -->
+                            <rect x="465" y="30" width="275" height="185" rx="12" fill="#0b1c2a" stroke="#164e63" stroke-width="1.5"/>
+                            <text x="480" y="55" fill="#22d3ee" font-family="JetBrains Mono" font-size="11" font-weight="bold">CATHODE (-) Reduction:</text>
+                            <text x="480" y="75" fill="#ffffff" font-family="JetBrains Mono" font-size="11">4H⁺(aq) + 4e⁻ → 2H₂(g)</text>
+                            <text x="480" y="105" fill="#fb923c" font-family="JetBrains Mono" font-size="11" font-weight="bold">ANODE (+) Oxidation:</text>
+                            <text x="480" y="125" fill="#ffffff" font-family="JetBrains Mono" font-size="11">4OH⁻(aq) → O₂(g) + 2H₂O(l) + 4e⁻</text>
+                            <line x1="480" y1="142" x2="725" y2="142" stroke="#1e3a5f" stroke-width="1"/>
+                            <text x="480" y="163" fill="#fde047" font-family="JetBrains Mono" font-size="11" font-weight="bold">OVERALL EQUATION:</text>
+                            <text x="480" y="183" fill="#fde047" font-family="JetBrains Mono" font-size="11.5" font-weight="bold">2H₂O(l) → 2H₂(g) + O₂(g)</text>
+                        </svg>
+                    </div>
+                </section>
+
+                <!-- =========================================================
+                     SECTION 4.3: CHEMICAL CELL / GALVANIC CELL
+                     ========================================================= -->
+                <section id="sec-4-3" class="scroll-mt-24 space-y-6">
+                    <div class="flex items-center gap-3 border-b border-cyan-900 pb-3">
+                        <span class="w-10 h-10 rounded-xl bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 font-mono font-bold flex items-center justify-center">4.3</span>
+                        <div>
+                            <h2 class="text-2xl font-bold text-white">Chemical Cell (Galvanic / Voltaic Cell)</h2>
+                            <p class="text-sm text-orange-300 myanmar-text">ဓာတုစွမ်းအင်မှ လျှပ်စစ်စွမ်းအင် ထုတ်လုပ်သော ဓာတုဆဲလ်</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel rounded-2xl p-6 space-y-5">
+                        <p class="text-xs sm:text-sm text-cyan-100/90 myanmar-text">
+                            <strong>Chemical Cell (ဓာတုဆဲလ်)</strong> ဆိုသည်မှာ သဘာဝအလျောက် ဖြစ်ပေါ်သော Redox ဓာတ်ပြုမှုမှ <strong>ဓာတုစွမ်းအင် (Chemical Energy) ကို လျှပ်စစ်စွမ်းအင် (Electrical Energy)</strong> အဖြစ် ပြောင်းလဲထုတ်လုပ်ပေးသော ကိရိယာ ဖြစ်ပါသည်။ ဥပမာ- <strong>Simple Voltaic Cell</strong> သို့မဟုတ် <strong>Daniell Cell</strong> တွင် ဓာတ်ပြုနိုင်စွမ်း မတူညီသော သတ္တုနှစ်မျိုး ($\text{Zn}$ နှင့် $\text{Cu}$) ကို အသုံးပြုပါသည်-
+                        </p>
+
+                        <!-- Polarity Reversal Alert Box -->
+                        <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-orange-950/80 via-abyss-900 to-cyan-950/80 border border-amber-400/50 space-y-3">
+                            <div class="flex items-center gap-2 text-amber-300 font-mono text-xs font-extrabold uppercase">
+                                <span>⚠️ CRITICAL EXAM ALERT: ELECTRODE POLARITY REVERSAL</span>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                                    <thead>
+                                        <tr class="border-b border-cyan-800 text-cyan-300 font-mono">
+                                            <th class="py-2 pr-3">Feature</th>
+                                            <th class="py-2 px-3">Electrolytic Cell (လျှပ်စစ်ဓာတ်ခွဲဆဲလ်)</th>
+                                            <th class="py-2 pl-3">Chemical Cell (ဓာတုဆဲလ် / ဘက်ထရီ)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-cyan-900/60 myanmar-text">
+                                        <tr>
+                                            <td class="py-2 pr-3 font-semibold text-white">Energy Conversion</td>
+                                            <td class="py-2 px-3 text-cyan-200">Electrical → Chemical (Non-spontaneous)</td>
+                                            <td class="py-2 pl-3 text-orange-200">Chemical → Electrical (Spontaneous)</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-2 pr-3 font-semibold text-white">Anode (Oxidation)</td>
+                                            <td class="py-2 px-3 font-mono font-bold text-orange-400">POSITIVE (+) Electrode</td>
+                                            <td class="py-2 pl-3 font-mono font-bold text-cyan-400">NEGATIVE (-) Electrode (More reactive metal, Zn)</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-2 pr-3 font-semibold text-white">Cathode (Reduction)</td>
+                                            <td class="py-2 px-3 font-mono font-bold text-cyan-400">NEGATIVE (-) Electrode</td>
+                                            <td class="py-2 pl-3 font-mono font-bold text-orange-400">POSITIVE (+) Electrode (Less reactive metal, Cu)</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-2 pr-3 font-semibold text-white">Electron Flow</td>
+                                            <td class="py-2 px-3 text-cyan-100">From Battery (-) to Cathode, Anode to Battery (+)</td>
+                                            <td class="py-2 pl-3 text-cyan-100">From Reactive Anode (-) to Less Reactive Cathode (+)</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- INTERACTIVE WIDGET: METAL PAIR VOLTAGE PREDICTOR -->
+                        <div class="p-5 rounded-2xl bg-abyss-950 border border-orange-500/35 space-y-4 shadow-xl">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div>
+                                    <span class="text-xs font-mono font-bold uppercase text-orange-400">Interactive Tool • Section 4.3</span>
+                                    <h3 class="text-base sm:text-lg font-bold text-white">Chemical Cell Metal-Pair Voltage Predictor</h3>
+                                    <p class="text-xs text-cyan-200/80 myanmar-text">သတ္တု (၂) မျိုးကို ရွေးချယ်၍ မည်သည့်သတ္တုက Negative Anode ဖြစ်ပြီး ဗို့အားမည်မျှထွက်မည်ကို ကြည့်ပါ-</p>
+                                </div>
+
+                                <div class="flex items-center gap-2 font-mono text-xs sm:text-sm">
+                                    <select id="metal-a-select" class="px-3 py-2 rounded-xl bg-abyss-900 border border-cyan-600 text-white">
+                                        <option value="Mg">Mg (Magnesium)</option>
+                                        <option value="Zn" selected>Zn (Zinc)</option>
+                                        <option value="Fe">Fe (Iron)</option>
+                                        <option value="Pb">Pb (Lead)</option>
+                                        <option value="Cu">Cu (Copper)</option>
+                                        <option value="Ag">Ag (Silver)</option>
+                                    </select>
+                                    <span class="text-amber-400 font-bold">vs</span>
+                                    <select id="metal-b-select" class="px-3 py-2 rounded-xl bg-abyss-900 border border-orange-500 text-white">
+                                        <option value="Mg">Mg (Magnesium)</option>
+                                        <option value="Zn">Zn (Zinc)</option>
+                                        <option value="Fe">Fe (Iron)</option>
+                                        <option value="Pb">Pb (Lead)</option>
+                                        <option value="Cu" selected>Cu (Copper)</option>
+                                        <option value="Ag">Ag (Silver)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div id="metal-pair-output" class="p-4 rounded-xl bg-abyss-900/95 border border-cyan-800/80 space-y-3">
+                                <!-- Filled by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =========================================================
+                     SECTION 4.4: FARADAY'S LAWS OF ELECTROLYSIS
+                     ========================================================= -->
+                <section id="sec-4-4" class="scroll-mt-24 space-y-6">
+                    <div class="flex items-center gap-3 border-b border-cyan-900 pb-3">
+                        <span class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-300 font-mono font-bold flex items-center justify-center">4.4</span>
+                        <div>
+                            <h2 class="text-2xl font-bold text-white">Faraday's Laws of Electrolysis</h2>
+                            <p class="text-sm text-orange-300 myanmar-text">ဖာရာဒေး၏ လျှပ်စစ်ဓာတ်ခွဲခြင်း နိယာမ (၂) ရပ်နှင့် တွက်ချက်နည်းများ</p>
+                        </div>
+                    </div>
+
+                    <!-- First & Second Law Cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="glass-panel rounded-2xl p-5 space-y-2.5 border border-cyan-500/35">
+                            <span class="text-xs font-mono font-bold text-cyan-400">FARADAY'S FIRST LAW</span>
+                            <h3 class="text-base font-bold text-white">ပထမ နိယာမ ($m \propto Q$)</h3>
+                            <p class="text-xs sm:text-sm text-cyan-100/90 myanmar-text">
+                                လျှပ်စစ်ဓာတ်ခွဲရာတွင် လျှပ်ခေါင်းများ၌ ထွက်ပေါ်စုပုံလာသော ဒြပ်စင်၏ ဒြပ်ထု ($m$) သည် ဖြတ်သန်းစီးဆင်းသွားသော လျှပ်စစ်ပမာဏ ($Q = I \times t$) နှင့် <strong>တိုက်ရိုက်အချိုးကျသည်</strong>။<br>
+                                <span class="text-amber-300 font-mono">1 Faraday (1 F) = 96,500 C mol⁻¹</span> (အီလက်ထရွန် ၁ မိုးလ်၏ လျှပ်စစ်ပမာဏ)
+                            </p>
+                        </div>
+
+                        <div class="glass-panel rounded-2xl p-5 space-y-2.5 border border-orange-500/35">
+                            <span class="text-xs font-mono font-bold text-orange-400">FARADAY'S SECOND LAW</span>
+                            <h3 class="text-base font-bold text-white">ဒုတိယ နိယာမ (Cells in Series)</h3>
+                            <p class="text-xs sm:text-sm text-cyan-100/90 myanmar-text">
+                                တူညီသော လျှပ်စစ်ပမာဏ ($Q$) ကို တန်းဆက် (In Series) ဆက်ထားသော မတူညီသည့် လျှပ်လိုက်ရည်များအတွင်း ဖြတ်သန်းစေသောအခါ ထွက်ရှိလာသော ဒြပ်ထုများသည် ၎င်းတို့၏ <strong>Chemical Equivalents ($M/n$)</strong> နှင့် တိုက်ရိုက်အချိုးကျသည်။
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- SVG Diagram: Faraday's Second Law (Series Cells) -->
+                    <div class="glass-panel rounded-2xl p-6 overflow-x-auto">
+                        <h3 class="text-base font-bold text-white mb-1">Faraday's Second Law — Electrolytic Cells Connected in Series (1 Faraday = 96,500 C)</h3>
+                        <p class="text-xs text-cyan-200/80 myanmar-text mb-4">
+                            တူညီသော <strong>1 Faraday ($1\text{ mol } e^-$)</strong> ဖြတ်သန်းသွားသောအခါ $\text{Ag}^+$ မှ <strong>1 mol Ag</strong>၊ $\text{Cu}^{2+}$ မှ <strong>0.5 mol Cu</strong> နှင့် $\text{Al}^{3+}$ မှ <strong>1/3 mol Al</strong> အသီးသီး ထွက်ရှိပုံ-
+                        </p>
+
+                        <svg viewBox="0 0 760 205" class="w-full min-w-[640px] h-auto">
+                            <!-- Series Wire Across Top -->
+                            <line x1="40" y1="30" x2="140" y2="30" stroke="#22d3ee" stroke-width="3"/>
+                            <line x1="210" y1="30" x2="345" y2="30" stroke="#facc15" stroke-width="3"/>
+                            <line x1="415" y1="30" x2="550" y2="30" stroke="#facc15" stroke-width="3"/>
+                            <line x1="620" y1="30" x2="720" y2="30" stroke="#f97316" stroke-width="3"/>
+
+                            <!-- Cell 1: AgNO3 -->
+                            <rect x="95" y="55" width="160" height="125" rx="10" fill="#0b1c2a" stroke="#22d3ee" stroke-width="2"/>
+                            <rect x="100" y="80" width="150" height="95" rx="6" fill="#0e7490" opacity="0.35"/>
+                            <rect x="135" y="30" width="8" height="95" fill="#cbd5e1"/>
+                            <rect x="205" y="30" width="8" height="95" fill="#cbd5e1"/>
+                            <text x="175" y="140" fill="#ffffff" font-family="JetBrains Mono" font-size="12" font-weight="bold" text-anchor="middle">AgNO₃ (Ag⁺)</text>
+                            <text x="175" y="160" fill="#67e8f9" font-family="JetBrains Mono" font-size="11" font-weight="bold" text-anchor="middle">1 mol Ag (108 g)</text>
+
+                            <!-- Cell 2: CuSO4 -->
+                            <rect x="300" y="55" width="160" height="125" rx="10" fill="#0b1c2a" stroke="#38bdf8" stroke-width="2"/>
+                            <rect x="305" y="80" width="150" height="95" rx="6" fill="#0284c7" opacity="0.45"/>
+                            <rect x="340" y="30" width="8" height="95" fill="#ea580c"/>
+                            <rect x="410" y="30" width="8" height="95" fill="#ea580c"/>
+                            <text x="380" y="140" fill="#ffffff" font-family="JetBrains Mono" font-size="12" font-weight="bold" text-anchor="middle">CuSO₄ (Cu²⁺)</text>
+                            <text x="380" y="160" fill="#fde047" font-family="JetBrains Mono" font-size="11" font-weight="bold" text-anchor="middle">½ mol Cu (31.75 g)</text>
+
+                            <!-- Cell 3: AlCl3 -->
+                            <rect x="505" y="55" width="160" height="125" rx="10" fill="#0b1c2a" stroke="#f97316" stroke-width="2"/>
+                            <rect x="510" y="80" width="150" height="95" rx="6" fill="#7c2d12" opacity="0.35"/>
+                            <rect x="545" y="30" width="8" height="95" fill="#94a3b8"/>
+                            <rect x="615" y="30" width="8" height="95" fill="#94a3b8"/>
+                            <text x="585" y="140" fill="#ffffff" font-family="JetBrains Mono" font-size="12" font-weight="bold" text-anchor="middle">AlCl₃ (Al³⁺)</text>
+                            <text x="585" y="160" fill="#fdba74" font-family="JetBrains Mono" font-size="11" font-weight="bold" text-anchor="middle">⅓ mol Al (9.0 g)</text>
+                        </svg>
+                    </div>
+
+                    <!-- INTERACTIVE WIDGET: FARADAY'S LAW CALCULATOR & WORKED EXAMPLE SOLVER -->
+                    <div class="glass-panel rounded-2xl p-6 border border-amber-400/40 space-y-5 shadow-xl">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-cyan-900 pb-3">
+                            <div>
+                                <span class="text-xs font-mono font-bold uppercase text-amber-400">Interactive Solver • Section 4.4</span>
+                                <h3 class="text-lg font-bold text-white">Faraday's Law Calculator & Unit-Factor Step Solver</h3>
+                            </div>
+                            <span class="font-mono text-xs px-3 py-1 rounded-lg bg-abyss-950 border border-cyan-800 text-cyan-300">
+                                1 F = 96,500 C • STP Gas = 22.4 dm³ mol⁻¹
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                            <div>
+                                <label class="block text-xs font-mono text-cyan-300 mb-1">1. Ion / Half-Reaction</label>
+                                <select id="faraday-ion" class="w-full px-3 py-2.5 rounded-xl bg-abyss-950 border border-cyan-700 font-mono text-xs text-white">
+                                    <option value="Ag">Ag⁺ + e⁻ → Ag (M=108, n=1)</option>
+                                    <option value="Cu" selected>Cu²⁺ + 2e⁻ → Cu (M=63.5, n=2)</option>
+                                    <option value="Al">Al³⁺ + 3e⁻ → Al (M=27, n=3)</option>
+                                    <option value="H2">2H⁺ + 2e⁻ → H₂(g) (M=2, n=2)</option>
+                                    <option value="O2">4OH⁻ → O₂(g) + 2H₂O + 4e⁻ (M=32, n=4)</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-mono text-cyan-300 mb-1">2. Current, I (Amperes)</label>
+                                <input id="faraday-current" type="number" step="0.1" min="0.1" value="2.5" class="w-full px-3 py-2.5 rounded-xl bg-abyss-950 border border-cyan-700 font-mono text-sm text-white">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-mono text-cyan-300 mb-1">3. Time Duration, t</label>
+                                <input id="faraday-time" type="number" step="1" min="1" value="30" class="w-full px-3 py-2.5 rounded-xl bg-abyss-950 border border-cyan-700 font-mono text-sm text-white">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-mono text-cyan-300 mb-1">4. Time Unit</label>
+                                <select id="faraday-unit" class="w-full px-3 py-2.5 rounded-xl bg-abyss-950 border border-cyan-700 font-mono text-sm text-white">
+                                    <option value="min" selected>Minutes (min)</option>
+                                    <option value="sec">Seconds (s)</option>
+                                    <option value="hr">Hours (hr)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Step-by-Step Unit Factor Output -->
+                        <div id="faraday-output" class="p-4 sm:p-5 rounded-2xl bg-abyss-950 border border-cyan-800/90 space-y-3">
+                            <!-- Filled dynamically by JS -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =========================================================
+                     SECTION 4.5: ELECTROPLATING & 3D STUDIO
+                     ========================================================= -->
+                <section id="sec-4-5" class="scroll-mt-24 space-y-6">
+                    <div class="flex items-center gap-3 border-b border-cyan-900 pb-3">
+                        <span class="w-10 h-10 rounded-xl bg-orange-500/20 border border-orange-400/40 text-orange-300 font-mono font-bold flex items-center justify-center">4.5</span>
+                        <div>
+                            <h2 class="text-2xl font-bold text-white">Electroplating (သတ္တုရည်စိမ်ခြင်း)</h2>
+                            <p class="text-sm text-cyan-300 myanmar-text">သတ္တုပစ္စည်းတစ်ခုပေါ်တွင် အခြားသတ္တုပါးလွှာတစ်ထပ် ဖုံးအုပ်ခြင်း</p>
+                        </div>
+                    </div>
+
+                    <!-- Golden Rules of Electroplating -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="glass-panel rounded-2xl p-4 space-y-1.5 border border-cyan-500/35">
+                            <span class="text-xs font-mono font-bold text-cyan-400">RULE 01 • CATHODE (-)</span>
+                            <h4 class="text-sm font-bold text-white">Object to be Plated (ဇွန်း/လက်ဝတ်ရတနာ)</h4>
+                            <p class="text-xs text-cyan-100/85 myanmar-text">
+                                သတ္တုရည်စိမ်လိုသော ပစ္စည်း (ဥပမာ- သံမဏိဇွန်း) ကို သန့်စင်အောင်ဆေးကြောပြီး <strong>Cathode (-)</strong> အဖြစ် ဆက်သွယ်ရမည်။
+                            </p>
+                        </div>
+
+                        <div class="glass-panel rounded-2xl p-4 space-y-1.5 border border-orange-500/35">
+                            <span class="text-xs font-mono font-bold text-orange-400">RULE 02 • ANODE (+)</span>
+                            <h4 class="text-sm font-bold text-white">Pure Plating Metal (သတ္တုစင်ပြား)</h4>
+                            <p class="text-xs text-cyan-100/85 myanmar-text">
+                                ဖုံးအုပ်လိုသော သတ္တုစင်ပြား (ဥပမာ- Pure $\text{Ag}$, $\text{Cu}$, သို့မဟုတ် $\text{Au}$) ကို <strong>Anode (+)</strong> အဖြစ် ဆက်သွယ်ရမည်။
+                            </p>
+                        </div>
+
+                        <div class="glass-panel rounded-2xl p-4 space-y-1.5 border border-amber-500/35">
+                            <span class="text-xs font-mono font-bold text-amber-400">RULE 03 • ELECTROLYTE</span>
+                            <h4 class="text-sm font-bold text-white">Salt Solution of Plating Metal</h4>
+                            <p class="text-xs text-cyan-100/85 myanmar-text">
+                                ထိုသတ္တု၏ အိုင်းယွန်းပါဝင်သော ပျော်ရည် (ဥပမာ- $\text{AgNO}_3(aq)$ သို့မဟုတ် $\text{CuSO}_4(aq)$) ကို အသုံးပြုရမည်။
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- THREE.JS 3D ELECTROPLATING STUDIO (INTERACTIVE 3D LAB 2) -->
+                    <div class="glass-panel rounded-2xl overflow-hidden border border-orange-400/40 shadow-2xl">
+                        <div class="bg-abyss-900/95 px-6 py-4 border-b border-cyan-900 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <span class="text-xs font-mono uppercase tracking-wider text-orange-400 font-bold">Interactive 3D Lab 02 • Section 4.5</span>
+                                <h3 class="text-lg font-bold text-white">3D Electroplating Studio (Plating a Metal Spoon)</h3>
+                            </div>
+
+                            <!-- Plating Metal Selector -->
+                            <div class="flex flex-wrap gap-1.5">
+                                <button onclick="selectPlatingMetal('Cu')" id="plate-btn-Cu" class="plate-metal-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-orange-600 to-amber-600 text-white shadow transition">
+                                    Copper (Cu)
+                                </button>
+                                <button onclick="selectPlatingMetal('Ag')" id="plate-btn-Ag" class="plate-metal-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-abyss-950 hover:bg-cyan-900/50 text-cyan-200 border border-cyan-800 transition">
+                                    Silver (Ag)
+                                </button>
+                                <button onclick="selectPlatingMetal('Au')" id="plate-btn-Au" class="plate-metal-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-abyss-950 hover:bg-cyan-900/50 text-cyan-200 border border-cyan-800 transition">
+                                    Gold (Au)
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12">
+                            <!-- 3D Viewport -->
+                            <div class="lg:col-span-7 relative bg-abyss-950 min-h-[380px] sm:min-h-[430px] flex flex-col">
+                                <div id="plate-3d-canvas" class="w-full h-full flex-grow cursor-grab active:cursor-grabbing"></div>
+
+                                <div id="plate-3d-legend" class="absolute top-3 left-3 right-3 flex flex-wrap gap-2 pointer-events-none text-xs"></div>
+                                <div id="plate-3d-caption" class="absolute bottom-3 left-3 right-3 px-4 py-2.5 rounded-xl bg-abyss-900/95 border border-orange-500/50 text-xs text-cyan-100 backdrop-blur-sm myanmar-text"></div>
+                            </div>
+
+                            <!-- Controls & Real-Time Mass Readout -->
+                            <div class="lg:col-span-5 p-5 sm:p-6 bg-abyss-900/65 border-t lg:border-t-0 lg:border-l border-cyan-900 flex flex-col justify-between space-y-4">
+                                <div class="space-y-4">
+                                    <!-- Sliders for Current & Time -->
+                                    <div class="p-3.5 rounded-xl bg-abyss-950 border border-cyan-800 space-y-3">
+                                        <div>
+                                            <div class="flex justify-between text-xs font-mono mb-1">
+                                                <span class="text-cyan-300">Plating Current (I):</span>
+                                                <span id="plate-curr-label" class="text-amber-300 font-bold">2.0 A</span>
+                                            </div>
+                                            <input id="plate-curr-slider" type="range" min="0.5" max="5.0" step="0.5" value="2.0" class="w-full accent-cyan-400">
+                                        </div>
+                                        <div>
+                                            <div class="flex justify-between text-xs font-mono mb-1">
+                                                <span class="text-cyan-300">Elapsed Time (t):</span>
+                                                <span id="plate-time-label" class="text-amber-300 font-bold">20 min</span>
+                                            </div>
+                                            <input id="plate-time-slider" type="range" min="0" max="60" step="2" value="20" class="w-full accent-orange-400">
+                                        </div>
+                                    </div>
+
+                                    <!-- Real-Time Deposited Mass Card -->
+                                    <div class="copper-box p-4 rounded-xl space-y-1.5">
+                                        <div class="text-xs font-mono uppercase text-orange-300 font-bold">Real-Time Deposited Coating Mass</div>
+                                        <div class="flex items-baseline justify-between">
+                                            <span id="plate-mass-val" class="font-mono text-2xl sm:text-3xl font-extrabold text-amber-300">0.790 g</span>
+                                            <span id="plate-charge-val" class="font-mono text-xs text-cyan-200">Q = 2,400 C</span>
+                                        </div>
+                                        <div id="plate-half-eqs" class="text-xs font-mono text-white pt-1 border-t border-orange-500/25"></div>
+                                    </div>
+
+                                    <p class="text-xs text-cyan-100/85 myanmar-text">
+                                        💡 <strong>လေ့လာကြည့်ရန်-</strong> အချိန် (Time) နှင့် လျှပ်စီးကြောင်း (Current) တိုးလာသည်နှင့်အမျှ ညာဘက်ရှိ သတ္တုစင်ပြား (Anode +) တဖြည်းဖြည်း ပါးလွှာပျော်ဝင်သွားပြီး ဘယ်ဘက်ရှိ ဇွန်း (Cathode -) ပေါ်တွင် သတ္တုလွှာ ထူထဲလာသည်ကို 3D မြင်ကွင်းတွင် ကြည့်ရှုနိုင်ပါသည်။
+                                    </p>
+                                </div>
+
+                                <div class="flex items-center justify-between pt-2 border-t border-cyan-900">
+                                    <button onclick="togglePlateAutoRun()" id="btn-plate-auto" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-cyan-600 to-orange-600 text-white text-xs font-bold shadow">
+                                        ▶ Auto-Advance Time
+                                    </button>
+                                    <span class="text-[11px] text-cyan-300/65">Drag to rotate spoon</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =========================================================
+                     END-OF-CHAPTER CONCEPT CHECK QUIZ
+                     ========================================================= -->
+                <section id="sec-quiz" class="scroll-mt-24 space-y-6">
+                    <div class="flex items-center gap-3 border-b border-cyan-900 pb-3">
+                        <span class="w-10 h-10 rounded-xl bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 font-mono font-bold flex items-center justify-center">✓</span>
+                        <div>
+                            <h2 class="text-2xl font-bold text-white">Chapter 4 Concept Check Quiz</h2>
+                            <p class="text-sm text-orange-300 myanmar-text">အခန်း (၄) နားလည်မှု စစ်ဆေးရန် ဉာဏ်စမ်းမေးခွန်း (၄) ပုဒ်</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel rounded-2xl p-6 space-y-4">
+                        <div id="ch4-quiz-container" class="space-y-4">
+                            <!-- Filled by JS -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =========================================================
+                     BOTTOM CHAPTER NAVIGATION
+                     ========================================================= -->
+                <div class="pt-6 border-t border-cyan-900 flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <a href="chapter3.html" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-abyss-900 hover:bg-cyan-900/50 border border-cyan-800 text-sm font-medium text-cyan-200 flex items-center justify-center gap-2 transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                        <span>Previous: Chapter 3 — Oxidation & Reduction</span>
+                    </a>
+
+                    <a href="index.html" class="w-full sm:w-auto px-4 py-3 rounded-xl bg-abyss-900 hover:bg-cyan-900/50 border border-cyan-800 text-xs sm:text-sm font-mono text-cyan-300 text-center transition">
+                        မာတိကာ (Index)
+                    </a>
+
+                    <a href="chapter5.html" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-600 to-orange-600 hover:from-cyan-500 hover:to-orange-500 text-sm font-bold text-white shadow-lg shadow-cyan-600/25 flex items-center justify-center gap-2 transition">
+                        <span>Next: Chapter 5 — Chemical Energetics</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </a>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <footer class="border-t border-cyan-900/80 py-6 mt-10 text-center text-xs text-cyan-400/60">
+        Grade 11 Chemistry Conceptual Notes & 3D Lab • Chapter 4: Electrolysis (လျှပ်စစ်သုံး ဓာတ်ခွဲခြင်း)
+    </footer>
+
+    <!-- =========================================================
+         JAVASCRIPT: INTERACTIVE WIDGETS & DUAL 3D LABS
+         ========================================================= -->
+    <script>
+        /* ---------------------------------------------------------
+           0. STICKY SIDEBAR ACTIVE SECTION HIGHLIGHTER
+           --------------------------------------------------------- */
+        const sections = document.querySelectorAll('section[id]');
+        const tocLinks = document.querySelectorAll('.toc-link');
+
+        window.addEventListener('scroll', () => {
+            let currentId = '';
+            sections.forEach(sec => {
+                const top = sec.offsetTop - 130;
+                if (window.scrollY >= top) currentId = sec.getAttribute('id');
+            });
+            tocLinks.forEach(link => {
+                link.classList.remove('bg-cyan-500/20', 'text-cyan-300', 'font-bold', 'border-l-2', 'border-cyan-400');
+                if (link.dataset.target === currentId) {
+                    link.classList.add('bg-cyan-500/20', 'text-cyan-300', 'font-bold', 'border-l-2', 'border-cyan-400');
+                }
+            });
+        });
+
+        /* ---------------------------------------------------------
+           1. CONDUCTIVITY & ELECTROLYTE TESTER (SECTION 4.1)
+           --------------------------------------------------------- */
+        const conductivityDB = {
+            cu_wire: {
+                title: "Copper Wire (Metallic Conductor)",
+                category: "Metallic Conductor (Not an Electrolyte)",
+                bulbText: "VERY BRIGHT GLOW",
+                bulbColor: "#fde047",
+                glowOpacity: 0.9,
+                particles: [
+                    { x: 170, y: 150, label: "e⁻", color: "#38bdf8" },
+                    { x: 195, y: 145, label: "e⁻", color: "#38bdf8" },
+                    { x: 220, y: 155, label: "e⁻", color: "#38bdf8" },
+                    { x: 245, y: 148, label: "e⁻", color: "#38bdf8" }
+                ],
+                descMm: "ကြေးနီဝါယာကြိုးသည် သတ္တုလျှပ်ကူးပစ္စည်း ဖြစ်သောကြောင့် လွတ်လပ်သော အီလက်ထရွန်များ (Delocalized Electrons) ရွေ့လျားမှုဖြင့် မီးသီးအလွန်လင်းပါသည်။ ဓာတုပြောင်းလဲမှု မရှိပါ။"
+            },
+            dist_water: {
+                title: "Distilled Water (Pure H₂O)",
+                category: "Non-electrolyte (Negligible Ionisation)",
+                bulbText: "BULB OFF (NO LIGHT)",
+                bulbColor: "#334155",
+                glowOpacity: 0.0,
+                particles: [
+                    { x: 185, y: 145, label: "H₂O", color: "#64748b" },
+                    { x: 225, y: 165, label: "H₂O", color: "#64748b" }
+                ],
+                descMm: "ရေသန့်စင် (Distilled Water) တွင် H₂O မော်လီကျူးများအဖြစ်သာ အဓိကရှိပြီး လွတ်လပ်သော အိုင်းယွန်း မရှိသလောက် နည်းပါးသဖြင့် မီးသီးမလင်းပါ။"
+            },
+            aq_nacl: {
+                title: "Aqueous Sodium Chloride, NaCl(aq)",
+                category: "Strong Electrolyte (100% Ionised)",
+                bulbText: "BRIGHT GLOW",
+                bulbColor: "#fde047",
+                glowOpacity: 0.85,
+                particles: [
+                    { x: 175, y: 140, label: "Na⁺", color: "#22d3ee" },
+                    { x: 235, y: 140, label: "Cl⁻", color: "#f97316" },
+                    { x: 180, y: 175, label: "H⁺", color: "#22d3ee" },
+                    { x: 230, y: 175, label: "OH⁻", color: "#f97316" }
+                ],
+                descMm: "NaCl ရေဖျော်ရည်သည် Strong Electrolyte ဖြစ်သောကြောင့် ရေထဲတွင် Na⁺ နှင့် Cl⁻ အိုင်းယွန်းများ အပြည့်အဝ ကွဲထွက်ပြီး လျှပ်စစ်အားကောင်းစွာ စီးကူးပါသည်။"
+            },
+            dil_ch3cooh: {
+                title: "Dilute Acetic Acid, CH₃COOH(aq)",
+                category: "Weak Electrolyte (Partially Ionised)",
+                bulbText: "DIM / FAINT GLOW",
+                bulbColor: "#ca8a04",
+                glowOpacity: 0.28,
+                particles: [
+                    { x: 175, y: 145, label: "H⁺", color: "#22d3ee" },
+                    { x: 240, y: 145, label: "CH₃COO⁻", color: "#f97316" },
+                    { x: 205, y: 178, label: "CH₃COOH", color: "#64748b" }
+                ],
+                descMm: "Acetic Acid သည် Weak Electrolyte ဖြစ်သဖြင့် မော်လီကျူးအနည်းငယ်သာ H⁺ နှင့် CH₃COO⁻ အဖြစ် အိုင်းယွန်းကွဲထွက်သောကြောင့် မီးသီး မှိန်မှိန်လေးသာ လင်းပါသည်။"
+            },
+            molten_pbbr2: {
+                title: "Molten Lead(II) Bromide, PbBr₂(l)",
+                category: "Strong Electrolyte (Molten Ionic)",
+                bulbText: "BRIGHT GLOW",
+                bulbColor: "#fde047",
+                glowOpacity: 0.85,
+                particles: [
+                    { x: 175, y: 148, label: "Pb²⁺", color: "#22d3ee" },
+                    { x: 235, y: 148, label: "Br⁻", color: "#f97316" },
+                    { x: 235, y: 176, label: "Br⁻", color: "#f97316" }
+                ],
+                descMm: "အခဲအခြေအနေတွင် PbBr₂ သည် လျှပ်စစ်မစီးသော်လည်း အပူပေး အရည်ပျော်စေသောအခါ Pb²⁺ နှင့် Br⁻ အိုင်းယွန်းများ လွတ်လပ်စွာ ရွေ့လျားနိုင်သဖြင့် မီးသီးလင်းပါသည်။"
+            },
+            sugar_sol: {
+                title: "Aqueous Sugar Solution, C₁₂H₂₂O₁₁(aq)",
+                category: "Non-electrolyte (Covalent Molecules)",
+                bulbText: "BULB OFF (NO LIGHT)",
+                bulbColor: "#334155",
+                glowOpacity: 0.0,
+                particles: [
+                    { x: 185, y: 155, label: "Sugar", color: "#64748b" },
+                    { x: 235, y: 162, label: "Sugar", color: "#64748b" }
+                ],
+                descMm: "သကြားပျော်ရည်သည် Covalent ဒြပ်ပေါင်းဖြစ်သောကြောင့် ရေထဲတွင် အိုင်းယွန်း လုံးဝမထွက်ဘဲ မီးသီးလုံးဝ မလင်းပါ။"
+            }
+        };
+
+        const condSelect = document.getElementById('cond-select');
+        function renderConductivity(key) {
+            const item = conductivityDB[key];
+            document.getElementById('bulb-glow').setAttribute('opacity', item.glowOpacity);
+            document.getElementById('bulb-glass').setAttribute('fill', item.bulbColor);
+            document.getElementById('bulb-label').textContent = item.bulbText;
+
+            const pGroup = document.getElementById('cond-particles');
+            pGroup.innerHTML = item.particles.map(p => `
+                <g transform="translate(${p.x}, ${p.y})">
+                    <circle r="13" fill="${p.color}" opacity="0.25" stroke="${p.color}" stroke-width="1.5"/>
+                    <text y="4" fill="#ffffff" font-family="JetBrains Mono" font-size="9" font-weight="bold" text-anchor="middle">${p.label}</text>
+                </g>
+            `).join('');
+
+            document.getElementById('cond-info').innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="font-bold text-base text-white">${item.title}</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-cyan-900/70 border border-cyan-600 font-mono text-xs text-cyan-300">${item.category}</span>
+                </div>
+                <p class="text-xs sm:text-sm text-cyan-100/90 myanmar-text">${item.descMm}</p>
+            `;
+        }
+        condSelect.addEventListener('change', (e) => renderConductivity(e.target.value));
+        renderConductivity('cu_wire');
+
+        /* ---------------------------------------------------------
+           2. ELECTROCHEMICAL SERIES (ECS) INTERACTIVE CHART (SEC 4.2)
+           --------------------------------------------------------- */
+        const ecsCationsList = [
+            { sym: "K⁺", rank: "Top (Hardest to discharge)", note: "ပိုတက်ဆီယမ် (K⁺) သည် အလွန်တည်ငြိမ်သောကြောင့် ရေဖျော်ရည်တွင် မထွက်ဘဲ H⁺ ကသာ ဦးစားပေး ထွက်ရှိသည်။" },
+            { sym: "Ca²⁺", rank: "High", note: "Ca²⁺ သည် ရေဖျော်ရည်တွင် ဓာတ်မပြယ်ဘဲ H⁺ ကသာ Cathode တွင် ဦးစားပေး ထွက်ရှိသည်။" },
+            { sym: "Na⁺", rank: "High", note: "Na⁺ သည် ရေဖျော်ရည်တွင် မထွက်ဘဲ H⁺ ကသာ H₂ ဓာတ်ငွေ့အဖြစ် ထွက်ရှိသည်။ (Molten NaCl မှသာ Na ရနိုင်သည်)။" },
+            { sym: "Mg²⁺", rank: "High", note: "Mg²⁺ ထက် H⁺ က ECS စဉ်တန်းတွင် ပိုနိမ့်သဖြင့် ရေဖျော်ရည်၌ H₂ သာ ထွက်သည်။" },
+            { sym: "Al³⁺", rank: "Moderately High", note: "Al³⁺ ထက် H⁺ က ဦးစားပေး ထွက်ရှိသည်။" },
+            { sym: "Zn²⁺", rank: "Above H⁺", note: "Zn²⁺ ထက် H⁺ က ပိုအောက်ကျသဖြင့် အပျော့စားရေဖျော်ရည်တွင် H₂ ထွက်ရှိသည်။" },
+            { sym: "Fe²⁺", rank: "Above H⁺", note: "Fe²⁺ ထက် H⁺ က ပိုအောက်ကျသဖြင့် ဦးစားပေး ထွက်ရှိသည်။" },
+            { sym: "Pb²⁺", rank: "Just above H⁺", note: "Pb²⁺ ထက် H⁺ က ဦးစားပေး ထွက်ရှိသည်။" },
+            { sym: "H⁺", rank: "Reference (0.00 V)", note: "H⁺ အထက်ရှိ သတ္တုအိုင်းယွန်းများ ပါဝင်သော ရေဖျော်ရည်တိုင်းတွင် Cathode ၌ H₂ ဓာတ်ငွေ့ ထွက်ရှိသည်။", highlight: true },
+            { sym: "Cu²⁺", rank: "Below H⁺ (Easy)", note: "Cu²⁺ သည် H⁺ အောက်တွင် ရှိသောကြောင့် H⁺ ထက် ဦးစားပေးပြီး ကြေးနီသတ္တု Cu(s) အဖြစ် အနည်ကျသည်။", highlight: true },
+            { sym: "Ag⁺", rank: "Very Easy", note: "Ag⁺ သည် ECS အောက်ပိုင်းကျသဖြင့် အလွယ်တကူ Ag(s) ငွေသတ္တုအဖြစ် Cathode တွင် အနည်ကျသည်။", highlight: true },
+            { sym: "Au³⁺", rank: "Bottom (Easiest)", note: "Au³⁺ သည် အီလက်ထရွန် လက်ခံရန် အလွယ်ကူဆုံး ဖြစ်သည်။", highlight: true }
+        ];
+
+        const ecsAnionsList = [
+            { sym: "SO₄²⁻", rank: "Top (Never discharged in aq.)", note: "Sulphate ion (SO₄²⁻) သည် အလွန်တည်ငြိမ်သဖြင့် ရေဖျော်ရည်တွင် ဘယ်တော့မှ Anode ၌ မထွက်ပါ။" },
+            { sym: "NO₃⁻", rank: "Very High (Never in aq.)", note: "Nitrate ion (NO₃⁻) သည် ရေဖျော်ရည်တွင် ဓာတ်မပြယ်ဘဲ OH⁻ ကသာ O₂ အဖြစ် ထွက်ရှိသည်။" },
+            { sym: "Cl⁻", rank: "Concentration-dependent", note: "Dilute ပျော်ရည်တွင် OH⁻ ထွက်သော်လည်း Concentrated (Brine) တွင် Cl⁻ ဦးစားပေးပြီး Cl₂ ဓာတ်ငွေ့ ထွက်သည်။", highlight: true },
+            { sym: "Br⁻", rank: "Concentration-dependent", note: "Concentrated ပျော်ရည်တွင် Br⁻ ဦးစားပေးပြီး Br₂ ထွက်ရှိသည်။" },
+            { sym: "I⁻", rank: "Near OH⁻", note: "Concentrated ပျော်ရည်တွင် I⁻ ဦးစားပေးပြီး I₂ ထွက်ရှိသည်။" },
+            { sym: "OH⁻", rank: "Bottom (Easiest in dilute aq.)", note: "OH⁻ သည် Anion စဉ်တန်း အောက်ဆုံးဖြစ်သဖြင့် အပျော့စားရေဖျော်ရည်များတွင် 4OH⁻ → O₂ + 2H₂O + 4e⁻ အဖြစ် ထွက်ရှိသည်။", highlight: true }
+        ];
+
+        function initECSChart() {
+            const catBox = document.getElementById('ecs-cations');
+            const anBox = document.getElementById('ecs-anions');
+            const banner = document.getElementById('ecs-detail-banner');
+
+            catBox.innerHTML = ecsCationsList.map(c => `
+                <button onclick="showECSNote('${c.sym}', '${c.rank}', '${c.note.replace(/'/g, "\\'")}')"
+                    class="px-2.5 py-1 rounded-lg ${c.highlight ? 'bg-cyan-500/25 border-cyan-400 text-cyan-200 font-bold' : 'bg-abyss-950 border-cyan-900 text-cyan-100/80'} border hover:border-amber-400 transition">
+                    ${c.sym}
+                </button>
+            `).join('');
+
+            anBox.innerHTML = ecsAnionsList.map(a => `
+                <button onclick="showECSNote('${a.sym}', '${a.rank}', '${a.note.replace(/'/g, "\\'")}')"
+                    class="px-2.5 py-1 rounded-lg ${a.highlight ? 'bg-orange-500/25 border-orange-400 text-orange-200 font-bold' : 'bg-abyss-950 border-orange-900/70 text-orange-100/80'} border hover:border-amber-400 transition">
+                    ${a.sym}
+                </button>
+            `).join('');
+
+            window.showECSNote = function(sym, rank, note) {
+                banner.innerHTML = `<strong>${sym}</strong> <span class="font-mono text-xs text-amber-300">[${rank}]</span>: ${note}`;
+            };
+        }
+        initECSChart();
+
+        /* ---------------------------------------------------------
+           3. THREE.JS 3D ELECTROLYTIC CELL LAB 1 (SECTION 4.2)
+           --------------------------------------------------------- */
+        const cellCasesDB = {
+            molten_nacl: {
+                ionsPresent: "Na⁺(l) and Cl⁻(l) only (No water present)",
+                cathodeProd: "Na(l) Molten Sodium",
+                cathodeEq: "Na⁺(l) + e⁻ → Na(l)",
+                cathodeNote: "Na⁺ အိုင်းယွန်းများသည် Cathode (-) သို့ ရွေ့လျားပြီး အီလက်ထရွန် ၁ လုံးလက်ခံကာ ဆိုဒီယမ်သတ္တုရည် ဖြစ်လာသည်။",
+                anodeProd: "Cl₂(g) Chlorine Gas",
+                anodeEq: "2Cl⁻(l) → Cl₂(g) + 2e⁻",
+                anodeNote: "Cl⁻ အိုင်းယွန်းများသည် Anode (+) တွင် အီလက်ထရွန်စွန့်လွှတ်ပြီး စိမ်းဝါရောင် ကလိုရင်းဓာတ်ငွေ့ ပူဖောင်းများ ထွက်လာသည်။",
+                overallEq: "2NaCl(l) → 2Na(l) + Cl₂(g)",
+                liqStartColor: 0x38bdf8,
+                liqEndColor: 0x38bdf8,
+                liqOpacity: 0.32,
+                electrodeMatColor: 0x475569, // Graphite
+                cathodePlatingColor: 0xe2e8f0, // Silver-white Na
+                anodeDissolves: false,
+                cathodeBubbles: false,
+                anodeBubbles: true,
+                anodeBubbleColor: 0xa3e635,
+                legend: `
+                    <span class="px-2.5 py-1 rounded-lg bg-abyss-900/90 border border-cyan-700 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span> Na⁺ Cation</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-abyss-900/90 border border-cyan-700 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-orange-400"></span> Cl⁻ Anion</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-abyss-900/90 border border-cyan-700 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-lime-400"></span> Cl₂ Bubbles (Anode)</span>
+                `,
+                obs: "<strong>Molten NaCl:</strong> ရေမပါဝင်သောကြောင့် Na⁺ သည် Cathode (-) တွင် စုပုံပြီး Cl⁻ သည် Anode (+) တွင် Cl₂ ဓာတ်ငွေ့ပူဖောင်းများအဖြစ် ထွက်ရှိပါသည်။"
+            },
+            dil_nacl: {
+                ionsPresent: "Na⁺(aq), H⁺(aq) [Cations]  |  Cl⁻(aq), OH⁻(aq) [Anions]",
+                cathodeProd: "H₂(g) Hydrogen Gas",
+                cathodeEq: "2H⁺(aq) + 2e⁻ → H₂(g)",
+                cathodeNote: "ECS စဉ်တန်းတွင် H⁺ သည် Na⁺ အောက်တွင်ရှိသဖြင့် H⁺ က ဦးစားပေး ဓာတ်ပြယ်ကာ H₂ ဓာတ်ငွေ့ ထွက်သည်။",
+                anodeProd: "O₂(g) Oxygen Gas",
+                anodeEq: "4OH⁻(aq) → O₂(g) + 2H₂O(l) + 4e⁻",
+                anodeNote: "အပျော့စားပျော်ရည် (Dilute) ဖြစ်သောကြောင့် OH⁻ သည် Cl⁻ ထက် ဦးစားပေး ဓာတ်ပြယ်ပြီး O₂ ဓာတ်ငွေ့ ထွက်သည်။",
+                overallEq: "2H₂O(l) → 2H₂(g) + O₂(g)  [Volume H₂ : O₂ = 2 : 1]",
+                liqStartColor: 0x0284c7,
+                liqEndColor: 0x0284c7,
+                liqOpacity: 0.38,
+                electrodeMatColor: 0xcbd5e1, // Platinum
+                cathodePlatingColor: null,
+                anodeDissolves: false,
+                cathodeBubbles: true,
+                anodeBubbles: true,
+                anodeBubbleColor: 0xfb923c,
+                legend: `
+                    <span class="px-2.5 py-1 rounded-lg bg-abyss-900/90 border border-cyan-700 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-cyan-300"></span> H₂ Bubbles (2 Vol)</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-abyss-900/90 border border-cyan-700 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-orange-400"></span> O₂ Bubbles (1 Vol)</span>
+                `,
+                obs: "<strong>Dilute Aqueous NaCl:</strong> ရေမှ H⁺ နှင့် OH⁻ တို့သာ ဦးစားပေး ထွက်ရှိသဖြင့် အမှန်တကယ်တွင် ရေကို လျှပ်စစ်ဓာတ်ခွဲခြင်းသာ ဖြစ်ပြီး NaCl ပျော်ရည် ပိုပြင်းလာပါသည်။"
+            },
+            conc_nacl: {
+                ionsPresent: "Na⁺(aq), H⁺(aq) [Cations]  |  High [Cl⁻(aq)], OH⁻(aq) [Anions]",
+                cathodeProd: "H₂(g) Hydrogen Gas",
+                cathodeEq: "2H⁺(aq) + 2e⁻ → H₂(g)",
+                cathodeNote: "Na⁺ နှင့် H⁺ တွင် H⁺ က ECS အရ အလွန်အောက်ကျသဖြင့် ပြင်းအားများသော်လည်း H₂ ဓာတ်ငွေ့သာ ဆက်ထွက်သည်။",
+                anodeProd: "Cl₂(g) Chlorine Gas",
+                anodeEq: "2Cl⁻(aq) → Cl₂(g) + 2e⁻",
+                anodeNote: "Concentration Effect! Cl⁻ အိုင်းယွန်း ပြင်းအား အလွန်များသောကြောင့် OH⁻ အစား Cl⁻ ဦးစားပေး ထွက်ရှိသည်။",
+                overallEq: "2NaCl(aq) + 2H₂O(l) → 2NaOH(aq) + H₂(g) + Cl₂(g)",
+                liqStartColor: 0x0e7490,
+                liqEndColor: 0x0e7490,
+                liqOpacity: 0.42,
+                electrodeMatColor: 0xcbd5e1,
+                cathodePlatingColor: null,
+                anodeDissolves: false,
+                cathodeBubbles: true,
+                anodeBubbles: true,
+                anodeBubbleColor: 0xa3e635,
+                legend: `
+                    <span class="px-2.5 py-1 rounded-lg bg-abyss-900/90 border border-cyan-700 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-cyan-300"></span> H₂ Gas (Cathode)</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-abyss-900/90 border border-cyan-700 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-lime-400"></span> Cl₂ Gas (Anode)</span>
+                `,
+                obs: "<strong>Concentrated NaCl (Brine):</strong> Anode တွင် Cl⁻ ပြင်းအားများမှုကြောင့် Cl₂ ထွက်ပြီး ပျော်ရည်ထဲတွင် Na⁺ နှင့် OH⁻ ကျန်ရစ်ကာ Alkaline (NaOH) ဖြစ်လာသည်။"
+            },
+            cuso4_pt: {
+                ionsPresent: "Cu²⁺(aq), H⁺(aq) [Cations]  |  SO₄²⁻(aq), OH⁻(aq) [Anions]",
+                cathodeProd: "Cu(s) Copper Metal",
+                cathodeEq: "Cu²⁺(aq) + 2e⁻ → Cu(s)",
+                cathodeNote: "ECS တွင် Cu²⁺ သည် H⁺ အောက်တွင် ရှိသောကြောင့် ကြေးနီသတ္တု (Cu) အညိုရောင်အလွှာ Cathode ပေါ်တွင် အနည်ကျသည်။",
+                anodeProd: "O₂(g) Oxygen Gas",
+                anodeEq: "4OH⁻(aq) → O₂(g) + 2H₂O(l) + 4e⁻",
+                anodeNote: "Inert Pt လျှပ်ခေါင်းဖြစ်သဖြင့် OH⁻ ဦးစားပေး ဓာတ်ပြယ်ပြီး O₂ ဓာတ်ငွေ့ ထွက်ရှိသည်။",
+                overallEq: "2CuSO₄(aq) + 2H₂O(l) → 2Cu(s) + O₂(g) + 2H₂SO₄(aq)",
+                liqStartColor: 0x0284c7, // Deep Blue
+                liqEndColor: 0xe0f2fe,   // Fades to colorless H2SO4!
+                liqOpacity: 0.55,
+                electrodeMatColor: 0xcbd5e1, // Inert Pt
+                cathodePlatingColor: 0xd97706, // Copper coating
+                anodeDissolves: false,
+                cathodeBubbles: false,
+                anodeBubbles: true,
+                anodeBubbleColor: 0xfb923c,
+                legend: `
+                    <span class="px-2.5 py-1 rounded-lg bg-abyss-900/90 border border-cyan-700 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-600"></span> Cu Deposit (Cathode)</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-abyss-900/90 border border-cyan-700 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-orange-400"></span> O₂ Gas (Anode)</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-abyss-900/90 border border-cyan-700 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span> Blue Fades → Colorless</span>
+                `,
+                obs: "<strong>Aqueous CuSO₄ (Inert Pt):</strong> Cu²⁺ အိုင်းယွန်းများ ကုန်ခမ်းသွားသဖြင့် အပြာရောင်ပျော်ရည်သည် အရောင်မဲ့ H₂SO₄ အက်ဆစ်ပျော်ရည်အဖြစ်သို့ တဖြည်းဖြည်း ဖျော့သွားသည်။"
+            },
+            cuso4_cu: {
+                ionsPresent: "Cu²⁺(aq), H⁺(aq)  |  SO₄²⁻(aq), OH⁻(aq) + Active Cu Anode",
+                cathodeProd: "Cu(s) Cathode Thickens",
+                cathodeEq: "Cu²⁺(aq) + 2e⁻ → Cu(s)",
+                cathodeNote: "ပျော်ရည်ထဲမှ Cu²⁺ များသည် Cathode တွင် ကြေးနီသတ္တုအဖြစ် စုပုံလာသဖြင့် Cathode ပိုထူလာသည်။",
+                anodeProd: "Cu²⁺(aq) Anode Dissolves",
+                anodeEq: "Cu(s) → Cu²⁺(aq) + 2e⁻",
+                anodeNote: "Active Electrode Effect! OH⁻/SO₄²⁻ မထွက်ဘဲ ကြေးနီ Anode ကိုယ်တိုင် Cu²⁺ အဖြစ် ပျော်ရည်ထဲသို့ အရည်ပျော်ဝင်သည်။",
+                overallEq: "Cu(Anode) → Cu(Cathode)  [Blue Color Remains Constant]",
+                liqStartColor: 0x0284c7,
+                liqEndColor: 0x0284c7, // Remains deep blue!
+                liqOpacity: 0.55,
+                electrodeMatColor: 0xea580c, // Active Copper
+                cathodePlatingColor: 0xd97706,
+                anodeDissolves: true,
+                cathodeBubbles: false,
+                anodeBubbles: false,
+                anodeBubbleColor: 0xfb923c,
+                legend: `
+                    <span class="px-2.5 py-1 rounded-lg bg-abyss-900/90 border border-cyan-700 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Cathode Thickens</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-abyss-900/90 border border-cyan-700 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-orange-600"></span> Anode Dissolves</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-abyss-900/90 border border-cyan-700 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span> Constant Blue CuSO₄</span>
+                `,
+                obs: "<strong>Aqueous CuSO₄ (Active Cu Electrodes):</strong> Anode မှ ထွက်လာသော Cu²⁺ နှုန်းနှင့် Cathode တွင် အနည်ကျသော နှုန်း တူညီသဖြင့် ပျော်ရည်၏ အပြာရောင် လုံးဝမပြောင်းလဲပါ (ကြေးနီသန့်စင်ရာတွင် သုံးသည်)။"
+            }
+        };
+
+        let currentCellCase = 'molten_nacl';
+        let cellPowerOn = true;
+        let cellCurrent = 3;
+        let cellReactionProgress = 0; // 0 to 1
+        let cellScene, cellCamera, cellRenderer, cellRig;
+        let cellObjects = {};
+
+        window.selectCellCase = function(caseKey) {
+            currentCellCase = caseKey;
+            cellReactionProgress = 0;
+
+            document.querySelectorAll('.cell-case-btn').forEach(btn => {
+                btn.classList.remove('bg-gradient-to-r', 'from-cyan-600', 'to-orange-600', 'text-white', 'font-semibold', 'shadow');
+                btn.classList.add('bg-abyss-950', 'text-cyan-200', 'font-medium');
+            });
+            const active = document.getElementById(`case-btn-${caseKey}`);
+            active.classList.add('bg-gradient-to-r', 'from-cyan-600', 'to-orange-600', 'text-white', 'font-semibold', 'shadow');
+            active.classList.remove('bg-abyss-950', 'text-cyan-200', 'font-medium');
+
+            const d = cellCasesDB[caseKey];
+            document.getElementById('cell-ions-present').textContent = d.ionsPresent;
+            document.getElementById('cell-cathode-prod').textContent = d.cathodeProd;
+            document.getElementById('cell-cathode-eq').textContent = d.cathodeEq;
+            document.getElementById('cell-cathode-note').textContent = d.cathodeNote;
+            document.getElementById('cell-anode-prod').textContent = d.anodeProd;
+            document.getElementById('cell-anode-eq').textContent = d.anodeEq;
+            document.getElementById('cell-anode-note').textContent = d.anodeNote;
+            document.getElementById('cell-overall-eq').textContent = d.overallEq;
+            document.getElementById('cell-3d-legend').innerHTML = d.legend;
+            document.getElementById('cell-3d-obs').innerHTML = d.obs;
+
+            buildCell3DScene(caseKey);
+        };
+
+        window.toggleCellPower = function() {
+            cellPowerOn = !cellPowerOn;
+            const btn = document.getElementById('btn-cell-power');
+            if (cellPowerOn) {
+                btn.textContent = "⚡ POWER: ON";
+                btn.className = "px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-teal-500 text-abyss-950 font-mono text-xs font-extrabold shadow-lg shadow-cyan-500/25 transition";
+            } else {
+                btn.textContent = "⏻ POWER: OFF";
+                btn.className = "px-4 py-2 rounded-xl bg-abyss-950 border border-cyan-700 text-cyan-300 font-mono text-xs font-bold transition";
+            }
+        };
+
+        window.resetCell3DProgress = function() {
+            cellReactionProgress = 0;
+        };
+
+        document.getElementById('cell-current-slider').addEventListener('input', (e) => {
+            cellCurrent = parseFloat(e.target.value);
+            document.getElementById('cell-current-val').textContent = `${cellCurrent.toFixed(1)} A`;
+        });
+
+        function buildCell3DScene(caseKey) {
+            if (!cellRig) return;
+            while (cellRig.children.length > 0) cellRig.remove(cellRig.children[0]);
+
+            const d = cellCasesDB[caseKey];
+            cellObjects = { cations: [], anions: [], bubbles: [], wireElectrons: [] };
+
+            // Glass Beaker
+            const beakerGeo = new THREE.CylinderGeometry(2.45, 2.45, 3.8, 32, 1, true);
+            const beakerMat = new THREE.MeshPhysicalMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.16, side: THREE.DoubleSide });
+            const beaker = new THREE.Mesh(beakerGeo, beakerMat);
+            beaker.position.y = -0.5;
+            cellRig.add(beaker);
+
+            // Electrolyte Liquid
+            const liqGeo = new THREE.CylinderGeometry(2.38, 2.38, 3.0, 32);
+            const liqMat = new THREE.MeshStandardMaterial({ color: d.liqStartColor, transparent: true, opacity: d.liqOpacity });
+            const liqMesh = new THREE.Mesh(liqGeo, liqMat);
+            liqMesh.position.y = -0.85;
+            cellRig.add(liqMesh);
+            cellObjects.liqMat = liqMat;
+
+            // Left Electrode: CATHODE (-)
+            const elGeo = new THREE.BoxGeometry(0.45, 3.2, 0.7);
+            const catMat = new THREE.MeshStandardMaterial({ color: d.electrodeMatColor, metalness: 0.75, roughness: 0.25 });
+            const cathodeMesh = new THREE.Mesh(elGeo, catMat);
+            cathodeMesh.position.set(-1.15, -0.2, 0);
+            cellRig.add(cathodeMesh);
+            cellObjects.cathodeMesh = cathodeMesh;
+
+            // Cathode Plating Coat (if solid metal deposits)
+            if (d.cathodePlatingColor) {
+                const coatGeo = new THREE.BoxGeometry(0.54, 2.4, 0.78);
+                const coatMat = new THREE.MeshStandardMaterial({ color: d.cathodePlatingColor, metalness: 0.7, roughness: 0.25 });
+                const coatMesh = new THREE.Mesh(coatGeo, coatMat);
+                coatMesh.position.set(-1.15, -0.55, 0);
+                coatMesh.scale.set(0.85, 1, 0.85);
+                cellRig.add(coatMesh);
+                cellObjects.coatMesh = coatMesh;
+            }
+
+            // Right Electrode: ANODE (+)
+            const anMat = new THREE.MeshStandardMaterial({ color: d.electrodeMatColor, metalness: 0.75, roughness: 0.25 });
+            const anodeMesh = new THREE.Mesh(elGeo, anMat);
+            anodeMesh.position.set(1.15, -0.2, 0);
+            cellRig.add(anodeMesh);
+            cellObjects.anodeMesh = anodeMesh;
+
+            // Top Battery Block & Wires
+            const batGeo = new THREE.BoxGeometry(1.3, 0.55, 0.65);
+            const batMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.5, roughness: 0.4 });
+            const battery = new THREE.Mesh(batGeo, batMat);
+            battery.position.set(0, 2.25, 0);
+            cellRig.add(battery);
+
+            const wireMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+            const leftWire = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.9, 0.08), wireMat);
+            leftWire.position.set(-1.15, 1.85, 0);
+            const topLeftWire = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.08, 0.08), wireMat);
+            topLeftWire.position.set(-0.9, 2.25, 0);
+
+            const rightWireMat = new THREE.MeshBasicMaterial({ color: 0xf97316 });
+            const rightWire = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.9, 0.08), rightWireMat);
+            rightWire.position.set(1.15, 1.85, 0);
+            const topRightWire = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.08, 0.08), rightWireMat);
+            topRightWire.position.set(0.9, 2.25, 0);
+            cellRig.add(leftWire, topLeftWire, rightWire, topRightWire);
+
+            // External Wire Electron Pulses (Yellow-Gold)
+            const eGeo = new THREE.SphereGeometry(0.11, 10, 10);
+            const eMat = new THREE.MeshBasicMaterial({ color: 0xfacc15 });
+            for (let i = 0; i < 4; i++) {
+                const e = new THREE.Mesh(eGeo, eMat);
+                cellRig.add(e);
+                cellObjects.wireElectrons.push({ mesh: e, offset: i * 0.25 });
+            }
+
+            // Migrating Cations (Cyan -> left) & Anions (Orange -> right)
+            const catIonGeo = new THREE.SphereGeometry(0.17, 14, 14);
+            const catIonMat = new THREE.MeshStandardMaterial({ color: 0x22d3ee, emissive: 0x0891b2, emissiveIntensity: 0.35 });
+            const anIonGeo = new THREE.SphereGeometry(0.17, 14, 14);
+            const anIonMat = new THREE.MeshStandardMaterial({ color: 0xf97316, emissive: 0xc2410c, emissiveIntensity: 0.35 });
+
+            for (let i = 0; i < 6; i++) {
+                const c = new THREE.Mesh(catIonGeo, catIonMat);
+                c.position.set(0.6 - Math.random() * 1.4, -1.8 + i * 0.42, (Math.random() - 0.5) * 1.1);
+                cellRig.add(c);
+                cellObjects.cations.push(c);
+
+                const a = new THREE.Mesh(anIonGeo, anIonMat);
+                a.position.set(-0.6 + Math.random() * 1.4, -1.6 + i * 0.42, (Math.random() - 0.5) * 1.1);
+                cellRig.add(a);
+                cellObjects.anions.push(a);
+            }
+
+            // Gas Bubbles (Cathode H2 & Anode O2/Cl2)
+            const bubGeo = new THREE.SphereGeometry(0.11, 10, 10);
+            if (d.cathodeBubbles) {
+                const cBubMat = new THREE.MeshBasicMaterial({ color: 0x67e8f9 });
+                for (let i = 0; i < 10; i++) {
+                    const b = new THREE.Mesh(bubGeo, cBubMat);
+                    b.position.set(-1.15 + (Math.random() - 0.5) * 0.55, -1.8 + Math.random() * 2.2, (Math.random() - 0.5) * 0.7);
+                    cellRig.add(b);
+                    cellObjects.bubbles.push({ mesh: b, side: 'cat' });
+                }
+            }
+            if (d.anodeBubbles) {
+                const aBubMat = new THREE.MeshBasicMaterial({ color: d.anodeBubbleColor });
+                for (let i = 0; i < 8; i++) {
+                    const b = new THREE.Mesh(bubGeo, aBubMat);
+                    b.position.set(1.15 + (Math.random() - 0.5) * 0.55, -1.8 + Math.random() * 2.2, (Math.random() - 0.5) * 0.7);
+                    cellRig.add(b);
+                    cellObjects.bubbles.push({ mesh: b, side: 'an' });
+                }
+            }
+        }
+
+        function initCell3D() {
+            const container = document.getElementById('cell-3d-canvas');
+            if (!container || typeof THREE === 'undefined') return;
+
+            cellScene = new THREE.Scene();
+            cellCamera = new THREE.PerspectiveCamera(44, container.clientWidth / container.clientHeight, 0.1, 100);
+            cellCamera.position.set(0, 0.7, 7.8);
+            cellCamera.lookAt(0, 0, 0);
+
+            cellRenderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            cellRenderer.setSize(container.clientWidth, container.clientHeight);
+            cellRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            container.appendChild(cellRenderer.domElement);
+
+            cellScene.add(new THREE.AmbientLight(0xffffff, 0.8));
+            const dirLight = new THREE.DirectionalLight(0xffffff, 0.95);
+            dirLight.position.set(5, 8, 6);
+            cellScene.add(dirLight);
+
+            cellRig = new THREE.Group();
+            cellScene.add(cellRig);
+
+            selectCellCase('molten_nacl');
+
+            // Orbit Drag & Touch Controls
+            let dragging = false, px = 0, py = 0;
+            container.addEventListener('mousedown', (e) => { dragging = true; px = e.clientX; py = e.clientY; });
+            window.addEventListener('mouseup', () => { dragging = false; });
+            window.addEventListener('mousemove', (e) => {
+                if (!dragging) return;
+                cellRig.rotation.y += (e.clientX - px) * 0.01;
+                cellRig.rotation.x = Math.max(-0.5, Math.min(0.5, cellRig.rotation.x + (e.clientY - py) * 0.01));
+                px = e.clientX; py = e.clientY;
+            });
+            container.addEventListener('touchstart', (e) => { if (e.touches.length === 1) { dragging = true; px = e.touches[0].clientX; } }, { passive: true });
+            container.addEventListener('touchend', () => { dragging = false; });
+            container.addEventListener('touchmove', (e) => {
+                if (!dragging || e.touches.length !== 1) return;
+                cellRig.rotation.y += (e.touches[0].clientX - px) * 0.01;
+                px = e.touches[0].clientX;
+            }, { passive: true });
+
+            new ResizeObserver(() => {
+                if (!container.clientWidth) return;
+                cellCamera.aspect = container.clientWidth / container.clientHeight;
+                cellCamera.updateProjectionMatrix();
+                cellRenderer.setSize(container.clientWidth, container.clientHeight);
+            }).observe(container);
+
+            function animateCell() {
+                requestAnimationFrame(animateCell);
+
+                if (cellPowerOn) {
+                    const speed = 0.008 * cellCurrent;
+                    cellReactionProgress = Math.min(1, cellReactionProgress + speed * 0.12);
+                    const d = cellCasesDB[currentCellCase];
+
+                    // Liquid Color Transition (e.g., CuSO4 + Pt fades blue to clear)
+                    if (cellObjects.liqMat && d.liqStartColor !== d.liqEndColor) {
+                        const c1 = new THREE.Color(d.liqStartColor);
+                        const c2 = new THREE.Color(d.liqEndColor);
+                        cellObjects.liqMat.color.lerpColors(c1, c2, cellReactionProgress);
+                        cellObjects.liqMat.opacity = 0.55 * (1 - cellReactionProgress * 0.65);
+                    }
+
+                    // Cathode Plating Layer Growth
+                    if (cellObjects.coatMesh) {
+                        const grow = 0.85 + cellReactionProgress * 0.55;
+                        cellObjects.coatMesh.scale.set(grow, 1, grow);
+                    }
+
+                    // Active Anode Dissolving
+                    if (d.anodeDissolves && cellObjects.anodeMesh) {
+                        const shrink = Math.max(0.35, 1 - cellReactionProgress * 0.55);
+                        cellObjects.anodeMesh.scale.set(shrink, 1, shrink);
+                    }
+
+                    // Migrate Cations Left (-1.15) & Anions Right (+1.15)
+                    cellObjects.cations.forEach(c => {
+                        c.position.x -= speed;
+                        if (c.position.x < -0.95) c.position.x = 0.85;
+                    });
+                    cellObjects.anions.forEach(a => {
+                        a.position.x += speed;
+                        if (a.position.x > 0.95) a.position.x = -0.85;
+                    });
+
+                    // Rise Bubbles
+                    cellObjects.bubbles.forEach(b => {
+                        b.mesh.visible = true;
+                        b.mesh.position.y += speed * 1.4;
+                        if (b.mesh.position.y > 0.65) b.mesh.position.y = -1.85;
+                    });
+
+                    // Wire Electrons Flow (Anode -> Battery -> Cathode)
+                    cellObjects.wireElectrons.forEach(we => {
+                        we.mesh.visible = true;
+                        we.offset = (we.offset + speed * 0.6) % 1;
+                        const t = we.offset;
+                        if (t < 0.33) {
+                            // Up right wire (Anode)
+                            const k = t / 0.33;
+                            we.mesh.position.set(1.15, 1.4 + k * 0.85, 0);
+                        } else if (t < 0.66) {
+                            // Across top from +1.15 to -1.15
+                            const k = (t - 0.33) / 0.33;
+                            we.mesh.position.set(1.15 - k * 2.3, 2.25, 0);
+                        } else {
+                            // Down left wire (Cathode)
+                            const k = (t - 0.66) / 0.34;
+                            we.mesh.position.set(-1.15, 2.25 - k * 0.85, 0);
+                        }
+                    });
+                } else {
+                    cellObjects.wireElectrons.forEach(we => { we.mesh.visible = false; });
+                }
+
+                cellRenderer.render(cellScene, cellCamera);
+            }
+            animateCell();
+        }
+
+        /* ---------------------------------------------------------
+           4. METAL PAIR VOLTAGE PREDICTOR (SECTION 4.3)
+           --------------------------------------------------------- */
+        const standardPotentials = {
+            Mg: { name: "Magnesium (Mg)", e0: -2.37, ion: "Mg²⁺" },
+            Zn: { name: "Zinc (Zn)", e0: -0.76, ion: "Zn²⁺" },
+            Fe: { name: "Iron (Fe)", e0: -0.44, ion: "Fe²⁺" },
+            Pb: { name: "Lead (Pb)", e0: -0.13, ion: "Pb²⁺" },
+            Cu: { name: "Copper (Cu)", e0: +0.34, ion: "Cu²⁺" },
+            Ag: { name: "Silver (Ag)", e0: +0.80, ion: "Ag⁺" }
+        };
+
+        const metalASel = document.getElementById('metal-a-select');
+        const metalBSel = document.getElementById('metal-b-select');
+        const metalOut = document.getElementById('metal-pair-output');
+
+        function renderMetalPair() {
+            const kA = metalASel.value;
+            const kB = metalBSel.value;
+            if (kA === kB) {
+                metalOut.innerHTML = `
+                    <div class="text-sm font-bold text-amber-300 font-mono">Voltmeter Reading = 0.00 V (No Current)</div>
+                    <p class="text-xs sm:text-sm text-cyan-100/85 myanmar-text">တူညီသော သတ္တုနှစ်ချောင်းကို အသုံးပြုပါက ဓာတ်ပြုနိုင်စွမ်း ကွာခြားမှုမရှိသဖြင့် လျှပ်စစ်စီးဆင်းမှု မဖြစ်ပေါ်ပါ။</p>
+                `;
+                return;
+            }
+
+            const mA = standardPotentials[kA];
+            const mB = standardPotentials[kB];
+            // More negative E0 = more reactive = Negative Anode (-)
+            const anode = mA.e0 < mB.e0 ? { sym: kA, ...mA } : { sym: kB, ...mB };
+            const cathode = mA.e0 < mB.e0 ? { sym: kB, ...mB } : { sym: kA, ...mA };
+            const cellVoltage = (cathode.e0 - anode.e0).toFixed(2);
+
+            metalOut.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-cyan-800/80 pb-2.5">
+                    <div class="font-mono text-sm sm:text-base font-bold text-white">
+                        ${anode.sym}(s) | ${anode.ion}(aq) || ${cathode.ion}(aq) | ${cathode.sym}(s)
+                    </div>
+                    <span class="px-3.5 py-1 rounded-xl bg-gradient-to-r from-cyan-600 to-orange-600 font-mono text-xs sm:text-sm font-extrabold text-white">
+                        Cell Voltage ≈ +${cellVoltage} V
+                    </span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                    <div class="cyan-box p-3 rounded-xl">
+                        <div class="font-mono font-bold text-cyan-300">NEGATIVE ANODE (-): ${anode.name}</div>
+                        <div class="text-cyan-100/85 mt-1 myanmar-text">ပိုမိုဓာတ်ပြုလွယ်သဖြင့် e⁻ စွန့်လွှတ်ပြီး အရည်ပျော်ဝင်သည် (Oxidation)။</div>
+                    </div>
+                    <div class="copper-box p-3 rounded-xl">
+                        <div class="font-mono font-bold text-orange-300">POSITIVE CATHODE (+): ${cathode.name}</div>
+                        <div class="text-orange-100/85 mt-1 myanmar-text">e⁻ များ လက်ခံရယူသည့် လျှပ်ခေါင်း ဖြစ်သည် (Reduction)။</div>
+                    </div>
+                </div>
+                <div class="text-xs font-mono text-amber-300 text-center">
+                    ⚡ Electron Flow Direction: ${anode.sym} Anode (-) ───( e⁻ )───▶ ${cathode.sym} Cathode (+)
+                </div>
+            `;
+        }
+        metalASel.addEventListener('change', renderMetalPair);
+        metalBSel.addEventListener('change', renderMetalPair);
+        renderMetalPair();
+
+        /* ---------------------------------------------------------
+           5. FARADAY'S LAW CALCULATOR & UNIT-FACTOR SOLVER (SEC 4.4)
+           --------------------------------------------------------- */
+        const faradaySpecies = {
+            Ag: { label: "Silver, Ag(s)", eq: "Ag⁺(aq) + e⁻ → Ag(s)", M: 108.0, n: 1, isGas: false },
+            Cu: { label: "Copper, Cu(s)", eq: "Cu²⁺(aq) + 2e⁻ → Cu(s)", M: 63.5, n: 2, isGas: false },
+            Al: { label: "Aluminium, Al(s)", eq: "Al³⁺(aq) + 3e⁻ → Al(s)", M: 27.0, n: 3, isGas: false },
+            H2: { label: "Hydrogen Gas, H₂(g)", eq: "2H⁺(aq) + 2e⁻ → H₂(g)", M: 2.0, n: 2, isGas: true },
+            O2: { label: "Oxygen Gas, O₂(g)", eq: "4OH⁻(aq) → O₂(g) + 2H₂O + 4e⁻", M: 32.0, n: 4, isGas: true }
+        };
+
+        function calculateFaraday() {
+            const key = document.getElementById('faraday-ion').value;
+            const I = Math.max(0.01, parseFloat(document.getElementById('faraday-current').value) || 0);
+            const tRaw = Math.max(0, parseFloat(document.getElementById('faraday-time').value) || 0);
+            const unit = document.getElementById('faraday-unit').value;
+
+            const sp = faradaySpecies[key];
+            const tSec = unit === 'min' ? tRaw * 60 : (unit === 'hr' ? tRaw * 3600 : tRaw);
+            const Q = I * tSec;
+            const molE = Q / 96500;
+            const molProd = molE / sp.n;
+            const massG = molProd * sp.M;
+            const volStp = sp.isGas ? (molProd * 22.4) : null;
+
+            document.getElementById('faraday-output').innerHTML = `
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono text-xs">
+                    <div class="p-3 rounded-xl bg-abyss-900 border border-cyan-900">
+                        <div class="text-cyan-400 font-bold">Step 1: Quantity of Charge (Q)</div>
+                        <div class="text-white mt-1">Q = I × t = ${I} A × ${tSec.toLocaleString()} s</div>
+                        <div class="text-amber-300 font-bold text-sm mt-1">Q = ${Q.toLocaleString(undefined, { maximumFractionDigits: 1 })} C</div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-abyss-900 border border-cyan-900">
+                        <div class="text-cyan-400 font-bold">Step 2: Moles of e⁻ & Product</div>
+                        <div class="text-white mt-1">mol e⁻ = ${Q.toFixed(0)} / 96,500 = ${molE.toFixed(4)} mol</div>
+                        <div class="text-cyan-200 font-bold text-sm mt-1">mol ${sp.label.split(',')[0]} = ${molProd.toFixed(4)} mol</div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-abyss-900 border border-orange-700/70">
+                        <div class="text-orange-400 font-bold">Step 3: Mass & Gas Volume</div>
+                        <div class="text-amber-300 font-extrabold text-base mt-1">Mass = ${massG.toFixed(3)} g</div>
+                        ${sp.isGas
+                            ? `<div class="text-cyan-300 font-bold text-xs mt-0.5">STP Volume = ${volStp.toFixed(3)} dm³</div>`
+                            : `<div class="text-cyan-100/70 text-[11px] mt-0.5">Solid metal deposited</div>`
+                        }
+                    </div>
+                </div>
+                <div class="cyan-box p-3 rounded-xl font-mono text-xs text-cyan-200 overflow-x-auto">
+                    Unit-Factor Chain: ${Q.toFixed(0)} C × (1 mol e⁻ / 96,500 C) × (1 mol product / ${sp.n} mol e⁻) × (${sp.M} g / 1 mol) = <strong class="text-amber-300">${massG.toFixed(3)} g</strong>
+                </div>
+            `;
+        }
+
+        ['faraday-ion', 'faraday-current', 'faraday-time', 'faraday-unit'].forEach(id => {
+            document.getElementById(id).addEventListener('input', calculateFaraday);
+            document.getElementById(id).addEventListener('change', calculateFaraday);
+        });
+        calculateFaraday();
+
+        /* ---------------------------------------------------------
+           6. THREE.JS 3D ELECTROPLATING STUDIO LAB 2 (SECTION 4.5)
+           --------------------------------------------------------- */
+        const platingSpecs = {
+            Cu: {
+                name: "Copper (Cu)",
+                M: 63.5, n: 2,
+                metalColor: 0xea580c,
+                liqColor: 0x0284c7,
+                anodeEq: "Anode (+): Cu(s) → Cu²⁺(aq) + 2e⁻",
+                cathodeEq: "Cathode (-): Cu²⁺(aq) + 2e⁻ → Cu(s)",
+                electrolyte: "Aqueous CuSO₄(aq)",
+                caption: "<strong>Copper Plating:</strong> Cathode (-) ဖြစ်သော ဇွန်းပေါ်တွင် Cu²⁺ အိုင်းယွန်းများ အီလက်ထရွန်လက်ခံ၍ အညိုနီရောင် ကြေးနီလွှာအဖြစ် ဖုံးအုပ်သွားပုံ။"
+            },
+            Ag: {
+                name: "Silver (Ag)",
+                M: 108.0, n: 1,
+                metalColor: 0xf1f5f9,
+                liqColor: 0x38bdf8,
+                anodeEq: "Anode (+): Ag(s) → Ag⁺(aq) + e⁻",
+                cathodeEq: "Cathode (-): Ag⁺(aq) + e⁻ → Ag(s)",
+                electrolyte: "Aqueous AgNO₃(aq)",
+                caption: "<strong>Silver Plating:</strong> ဇွန်းကို Cathode (-) ထားပြီး Pure Silver ပြားကို Anode (+) ထား၍ AgNO₃ ပျော်ရည်တွင် ငွေရည်စိမ်နေပုံ။"
+            },
+            Au: {
+                name: "Gold (Au)",
+                M: 197.0, n: 3,
+                metalColor: 0xfacc15,
+                liqColor: 0xd97706,
+                anodeEq: "Anode (+): Au(s) → Au³⁺(aq) + 3e⁻",
+                cathodeEq: "Cathode (-): Au³⁺(aq) + 3e⁻ → Au(s)",
+                electrolyte: "Aqueous AuCl₃ / Au(CN)₂⁻",
+                caption: "<strong>Gold Plating:</strong> ရွှေစင်ပြား Anode (+) မှ Au³⁺ အိုင်းယွန်းများ ပျော်ဝင်ပြီး Cathode (-) ဇွန်းပေါ်တွင် ရွှေရောင်အလွှာ တောက်ပစွာ ဖုံးအုပ်လာပုံ။"
+            }
+        };
+
+        let currentPlateMetal = 'Cu';
+        let plateAutoRun = false;
+        let plateScene, plateCamera, plateRenderer, plateRig;
+        let plateObjects = {};
+
+        function updatePlatingMetrics() {
+            const spec = platingSpecs[currentPlateMetal];
+            const curr = parseFloat(document.getElementById('plate-curr-slider').value);
+            const mins = parseFloat(document.getElementById('plate-time-slider').value);
+
+            document.getElementById('plate-curr-label').textContent = `${curr.toFixed(1)} A`;
+            document.getElementById('plate-time-label').textContent = `${mins} min`;
+
+            const Q = curr * mins * 60;
+            const mass = (Q * spec.M) / (spec.n * 96500);
+
+            document.getElementById('plate-mass-val').textContent = `${mass.toFixed(3)} g`;
+            document.getElementById('plate-charge-val').textContent = `Q = ${Q.toLocaleString()} C`;
+            document.getElementById('plate-half-eqs').innerHTML = `${spec.cathodeEq}<br>${spec.anodeEq}`;
+
+            // Update 3D Spoon Coating & Anode Erosion
+            const progress = Math.min(1, (curr * mins) / 240);
+            if (plateObjects.spoonCoatMat && plateObjects.spoonCoatMesh) {
+                plateObjects.spoonCoatMat.color.setHex(spec.metalColor);
+                plateObjects.spoonCoatMat.opacity = Math.min(0.95, 0.1 + progress * 0.9);
+                const s = 1.0 + progress * 0.16;
+                plateObjects.spoonCoatMesh.scale.set(s, 1.0 + progress * 0.04, s);
+            }
+            if (plateObjects.anodeStripMesh && plateObjects.anodeStripMat) {
+                plateObjects.anodeStripMat.color.setHex(spec.metalColor);
+                const shrink = Math.max(0.32, 1.0 - progress * 0.62);
+                plateObjects.anodeStripMesh.scale.set(shrink, 1, shrink);
+            }
+            if (plateObjects.liqMat) {
+                plateObjects.liqMat.color.setHex(spec.liqColor);
+            }
+        }
+
+        window.selectPlatingMetal = function(metalKey) {
+            currentPlateMetal = metalKey;
+            document.querySelectorAll('.plate-metal-btn').forEach(btn => {
+                btn.classList.remove('bg-gradient-to-r', 'from-orange-600', 'to-amber-600', 'text-white', 'font-semibold', 'shadow');
+                btn.classList.add('bg-abyss-950', 'text-cyan-200', 'font-medium');
+            });
+            const active = document.getElementById(`plate-btn-${metalKey}`);
+            active.classList.add('bg-gradient-to-r', 'from-orange-600', 'to-amber-600', 'text-white', 'font-semibold', 'shadow');
+            active.classList.remove('bg-abyss-950', 'text-cyan-200', 'font-medium');
+
+            const spec = platingSpecs[metalKey];
+            document.getElementById('plate-3d-legend').innerHTML = `
+                <span class="px-2.5 py-1 rounded-lg bg-abyss-900/90 border border-cyan-700 text-cyan-200">Cathode (-): Steel Spoon</span>
+                <span class="px-2.5 py-1 rounded-lg bg-abyss-900/90 border border-orange-600 text-orange-200">Anode (+): Pure ${spec.name}</span>
+                <span class="px-2.5 py-1 rounded-lg bg-abyss-900/90 border border-amber-500 text-amber-200">${spec.electrolyte}</span>
+            `;
+            document.getElementById('plate-3d-caption').innerHTML = spec.caption;
+            updatePlatingMetrics();
+        };
+
+        window.togglePlateAutoRun = function() {
+            plateAutoRun = !plateAutoRun;
+            document.getElementById('btn-plate-auto').textContent = plateAutoRun ? "⏸ Pause Time" : "▶ Auto-Advance Time";
+        };
+
+        document.getElementById('plate-curr-slider').addEventListener('input', updatePlatingMetrics);
+        document.getElementById('plate-time-slider').addEventListener('input', updatePlatingMetrics);
+
+        function initPlating3D() {
+            const container = document.getElementById('plate-3d-canvas');
+            if (!container || typeof THREE === 'undefined') return;
+
+            plateScene = new THREE.Scene();
+            plateCamera = new THREE.PerspectiveCamera(44, container.clientWidth / container.clientHeight, 0.1, 100);
+            plateCamera.position.set(0, 0.8, 7.6);
+            plateCamera.lookAt(0, 0, 0);
+
+            plateRenderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            plateRenderer.setSize(container.clientWidth, container.clientHeight);
+            plateRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            container.appendChild(plateRenderer.domElement);
+
+            plateScene.add(new THREE.AmbientLight(0xffffff, 0.85));
+            const dirLight = new THREE.DirectionalLight(0xffffff, 1.0);
+            dirLight.position.set(6, 9, 7);
+            plateScene.add(dirLight);
+
+            plateRig = new THREE.Group();
+            plateScene.add(plateRig);
+
+            // Glass Beaker
+            const beaker = new THREE.Mesh(
+                new THREE.CylinderGeometry(2.35, 2.35, 3.7, 32, 1, true),
+                new THREE.MeshPhysicalMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.16, side: THREE.DoubleSide })
+            );
+            beaker.position.y = -0.45;
+            plateRig.add(beaker);
+
+            // Electrolyte Liquid
+            const liqMat = new THREE.MeshStandardMaterial({ color: 0x0284c7, transparent: true, opacity: 0.36 });
+            const liquid = new THREE.Mesh(new THREE.CylinderGeometry(2.28, 2.28, 2.9, 32), liqMat);
+            liquid.position.y = -0.8;
+            plateRig.add(liquid);
+            plateObjects.liqMat = liqMat;
+
+            // Left: 3D Spoon Group (Cathode -)
+            const spoonGroup = new THREE.Group();
+            spoonGroup.position.set(-1.05, -0.2, 0);
+
+            const steelMat = new THREE.MeshStandardMaterial({ color: 0x64748b, metalness: 0.8, roughness: 0.3 });
+            const handle = new THREE.Mesh(new THREE.BoxGeometry(0.22, 2.1, 0.08), steelMat);
+            handle.position.y = 0.55;
+            const bowl = new THREE.Mesh(new THREE.SphereGeometry(0.45, 20, 16), steelMat);
+            bowl.scale.set(0.85, 1.35, 0.32);
+            bowl.position.y = -0.85;
+            spoonGroup.add(handle, bowl);
+
+            // Metallic Plating Coating Shell over Spoon
+            const spoonCoatMat = new THREE.MeshStandardMaterial({
+                color: 0xea580c, metalness: 0.85, roughness: 0.2, transparent: true, opacity: 0.45
+            });
+            const spoonCoatGroup = new THREE.Group();
+            const coatHandle = new THREE.Mesh(new THREE.BoxGeometry(0.24, 1.5, 0.1), spoonCoatMat);
+            coatHandle.position.y = 0.25;
+            const coatBowl = new THREE.Mesh(new THREE.SphereGeometry(0.47, 20, 16), spoonCoatMat);
+            coatBowl.scale.set(0.87, 1.37, 0.35);
+            coatBowl.position.y = -0.85;
+            spoonCoatGroup.add(coatHandle, coatBowl);
+            spoonGroup.add(spoonCoatGroup);
+
+            plateRig.add(spoonGroup);
+            plateObjects.spoonCoatMesh = spoonCoatGroup;
+            plateObjects.spoonCoatMat = spoonCoatMat;
+
+            // Right: Pure Plating Metal Strip (Anode +)
+            const anodeStripMat = new THREE.MeshStandardMaterial({ color: 0xea580c, metalness: 0.8, roughness: 0.25 });
+            const anodeStripMesh = new THREE.Mesh(new THREE.BoxGeometry(0.55, 2.9, 0.65), anodeStripMat);
+            anodeStripMesh.position.set(1.15, -0.25, 0);
+            plateRig.add(anodeStripMesh);
+            plateObjects.anodeStripMesh = anodeStripMesh;
+            plateObjects.anodeStripMat = anodeStripMat;
+
+            // Migrating Metal Cations from Anode (+) to Spoon Cathode (-)
+            const ionGeo = new THREE.SphereGeometry(0.14, 12, 12);
+            const ions = [];
+            for (let i = 0; i < 7; i++) {
+                const m = new THREE.Mesh(ionGeo, anodeStripMat);
+                m.position.set(0.9 - Math.random() * 1.7, -1.5 + i * 0.34, (Math.random() - 0.5) * 0.8);
+                plateRig.add(m);
+                ions.push(m);
+            }
+            plateObjects.ions = ions;
+
+            selectPlatingMetal('Cu');
+
+            // Orbit Controls
+            let dragging = false, px = 0, py = 0;
+            container.addEventListener('mousedown', (e) => { dragging = true; px = e.clientX; py = e.clientY; });
+            window.addEventListener('mouseup', () => { dragging = false; });
+            window.addEventListener('mousemove', (e) => {
+                if (!dragging) return;
+                plateRig.rotation.y += (e.clientX - px) * 0.01;
+                plateRig.rotation.x = Math.max(-0.5, Math.min(0.5, plateRig.rotation.x + (e.clientY - py) * 0.01));
+                px = e.clientX; py = e.clientY;
+            });
+            container.addEventListener('touchstart', (e) => { if (e.touches.length === 1) { dragging = true; px = e.touches[0].clientX; } }, { passive: true });
+            container.addEventListener('touchend', () => { dragging = false; });
+            container.addEventListener('touchmove', (e) => {
+                if (!dragging || e.touches.length !== 1) return;
+                plateRig.rotation.y += (e.touches[0].clientX - px) * 0.01;
+                px = e.touches[0].clientX;
+            }, { passive: true });
+
+            new ResizeObserver(() => {
+                if (!container.clientWidth) return;
+                plateCamera.aspect = container.clientWidth / container.clientHeight;
+                plateCamera.updateProjectionMatrix();
+                plateRenderer.setSize(container.clientWidth, container.clientHeight);
+            }).observe(container);
+
+            let tick = 0;
+            function animatePlating() {
+                requestAnimationFrame(animatePlating);
+                tick++;
+
+                if (plateAutoRun && tick % 6 === 0) {
+                    const slider = document.getElementById('plate-time-slider');
+                    let nextVal = parseFloat(slider.value) + 1;
+                    if (nextVal > 60) nextVal = 0;
+                    slider.value = nextVal;
+                    updatePlatingMetrics();
+                }
+
+                // Ions travel from Anode (+1.15) to Spoon Cathode (-1.05)
+                plateObjects.ions.forEach(ion => {
+                    ion.position.x -= 0.018;
+                    if (ion.position.x < -0.85) ion.position.x = 0.95;
+                });
+
+                plateRenderer.render(plateScene, plateCamera);
+            }
+            animatePlating();
+        }
+
+        /* ---------------------------------------------------------
+           7. END-OF-CHAPTER CONCEPT CHECK QUIZ (4 MCQs)
+           --------------------------------------------------------- */
+        const ch4QuizData = [
+            {
+                q: "1. Concentrated Aqueous Sodium Chloride (Brine) ကို Inert Platinum လျှပ်ခေါင်းများဖြင့် လျှပ်စစ်ဓာတ်ခွဲသောအခါ Anode (+) တွင် မည်သည့်ဓာတ်ငွေ့ ထွက်ရှိသနည်း။",
+                options: [
+                    "Hydrogen gas (H₂)",
+                    "Chlorine gas (Cl₂) — Cl⁻ ပြင်းအားများမှုကြောင့်",
+                    "Oxygen gas (O₂)"
+                ],
+                correct: 1,
+                explanation: "Brine ပျော်ရည်တွင် Cl⁻ အိုင်းယွန်း ပြင်းအား (Concentration) အလွန်များသောကြောင့် OH⁻ အစား Cl⁻ က ဦးစားပေး ဓာတ်ပြယ်ပြီး Cl₂ ဓာတ်ငွေ့ ထွက်ရှိပါသည်။"
+            },
+            {
+                q: "2. Zn နှင့် Cu သတ္တုနှစ်ချောင်းကို ဆက်သွယ်ထားသော Chemical Cell (Galvanic Cell) တွင် မည်သည့်သတ္တုသည် Negative Anode (-) အဖြစ် ဆောင်ရွက်သနည်း။",
+                options: [
+                    "Copper (Cu) — ပိုမိုဓာတ်ပြုနိုင်စွမ်း နည်းသောကြောင့်",
+                    "Zinc (Zn) — ပိုမိုဓာတ်ပြုလွယ်ပြီး အီလက်ထရွန် စွန့်လွှတ်သောကြောင့်",
+                    "နှစ်ခုလုံး Positive Cathode ဖြစ်သည်"
+                ],
+                correct: 1,
+                explanation: "Chemical Cell တွင် ပိုမိုဓာတ်ပြုလွယ်သော Zinc (Zn) သည် အီလက်ထရွန် စွန့်လွှတ်ပြီး Negative Anode (-) အဖြစ် ဆောင်ရွက်ပါသည်။"
+            },
+            {
+                q: "3. တန်းဆက် (In Series) ဆက်ထားသော AgNO₃, CuSO₄ နှင့် AlCl₃ ပျော်ရည်များအတွင်း 1 Faraday (96,500 C) လျှပ်စစ်ပမာဏ ဖြတ်သန်းသွားပါက ထွက်ရှိမည့် မိုးလ်အချိုးမှာ မည်မျှနည်း။",
+                options: [
+                    "1 mol Ag : 1 mol Cu : 1 mol Al",
+                    "1 mol Ag : ½ mol Cu : ⅓ mol Al",
+                    "3 mol Ag : 2 mol Cu : 1 mol Al"
+                ],
+                correct: 1,
+                explanation: "Faraday's Second Law အရ 1 mol e⁻ (1 F) သည် Ag⁺ မှ 1 mol၊ Cu²⁺ မှ 1/2 mol နှင့် Al³⁺ မှ 1/3 mol တို့ကို အသီးသီး ဓာတ်ပြယ်စေပါသည်။"
+            },
+            {
+                q: "4. သံမဏိဇွန်းတစ်ချောင်းကို ငွေရည်စိမ် (Silver Electroplating) ရာတွင် မှန်ကန်သော တပ်ဆင်မှုမှာ မည်သည်နည်း။",
+                options: [
+                    "Cathode (-): Steel spoon | Anode (+): Pure Silver | Electrolyte: AgNO₃(aq)",
+                    "Cathode (-): Pure Silver | Anode (+): Steel spoon | Electrolyte: NaCl(aq)",
+                    "Cathode (-): Steel spoon | Anode (+): Graphite | Electrolyte: H₂SO₄(aq)"
+                ],
+                correct: 0,
+                explanation: "သတ္တုရည်စိမ်လိုသော ပစ္စည်း (Steel spoon) ကို Cathode (-), ငွေစင်ပြား (Pure Silver) ကို Anode (+) နှင့် ငွေအိုင်းယွန်းပါသော AgNO₃(aq) ကို လျှပ်လိုက်ရည်အဖြစ် သုံးရပါမည်။"
+            }
+        ];
+
+        function renderCh4Quiz() {
+            const box = document.getElementById('ch4-quiz-container');
+            box.innerHTML = ch4QuizData.map((item, qIdx) => `
+                <div class="p-4 sm:p-5 rounded-xl bg-abyss-900/95 border border-cyan-900 space-y-3">
+                    <div class="text-sm sm:text-base font-semibold text-white myanmar-text">${item.q}</div>
+                    <div class="grid grid-cols-1 gap-2">
+                        ${item.options.map((opt, oIdx) => `
+                            <button onclick="checkCh4Answer(${qIdx}, ${oIdx}, this)"
+                                class="ch4-opt-${qIdx} text-left px-4 py-2.5 rounded-xl bg-abyss-950 hover:bg-cyan-950 border border-cyan-800/80 text-xs sm:text-sm text-cyan-100 myanmar-text transition">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="ch4-exp-${qIdx}" class="hidden p-3 rounded-xl text-xs sm:text-sm myanmar-text"></div>
+                </div>
+            `).join('');
+        }
+
+        window.checkCh4Answer = function(qIdx, oIdx, btnEl) {
+            const item = ch4QuizData[qIdx];
+            const expEl = document.getElementById(`ch4-exp-${qIdx}`);
+            const allBtns = document.querySelectorAll(`.ch4-opt-${qIdx}`);
+
+            allBtns.forEach((b, idx) => {
+                b.classList.remove('border-emerald-400', 'bg-emerald-500/20', 'border-rose-500', 'bg-rose-500/20');
+                if (idx === item.correct) {
+                    b.classList.add('border-emerald-400', 'bg-emerald-500/20', 'text-emerald-200');
+                }
+            });
+
+            if (oIdx === item.correct) {
+                expEl.className = "p-3 rounded-xl bg-emerald-950/80 border border-emerald-500/50 text-emerald-200 text-xs sm:text-sm myanmar-text";
+                expEl.innerHTML = `✅ <strong>မှန်ကန်ပါသည်!</strong> ${item.explanation}`;
+            } else {
+                btnEl.classList.add('border-rose-500', 'bg-rose-500/20', 'text-rose-200');
+                expEl.className = "p-3 rounded-xl bg-rose-950/80 border border-rose-500/50 text-rose-200 text-xs sm:text-sm myanmar-text";
+                expEl.innerHTML = `❌ <strong>ပြန်လည်စဉ်းစားကြည့်ပါဗျာ။</strong> ${item.explanation}`;
+            }
+            expEl.classList.remove('hidden');
+        };
+
+        window.addEventListener('load', () => {
+            initCell3D();
+            initPlating3D();
+            renderCh4Quiz();
+        });
+    </script>
+</body>
+</html>
