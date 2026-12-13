@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="my" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 5: The Behaviour of Metals and Metallurgy — Grade 11 Chemistry 3D Lab</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Three.js r128 & OrbitControls -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+    <!-- Google Fonts: Plus Jakarta Sans, JetBrains Mono & Padauk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Padauk:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Padauk', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                        myanmar: ['Padauk', 'sans-serif']
+                    },
+                    colors: {
+                        forge: {
+                            800: '#1e2230',
+                            900: '#141720',
+                            950: '#0c0d12'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', 'Padauk', sans-serif;
+            background-color: #0c0d12;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+        .myanmar-text {
+            font-family: 'Padauk', 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.85;
+            letter-spacing: 0.01em;
+        }
+        .glass-panel {
+            background: rgba(20, 23, 32, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(249, 115, 22, 0.24);
+        }
+        .molten-box {
+            background: linear-gradient(135deg, rgba(249, 115, 22, 0.16), rgba(234, 179, 8, 0.06));
+            border-left: 4px solid #f97316;
+        }
+        .steel-box {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(14, 165, 233, 0.05));
+            border-left: 4px solid #38bdf8;
+        }
+        .brass-box {
+            background: linear-gradient(135deg, rgba(234, 179, 8, 0.16), rgba(249, 115, 22, 0.05));
+            border-left: 4px solid #eab308;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #0c0d12; }
+        ::-webkit-scrollbar-thumb { background: #262b3d; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #f97316; }
+    </style>
+</head>
+<body class="bg-forge-950 text-slate-200 min-h-screen flex flex-col">
+
+    <!-- =========================================================
+         TOP STICKY NAVIGATION BAR
+         ========================================================= -->
+    <nav class="sticky top-0 z-50 bg-forge-950/92 backdrop-blur-md border-b border-orange-500/25">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 gap-2">
+                <!-- Left: Main Portal & Chapter 4 -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <a href="index.html" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-forge-900 hover:bg-orange-950/70 border border-orange-500/35 text-xs sm:text-sm font-semibold text-orange-300 transition">
+                        <span>← Portal <span class="hidden sm:inline text-slate-400">(index.html)</span></span>
+                    </a>
+                    <a href="chapter4.html" class="hidden md:inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-forge-900 hover:bg-sky-950/70 border border-sky-500/35 text-xs font-medium text-sky-300 transition">
+                        <span>← Ch 4: Electrolysis</span>
+                    </a>
+                </div>
+
+                <!-- Center: Chapter 5 Title Badge -->
+                <div class="hidden lg:flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-forge-900 border border-orange-500/30 text-xs font-mono text-amber-300">
+                    <span class="w-2 h-2 rounded-full bg-orange-500 animate-pulse"></span>
+                    <span>Chapter 5 • The Behaviour of Metals & Metallurgy</span>
+                </div>
+
+                <!-- Right: Next Chapter -->
+                <a href="chapter6.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-500 hover:to-amber-500 text-xs sm:text-sm font-bold text-white shadow-md shadow-orange-600/25 transition shrink-0">
+                    <span>Ch 6: Non-metals →</span>
+                </a>
+            </div>
+
+            <!-- Mobile Section Jump Strip -->
+            <div class="flex lg:hidden overflow-x-auto py-2 space-x-2 border-t border-slate-800 text-xs">
+                <a href="#sec-5-1" class="px-3 py-1.5 rounded-lg bg-forge-900 text-orange-300 whitespace-nowrap border border-slate-800">5.1 Reactivity</a>
+                <a href="#sec-5-2" class="px-3 py-1.5 rounded-lg bg-forge-900 text-sky-300 whitespace-nowrap border border-slate-800">5.2 Extraction</a>
+                <a href="#sec-5-3" class="px-3 py-1.5 rounded-lg bg-forge-900 text-amber-300 whitespace-nowrap border border-slate-800">5.3 3D Furnace Lab</a>
+                <a href="#sec-5-4" class="px-3 py-1.5 rounded-lg bg-forge-900 text-yellow-300 whitespace-nowrap border border-slate-800">5.4 3D Alloys</a>
+                <a href="#sec-5-5" class="px-3 py-1.5 rounded-lg bg-forge-900 text-sky-300 whitespace-nowrap border border-slate-800">5.5 Corrosion</a>
+                <a href="#sec-quiz" class="px-3 py-1.5 rounded-lg bg-forge-900 text-orange-300 whitespace-nowrap border border-slate-800">Quiz</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- =========================================================
+         HERO HEADER BANNER
+         ========================================================= -->
+    <header class="relative overflow-hidden border-b border-orange-500/20 bg-gradient-to-b from-forge-900 via-forge-950 to-forge-950 py-10 sm:py-14">
+        <div class="absolute -top-24 right-10 w-80 h-80 bg-orange-600/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 left-10 w-80 h-80 bg-sky-500/12 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-wrap items-center gap-2.5 mb-4">
+                <span class="px-3 py-1 rounded-lg bg-orange-500/20 border border-orange-400/40 text-orange-300 font-mono text-xs font-bold uppercase tracking-wider">
+                    CHAPTER 05 / 08 • GRADE 11 CHEMISTRY
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-sky-500/15 border border-sky-400/35 text-sky-300 text-xs font-medium">
+                    🔥 Molten Iron & Steel-Slate 3D Lab
+                </span>
+                <span class="text-xs text-slate-400">Myanmar New Curriculum</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+                Chapter 5: The Behaviour of Metals and Metallurgy
+            </h1>
+            <h2 class="text-xl sm:text-2xl font-bold text-amber-400 mt-2 myanmar-text">
+                သတ္တုများ၏ အပြုအမူနှင့် သတ္တုထုတ်လုပ်ခြင်း
+            </h2>
+
+            <p class="mt-4 text-slate-300 text-sm sm:text-base myanmar-text max-w-4xl">
+                သတ္တုများ၏ ဓာတ်ပြုမှုအစီအစဉ် (<strong>Reactivity Series</strong>)၊ သတ္တုရိုင်းများမှ သတ္တုစင်ထုတ်ယူခြင်း (<strong>Metallurgy</strong>)၊ စက်မှုလုပ်ငန်းသုံး <strong>Blast Furnace</strong> နှင့် <strong>Hall-Héroult Cell</strong> တို့၏ 3D လုပ်ဆောင်ပုံများ၊ သတ္တုစပ်များ (<strong>Alloys</strong>) နှင့် သံချေးတက်ခြင်းမှ ကာကွယ်နည်းများကို အပြန်အလှန်တုံ့ပြန်နိုင်သော 3D Lab များဖြင့် လေ့လာကြပါမည်။
+            </p>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         MAIN CONTENT: STICKY LEFT SIDEBAR + RIGHT CONTENT STREAM
+         ========================================================= -->
+    <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-grow">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+            <!-- LEFT STICKY SIDEBAR (Desktop) -->
+            <aside class="hidden lg:block lg:col-span-3 sticky top-20 space-y-5">
+                <!-- Table of Contents -->
+                <div class="glass-panel rounded-2xl p-4 space-y-2">
+                    <div class="text-xs font-mono font-bold uppercase tracking-wider text-orange-400 px-2 pb-1.5 border-b border-slate-800">
+                        Chapter Contents
+                    </div>
+                    <nav id="toc-nav" class="flex flex-col space-y-1 text-xs">
+                        <a href="#sec-5-1" data-target="sec-5-1" class="toc-link px-3 py-2 rounded-xl text-slate-300 hover:bg-orange-500/15 hover:text-orange-300 transition">
+                            5.1 Metals & Reactivity Series
+                        </a>
+                        <a href="#sec-5-2" data-target="sec-5-2" class="toc-link px-3 py-2 rounded-xl text-slate-300 hover:bg-orange-500/15 hover:text-orange-300 transition">
+                            5.2 Extraction of Metals (Metallurgy)
+                        </a>
+                        <a href="#sec-5-3" data-target="sec-5-3" class="toc-link px-3 py-2 rounded-xl text-slate-300 hover:bg-orange-500/15 hover:text-orange-300 transition">
+                            5.3 Important Metals (Al, Fe, Pb, Cu)
+                        </a>
+                        <a href="#sec-5-4" data-target="sec-5-4" class="toc-link px-3 py-2 rounded-xl text-slate-300 hover:bg-orange-500/15 hover:text-orange-300 transition">
+                            5.4 Alloys & Improving Properties
+                        </a>
+                        <a href="#sec-5-5" data-target="sec-5-5" class="toc-link px-3 py-2 rounded-xl text-slate-300 hover:bg-orange-500/15 hover:text-orange-300 transition">
+                            5.5 Corrosion, Protection & Recycling
+                        </a>
+                        <a href="#sec-quiz" data-target="sec-quiz" class="toc-link px-3 py-2 rounded-xl text-slate-300 hover:bg-orange-500/15 hover:text-orange-300 transition">
+                            ✓ Concept Check Quiz
+                        </a>
+                    </nav>
+                </div>
+
+                <!-- Quick-Reference Summary Card -->
+                <div class="glass-panel rounded-2xl p-4 border border-sky-500/30 space-y-3">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                        <span class="text-xs font-mono font-bold uppercase text-sky-400">⚒️ Quick Reference</span>
+                        <span class="text-[10px] font-mono text-amber-300">Ch 05</span>
+                    </div>
+
+                    <div class="space-y-2 font-mono text-[11px]">
+                        <div class="text-orange-300 font-bold uppercase">Extraction by Reactivity:</div>
+                        <div class="p-2 rounded-lg bg-forge-950 border border-orange-500/30">
+                            <span class="text-orange-400 font-bold">K – Al:</span> <span class="text-slate-200">Electrolysis of molten ore</span>
+                        </div>
+                        <div class="p-2 rounded-lg bg-forge-950 border border-amber-500/30">
+                            <span class="text-amber-300 font-bold">Zn – Pb:</span> <span class="text-slate-200">Carbon / CO Reduction</span>
+                        </div>
+                        <div class="p-2 rounded-lg bg-forge-950 border border-sky-500/30">
+                            <span class="text-sky-300 font-bold">Cu – Ag:</span> <span class="text-slate-200">Roasting / Heating in air</span>
+                        </div>
+                        <div class="p-2 rounded-lg bg-forge-950 border border-yellow-500/30">
+                            <span class="text-yellow-300 font-bold">Au – Pt:</span> <span class="text-slate-200">Found Native (uncombined)</span>
+                        </div>
+
+                        <div class="text-amber-300 font-bold uppercase pt-1">Key Alloys:</div>
+                        <div class="p-2 rounded-lg bg-forge-950 border border-slate-800 text-slate-300 leading-relaxed">
+                            • <strong>Brass:</strong> Cu + Zn<br>
+                            • <strong>Bronze:</strong> Cu + Sn<br>
+                            • <strong>Steel:</strong> Fe + C<br>
+                            • <strong>Stainless:</strong> Fe + Cr + Ni<br>
+                            • <strong>Duralumin:</strong> Al + Cu + Mg + Mn<br>
+                            • <strong>Solder:</strong> Pb + Sn
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- RIGHT MAIN CONTENT COLUMN -->
+            <main class="lg:col-span-9 space-y-16">
+
+                <!-- =========================================================
+                     SECTION 5.1: METALS & REACTIVITY SERIES
+                     ========================================================= -->
+                <section id="sec-5-1" class="scroll-mt-24 space-y-6">
+                    <div class="flex items-center gap-3 border-b border-slate-800 pb-3">
+                        <span class="w-10 h-10 rounded-xl bg-orange-500/20 border border-orange-400/40 text-orange-300 font-mono font-bold flex items-center justify-center">5.1</span>
+                        <div>
+                            <h2 class="text-2xl font-bold text-white">Metals and the Reactivity Series</h2>
+                            <p class="text-sm text-amber-300 myanmar-text">သတ္တုများ၏ ဂုဏ်သတ္တိများနှင့် ဓာတ်ပြုမှုအစီအစဉ် (Reactivity Series)</p>
+                        </div>
+                    </div>
+
+                    <!-- Physical vs Chemical Properties + Reactivity Banner -->
+                    <div class="glass-panel rounded-2xl p-6 space-y-5">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="steel-box p-4 rounded-xl space-y-1.5">
+                                <div class="font-mono text-xs font-bold text-sky-400">PHYSICAL PROPERTIES OF METALS</div>
+                                <h3 class="text-base font-bold text-white">ရုပ်ပိုင်းဆိုင်ရာ ဂုဏ်သတ္တိများ</h3>
+                                <p class="text-xs sm:text-sm text-slate-200 myanmar-text">
+                                    • လျှပ်စစ်နှင့် အပူ ကောင်းစွာ စီးကူးနိုင်သည် (Delocalized electrons ကြောင့်)။<br>
+                                    • နန်းဆွဲခံနိုင်ခြင်း (<strong>Ductile</strong>) နှင့် အပြားခတ်ခံနိုင်ခြင်း (<strong>Malleable</strong>) ရှိသည်။<br>
+                                    • သတ္တုရောင်တောက်ပခြင်း (Lustrous)၊ သိပ်သည်းဆနှင့် အရည်ပျော်မှတ် မြင့်မားခြင်း (ခြွင်းချက်- $\text{Hg}$ အရည်၊ $\text{Na/K}$ ပျော့ပျောင်း)။
+                                </p>
+                            </div>
+
+                            <div class="molten-box p-4 rounded-xl space-y-1.5">
+                                <div class="font-mono text-xs font-bold text-orange-400">CHEMICAL PROPERTIES OF METALS</div>
+                                <h3 class="text-base font-bold text-white">ဓာတုပိုင်းဆိုင်ရာ ဂုဏ်သတ္တိများ</h3>
+                                <p class="text-xs sm:text-sm text-slate-200 myanmar-text">
+                                    • ဗယ်လင်စီ အီလက်ထရွန်များ စွန့်လွှတ်၍ <strong>Positive Ions (Cations)</strong> ဖြစ်လွယ်သော Electropositive ဒြပ်စင်များ ဖြစ်သည်။<br>
+                                    • အောက်ဆီဂျင်နှင့် ပေါင်းစပ်၍ <strong>Basic Oxides</strong> (သို့မဟုတ် Amphoteric Oxides: $\text{Al}_2\text{O}_3, \text{ZnO}, \text{PbO}$) ဖြစ်ပေါ်သည်။<br>
+                                    • အက်ဆစ်အပျော့များနှင့် ဓာတ်ပြုလျှင် <strong>Hydrogen ($\text{H}_2$) ဓာတ်ငွေ့</strong> ထုတ်ပေးသည် ($\text{H}$ အထက်ရှိ သတ္တုများ)။
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Reactivity Series Visual Ladder -->
+                        <div class="p-4 rounded-2xl bg-forge-950 border border-orange-500/30 space-y-2.5">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="text-xs font-mono font-bold uppercase text-amber-400">THE REACTIVITY SERIES (Most Reactive → Least Reactive)</span>
+                                <span class="text-xs text-slate-400">[C] and [H] shown as reference non-metals</span>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-1.5 font-mono text-xs sm:text-sm">
+                                <span class="px-2.5 py-1 rounded-lg bg-orange-600/30 border border-orange-500 text-orange-200 font-bold">K</span>
+                                <span class="text-slate-500">&gt;</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-orange-600/30 border border-orange-500 text-orange-200 font-bold">Na</span>
+                                <span class="text-slate-500">&gt;</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-orange-600/25 border border-orange-500/80 text-orange-200 font-bold">Ca</span>
+                                <span class="text-slate-500">&gt;</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-orange-600/25 border border-orange-500/80 text-orange-200 font-bold">Mg</span>
+                                <span class="text-slate-500">&gt;</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-orange-600/20 border border-orange-500/70 text-orange-200 font-bold">Al</span>
+                                <span class="text-slate-500">&gt;</span>
+                                <span class="px-2 py-1 rounded-lg bg-slate-800 border border-amber-400 text-amber-300 font-bold">[C]</span>
+                                <span class="text-slate-500">&gt;</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-500/70 text-amber-200 font-bold">Zn</span>
+                                <span class="text-slate-500">&gt;</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-500/70 text-amber-200 font-bold">Fe</span>
+                                <span class="text-slate-500">&gt;</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-500/70 text-amber-200 font-bold">Pb</span>
+                                <span class="text-slate-500">&gt;</span>
+                                <span class="px-2 py-1 rounded-lg bg-slate-800 border border-sky-400 text-sky-300 font-bold">[H]</span>
+                                <span class="text-slate-500">&gt;</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-sky-500/20 border border-sky-500/70 text-sky-200 font-bold">Cu</span>
+                                <span class="text-slate-500">&gt;</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-sky-500/20 border border-sky-500/70 text-sky-200 font-bold">Hg</span>
+                                <span class="text-slate-500">&gt;</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-sky-500/15 border border-sky-500/60 text-sky-200 font-bold">Ag</span>
+                                <span class="text-slate-500">&gt;</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-yellow-500/20 border border-yellow-400 text-yellow-300 font-bold">Au</span>
+                            </div>
+                        </div>
+
+                        <!-- Reactions with Water, Steam & Dilute Acids Summary -->
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                                <thead>
+                                    <tr class="border-b border-slate-700 text-amber-300 font-mono">
+                                        <th class="py-2 pr-3">Metal Group</th>
+                                        <th class="py-2 px-3">With Cold Water / Steam</th>
+                                        <th class="py-2 pl-3">With Dilute Acids (HCl / H₂SO₄)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-800/80 myanmar-text">
+                                    <tr>
+                                        <td class="py-2 pr-3 font-mono font-bold text-orange-400">K, Na, Ca</td>
+                                        <td class="py-2 px-3">ရေအေးနှင့် ဓာတ်ပြုပြီး <strong>Metal Hydroxide + H₂</strong> ထွက်သည် (K, Na မီးတောက်နိုင်သည်)။</td>
+                                        <td class="py-2 pl-3 text-rose-300">အလွန်ပြင်းထန်စွာ ပေါက်ကွဲဓာတ်ပြုသည် (Unsafe in lab)။</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2 pr-3 font-mono font-bold text-amber-300">Mg, Al, Zn, Fe</td>
+                                        <td class="py-2 px-3">ရေအေးနှင့် မပြုသလောက်ဖြစ်ပြီး <strong>ရေနွေးငွေ့ (Steam)</strong> နှင့်ပြုမှ <strong>Metal Oxide + H₂</strong> ထွက်သည်။</td>
+                                        <td class="py-2 pl-3">တဖြည်းဖြည်း ဓာတ်ပြုပြီး <strong>Salt + H₂(g)</strong> ထွက်သည် (Mg အမြန်ဆုံး၊ Fe အနှေးဆုံး)။</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2 pr-3 font-mono font-bold text-sky-300">Cu, Hg, Ag, Au</td>
+                                        <td class="py-2 px-3 text-slate-400">ရေအေးရော ရေနွေးငွေ့နှင့်ပါ <strong>လုံးဝ ဓာတ်မပြုပါ</strong>။</td>
+                                        <td class="py-2 pl-3 text-slate-400">[H] အောက်တွင်ရှိသဖြင့် Dilute Acid မှ H₂ မထုတ်နိုင်ပါ။</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- INTERACTIVE SIMULATOR: DISPLACEMENT & THERMAL DECOMPOSITION -->
+                        <div class="p-5 rounded-2xl bg-forge-950 border border-orange-500/35 space-y-4 shadow-xl">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
+                                <div>
+                                    <span class="text-xs font-mono font-bold uppercase text-orange-400">Interactive Simulator • Section 5.1</span>
+                                    <h3 class="text-base sm:text-lg font-bold text-white">Displacement & Thermal Decomposition Simulator</h3>
+                                </div>
+
+                                <!-- Mode Tabs -->
+                                <div class="flex gap-1.5">
+                                    <button onclick="switch51Tab('disp')" id="tab-51-disp" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-orange-600 to-amber-600 text-white shadow transition">
+                                        Tab A: Displacement Tester
+                                    </button>
+                                    <button onclick="switch51Tab('therm')" id="tab-51-therm" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-forge-900 hover:bg-slate-800 text-slate-300 border border-slate-700 transition">
+                                        Tab B: Thermal Decomposition
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- TAB A: DISPLACEMENT TESTER -->
+                            <div id="panel-51-disp" class="space-y-4">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-mono text-sky-300 mb-1">1. Solid Metal Strip (A)</label>
+                                        <select id="disp-metal" class="w-full px-3.5 py-2.5 rounded-xl bg-forge-900 border border-sky-500/50 font-mono text-sm text-white">
+                                            <option value="Mg">Magnesium ribbon, Mg(s)</option>
+                                            <option value="Zn" selected>Zinc strip, Zn(s)</option>
+                                            <option value="Fe">Iron nail, Fe(s)</option>
+                                            <option value="Cu">Copper wire, Cu(s)</option>
+                                            <option value="Ag">Silver foil, Ag(s)</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-mono text-orange-300 mb-1">2. Aqueous Salt Solution (BC)</label>
+                                        <select id="disp-salt" class="w-full px-3.5 py-2.5 rounded-xl bg-forge-900 border border-orange-500/50 font-mono text-sm text-white">
+                                            <option value="MgSO4">Magnesium Sulphate, MgSO₄(aq)</option>
+                                            <option value="ZnSO4">Zinc Sulphate, ZnSO₄(aq)</option>
+                                            <option value="FeSO4">Iron(II) Sulphate, FeSO₄(aq)</option>
+                                            <option value="CuSO4" selected>Copper(II) Sulphate, CuSO₄(aq)</option>
+                                            <option value="AgNO3">Silver Nitrate, AgNO₃(aq)</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div id="disp-result-box" class="p-4 rounded-xl bg-forge-900 border border-slate-800 space-y-2.5">
+                                    <!-- Injected by JS -->
+                                </div>
+                            </div>
+
+                            <!-- TAB B: THERMAL DECOMPOSITION EXPLORER -->
+                            <div id="panel-51-therm" class="hidden space-y-4">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-mono text-orange-300 mb-1">1. Metal Reactivity Group</label>
+                                        <select id="therm-group" class="w-full px-3.5 py-2.5 rounded-xl bg-forge-900 border border-orange-500/50 font-mono text-xs sm:text-sm text-white">
+                                            <option value="high">Very Reactive: K, Na (Group IA)</option>
+                                            <option value="mid" selected>Moderately Reactive: Ca, Mg, Zn, Fe, Pb, Cu</option>
+                                            <option value="low">Unreactive: Ag, Hg</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-mono text-sky-300 mb-1">2. Compound Type Heated (Δ)</label>
+                                        <select id="therm-anion" class="w-full px-3.5 py-2.5 rounded-xl bg-forge-900 border border-sky-500/50 font-mono text-xs sm:text-sm text-white">
+                                            <option value="carbonate" selected>Metal Carbonate (MCO₃ / M₂CO₃)</option>
+                                            <option value="nitrate">Metal Nitrate (M(NO₃)₂ / MNO₃)</option>
+                                            <option value="hydroxide">Metal Hydroxide (M(OH)₂ / MOH)</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div id="therm-result-box" class="p-4 rounded-xl bg-forge-900 border border-slate-800 space-y-2.5">
+                                    <!-- Injected by JS -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =========================================================
+                     SECTION 5.2: PROCESS OF THE EXTRACTION OF METALS
+                     ========================================================= -->
+                <section id="sec-5-2" class="scroll-mt-24 space-y-6">
+                    <div class="flex items-center gap-3 border-b border-slate-800 pb-3">
+                        <span class="w-10 h-10 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-300 font-mono font-bold flex items-center justify-center">5.2</span>
+                        <div>
+                            <h2 class="text-2xl font-bold text-white">Process of the Extraction of Metals (Metallurgy)</h2>
+                            <p class="text-sm text-amber-300 myanmar-text">သတ္တုရိုင်းများမှ သတ္တုစင် ထုတ်ယူခြင်း အဆင့်ဆင့်</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel rounded-2xl p-6 space-y-5">
+                        <!-- Key Definitions -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm myanmar-text">
+                            <div class="p-4 rounded-xl bg-forge-950 border border-slate-800 space-y-1.5">
+                                <span class="font-mono text-xs font-bold text-amber-400">MINERAL vs. ORE & GANGUE</span>
+                                <p>
+                                    • <strong>Mineral (တွင်းထွက်):</strong> ကမ္ဘာ့မြေလွှာတွင် သဘာဝအတိုင်း တွေ့ရသော သတ္တုဒြပ်ပေါင်း။<br>
+                                    • <strong>Ore (သတ္တုရိုင်း):</strong> စီးပွားရေးအရ တွက်ခြေကိုက်စွာ သတ္တုထုတ်ယူနိုင်သော တွင်းထွက် (ဥပမာ- Bauxite, Haematite)။<br>
+                                    • <strong>Gangue (သဲကျောက်အညစ်အကြေး):</strong> သတ္တုရိုင်းနှင့် ရောပါနေသော မလိုအပ်သည့် သဲ၊ မြေစေး၊ ကျောက်များ။
+                                </p>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-forge-950 border border-slate-800 space-y-1.5">
+                                <span class="font-mono text-xs font-bold text-sky-400">ROASTING vs. CALCINATION</span>
+                                <p>
+                                    • <strong>Froth Flotation:</strong> Sulphide ores ($\text{ZnS, PbS, CuFeS}_2$) များကို ရေ+ထင်းရှူးဆီဖြင့် အမြှုပ်ထစေပြီး Gangue မှ ခွဲထုတ်ခြင်း။<br>
+                                    • <strong>Roasting:</strong> Sulphide ore ကို လေအလုံအလောက်ဖြင့် ပြင်းထန်စွာ အပူပေး၍ Oxide ပြောင်းခြင်း (<code class="text-orange-300">2ZnS + 3O₂ → 2ZnO + 2SO₂</code>)။<br>
+                                    • <strong>Calcination:</strong> Carbonate ore ကို လေမဲ့/လေနည်းအခြေအနေတွင် အပူပေး၍ Oxide ပြောင်းခြင်း (<code class="text-sky-300">CaCO₃ → CaO + CO₂</code>)။
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- SVG 4-Stage Metallurgy Pipeline Diagram -->
+                        <div class="p-4 rounded-2xl bg-forge-950 border border-slate-800 overflow-x-auto">
+                            <h3 class="text-sm sm:text-base font-bold text-white mb-3">4-Stage Metallurgy Extraction Pipeline</h3>
+                            <svg viewBox="0 0 800 185" class="w-full min-w-[660px] h-auto">
+                                <!-- Stage 1 -->
+                                <rect x="10" y="20" width="170" height="145" rx="12" fill="#141720" stroke="#38bdf8" stroke-width="1.8"/>
+                                <text x="95" y="45" fill="#38bdf8" font-family="JetBrains Mono" font-size="11" font-weight="bold" text-anchor="middle">STAGE 1</text>
+                                <text x="95" y="65" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">Mining &amp; Crushing</text>
+                                <text x="95" y="90" fill="#cbd5e1" font-size="10.5" text-anchor="middle">Extract raw ore from</text>
+                                <text x="95" y="106" fill="#cbd5e1" font-size="10.5" text-anchor="middle">earth &amp; crush into</text>
+                                <text x="95" y="122" fill="#cbd5e1" font-size="10.5" text-anchor="middle">fine powder</text>
+
+                                <!-- Arrow 1->2 -->
+                                <line x1="182" y1="92" x2="210" y2="92" stroke="#f97316" stroke-width="2.5"/>
+                                <polygon points="216,92 206,86 206,98" fill="#f97316"/>
+
+                                <!-- Stage 2 -->
+                                <rect x="218" y="20" width="175" height="145" rx="12" fill="#141720" stroke="#eab308" stroke-width="1.8"/>
+                                <text x="305" y="45" fill="#eab308" font-family="JetBrains Mono" font-size="11" font-weight="bold" text-anchor="middle">STAGE 2</text>
+                                <text x="305" y="65" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">Concentration</text>
+                                <text x="305" y="90" fill="#cbd5e1" font-size="10.5" text-anchor="middle">Remove gangue via</text>
+                                <text x="305" y="106" fill="#fde047" font-size="10.5" font-weight="bold" text-anchor="middle">Froth Flotation</text>
+                                <text x="305" y="122" fill="#cbd5e1" font-size="10.5" text-anchor="middle">(or magnetic/chemical)</text>
+
+                                <!-- Arrow 2->3 -->
+                                <line x1="395" y1="92" x2="423" y2="92" stroke="#f97316" stroke-width="2.5"/>
+                                <polygon points="429,92 419,86 419,98" fill="#f97316"/>
+
+                                <!-- Stage 3 -->
+                                <rect x="431" y="20" width="175" height="145" rx="12" fill="#141720" stroke="#f97316" stroke-width="1.8"/>
+                                <text x="518" y="45" fill="#f97316" font-family="JetBrains Mono" font-size="11" font-weight="bold" text-anchor="middle">STAGE 3</text>
+                                <text x="518" y="65" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">Conversion to Oxide</text>
+                                <text x="518" y="90" fill="#fdba74" font-size="10.5" font-weight="bold" text-anchor="middle">Roasting (Sulphides)</text>
+                                <text x="518" y="108" fill="#7dd3fc" font-size="10.5" font-weight="bold" text-anchor="middle">Calcination (Carbonates)</text>
+                                <text x="518" y="126" fill="#cbd5e1" font-size="10.5" text-anchor="middle">→ Pure Metal Oxide</text>
+
+                                <!-- Arrow 3->4 -->
+                                <line x1="608" y1="92" x2="636" y2="92" stroke="#f97316" stroke-width="2.5"/>
+                                <polygon points="642,92 632,86 632,98" fill="#f97316"/>
+
+                                <!-- Stage 4 -->
+                                <rect x="644" y="20" width="146" height="145" rx="12" fill="#141720" stroke="#22c55e" stroke-width="1.8"/>
+                                <text x="717" y="45" fill="#4ade80" font-family="JetBrains Mono" font-size="11" font-weight="bold" text-anchor="middle">STAGE 4</text>
+                                <text x="717" y="65" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">Reduction &amp; Refining</text>
+                                <text x="717" y="90" fill="#fdba74" font-size="10" text-anchor="middle">K–Al: Electrolysis</text>
+                                <text x="717" y="108" fill="#fde047" font-size="10" text-anchor="middle">Zn–Pb: C / CO Smelt</text>
+                                <text x="717" y="126" fill="#7dd3fc" font-size="10" text-anchor="middle">Electro-refining (99.9%)</text>
+                            </svg>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =========================================================
+                     SECTION 5.3: IMPORTANT METALS & 3D INDUSTRIAL FURNACE LAB
+                     ========================================================= -->
+                <section id="sec-5-3" class="scroll-mt-24 space-y-6">
+                    <div class="flex items-center gap-3 border-b border-slate-800 pb-3">
+                        <span class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-300 font-mono font-bold flex items-center justify-center">5.3</span>
+                        <div>
+                            <h2 class="text-2xl font-bold text-white">Extraction of Important Metals (Al, Fe, Pb, Cu)</h2>
+                            <p class="text-sm text-orange-300 myanmar-text">အရေးကြီးသတ္တု (၄) မျိုး ထုတ်လုပ်ပုံနှင့် 3D စက်မှုမီးဖို ဓာတ်ခွဲခန်း</p>
+                        </div>
+                    </div>
+
+                    <!-- THREE.JS 3D INDUSTRIAL FURNACE & HALL-HEROULT CELL SIMULATOR -->
+                    <div class="glass-panel rounded-2xl overflow-hidden border border-orange-500/40 shadow-2xl">
+                        <div class="bg-forge-900/95 px-6 py-4 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <span class="text-xs font-mono uppercase tracking-wider text-orange-400 font-bold">Interactive 3D Lab 01 • Section 5.3</span>
+                                <h3 class="text-lg font-bold text-white">3D Industrial Extraction Simulator (Blast Furnace & Hall-Héroult Cell)</h3>
+                            </div>
+
+                            <!-- 3D Model Mode Switcher -->
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="switch3DFurnace('blast')" id="btn-3d-blast" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-orange-600 to-amber-600 text-white shadow transition">
+                                    1. 3D Blast Furnace (Fe)
+                                </button>
+                                <button onclick="switch3DFurnace('hall')" id="btn-3d-hall" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-forge-950 hover:bg-slate-800 text-slate-300 border border-slate-700 transition">
+                                    2. 3D Hall-Héroult Cell (Al)
+                                </button>
+                                <button onclick="resetFurnaceCamera()" class="px-3 py-2 rounded-xl text-xs font-mono bg-forge-950 hover:bg-slate-800 text-sky-300 border border-sky-500/40 transition" title="Reset 3D Camera">
+                                    ↺ Reset View
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12">
+                            <!-- 3D Viewport -->
+                            <div class="lg:col-span-7 relative bg-forge-950 min-h-[410px] sm:min-h-[460px] flex flex-col">
+                                <div id="furnace-3d-canvas" class="w-full h-full flex-grow cursor-grab active:cursor-grabbing"></div>
+
+                                <!-- Floating Top Legend -->
+                                <div id="furnace-3d-legend" class="absolute top-3 left-3 right-3 flex flex-wrap gap-2 pointer-events-none text-xs"></div>
+
+                                <!-- Floating Bottom Caption -->
+                                <div id="furnace-3d-caption" class="absolute bottom-3 left-3 right-3 px-4 py-2.5 rounded-xl bg-forge-900/95 border border-orange-500/45 text-xs text-slate-200 backdrop-blur-sm myanmar-text"></div>
+                            </div>
+
+                            <!-- Right Zone / Electrode Inspector Panel -->
+                            <div class="lg:col-span-5 p-5 sm:p-6 bg-forge-900/70 border-t lg:border-t-0 lg:border-l border-slate-800 flex flex-col justify-between space-y-4">
+                                <div id="furnace-inspector-body" class="space-y-4">
+                                    <!-- Dynamically populated for Blast Furnace Zones or Hall-Héroult Cell -->
+                                </div>
+
+                                <div class="text-[11px] text-center text-slate-400 pt-2 border-t border-slate-800">
+                                    Drag to orbit 360° • Scroll to zoom • Click zones above to inspect reactions
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Detailed Cards for All 4 Curriculum Metals (Al, Fe, Pb, Cu) -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <!-- 1. Aluminium (Al) -->
+                        <div class="glass-panel rounded-2xl p-5 space-y-2.5 border border-sky-500/35">
+                            <div class="flex items-center justify-between">
+                                <span class="font-mono text-xs font-bold text-sky-400">01. ALUMINIUM (Al) • ELECTROLYSIS</span>
+                                <span class="text-xs px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 font-mono">Bauxite: Al₂O₃·2H₂O</span>
+                            </div>
+                            <h3 class="text-base font-bold text-white">Bayer Purification & Hall-Héroult Process</h3>
+                            <p class="text-xs text-slate-300 myanmar-text">
+                                • <strong>Cryolite ($\text{Na}_3\text{AlF}_6$) & Fluorspar ($\text{CaF}_2$):</strong> သန့်စင်ပြီး Alumina ($\text{Al}_2\text{O}_3$) ၏ အရည်ပျော်မှတ်ကို $2050^\circ\text{C}$ မှ <strong>$\sim 950^\circ\text{C}$</strong> သို့ လျှော့ချပေးပြီး လျှပ်စစ်စီးကူးမှု ကောင်းစေသည်။<br>
+                                • <strong>Cathode (-):</strong> $\text{Al}^{3+} + 3e^- \rightarrow \text{Al}(l)$ (အောက်ခြေတွင် စုပုံသည်)<br>
+                                • <strong>Anode (+):</strong> $2\text{O}^{2-} \rightarrow \text{O}_2(g) + 4e^-$ (ထွက်လာသော $\text{O}_2$ သည် အပူချိန်မြင့် Carbon Anode နှင့် ဓာတ်ပြုပြီး $\text{CO}_2$ ဖြစ်သွားသဖြင့် Anode တုံးများကို မကြာခဏ လဲလှယ်ပေးရသည်)။
+                            </p>
+                        </div>
+
+                        <!-- 2. Iron (Fe) -->
+                        <div class="glass-panel rounded-2xl p-5 space-y-2.5 border border-orange-500/35">
+                            <div class="flex items-center justify-between">
+                                <span class="font-mono text-xs font-bold text-orange-400">02. IRON (Fe) • BLAST FURNACE</span>
+                                <span class="text-xs px-2 py-0.5 rounded bg-orange-500/15 text-orange-300 font-mono">Haematite: Fe₂O₃</span>
+                            </div>
+                            <h3 class="text-base font-bold text-white">Raw Materials: Haematite, Coke & Limestone</h3>
+                            <p class="text-xs text-slate-300 myanmar-text">
+                                • <strong>Formation of CO:</strong> $\text{C} + \text{O}_2 \rightarrow \text{CO}_2$, ထို့နောက် $\text{CO}_2 + \text{C} \rightarrow 2\text{CO}$ (အဓိက Reducing Agent)။<br>
+                                • <strong>Reduction of Ore:</strong> $\text{Fe}_2\text{O}_3 + 3\text{CO} \rightarrow 2\text{Fe}(l) + 3\text{CO}_2(g)$<br>
+                                • <strong>Slag Formation (ချော်ရည်):</strong> ထုံးကျောက် $\text{CaCO}_3 \rightarrow \text{CaO} + \text{CO}_2$ ပြိုကွဲပြီး သဲအညစ်အကြေး ($\text{SiO}_2$) ကို ဖယ်ရှားပေးသည်- <code class="text-amber-300 font-mono">CaO + SiO₂ → CaSiO₃ (Slag)</code>။ (Slag သည် သိပ်သည်းဆပိုနည်းသဖြင့် Molten Iron အပေါ်တွင် ပေါလောပေါ်နေပြီး သံရည်ကို ပြန်လည်ဓာတ်တိုးခြင်းမှ ကာကွယ်ပေးသည်)။
+                            </p>
+                        </div>
+
+                        <!-- 3. Lead (Pb) -->
+                        <div class="glass-panel rounded-2xl p-5 space-y-2.5 border border-slate-600/60">
+                            <div class="flex items-center justify-between">
+                                <span class="font-mono text-xs font-bold text-amber-300">03. LEAD (Pb) • ROASTING & SMELTING</span>
+                                <span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">Galena: PbS</span>
+                            </div>
+                            <h3 class="text-base font-bold text-white">Roasting Galena & Coke Reduction</h3>
+                            <p class="text-xs text-slate-300 myanmar-text">
+                                • <strong>Step 1 (Roasting):</strong> Galena ($\text{PbS}$) ကို လေထဲတွင် အပူပေး၍ Lead(II) Oxide ပြောင်းသည်- <br><code class="text-orange-300 font-mono">2PbS(s) + 3O₂(g) → 2PbO(s) + 2SO₂(g)</code><br>
+                                • <strong>Step 2 (Reduction):</strong> $\text{PbO}$ ကို Coke ($\text{C}$) နှင့် Limestone ထည့်၍ Blast Furnace အသေးစားတွင် အပူပေးလျှင် ခဲသတ္တုရည် ထွက်ရှိသည်- <br><code class="text-sky-300 font-mono">PbO(s) + C(s) → Pb(l) + CO(g)</code>
+                            </p>
+                        </div>
+
+                        <!-- 4. Copper (Cu) -->
+                        <div class="glass-panel rounded-2xl p-5 space-y-2.5 border border-amber-500/35">
+                            <div class="flex items-center justify-between">
+                                <span class="font-mono text-xs font-bold text-orange-400">04. COPPER (Cu) • SMELTING & REFINING</span>
+                                <span class="text-xs px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 font-mono">Pyrites: CuFeS₂</span>
+                            </div>
+                            <h3 class="text-base font-bold text-white">Blister Copper & Electrolytic Refining</h3>
+                            <p class="text-xs text-slate-300 myanmar-text">
+                                • <strong>Smelting to Blister Copper:</strong> $\text{CuFeS}_2$ ကို Roasting/Smelting လုပ်ရာမှ ၉၈% စင်ကြယ်သော Blister Copper ($\text{Cu}_2\text{S} + 2\text{Cu}_2\text{O} \rightarrow 6\text{Cu} + \text{SO}_2$) ရရှိသည်။<br>
+                                • <strong>Electrolytic Refining (99.99% Pure):</strong> Impure Cu ကို <strong>Anode (+)</strong>၊ Pure Cu ပြားပါးကို <strong>Cathode (-)</strong> နှင့် $\text{CuSO}_4(aq)$ ကို လျှပ်လိုက်ရည်အဖြစ် သုံးသည်။ အဖိုးတန်သတ္တုများ ($\text{Ag, Au}$) သည် Anode အောက်ခြေတွင် <strong>Anode Mud</strong> အဖြစ် အနည်ကျကျန်ရစ်သည်။
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =========================================================
+                     SECTION 5.4: ALLOYS & IMPROVING PROPERTIES + 3D LATTICE LAB
+                     ========================================================= -->
+                <section id="sec-5-4" class="scroll-mt-24 space-y-6">
+                    <div class="flex items-center gap-3 border-b border-slate-800 pb-3">
+                        <span class="w-10 h-10 rounded-xl bg-yellow-500/20 border border-yellow-400/40 text-yellow-300 font-mono font-bold flex items-center justify-center">5.4</span>
+                        <div>
+                            <h2 class="text-2xl font-bold text-white">Improving Properties of Metals — Alloys</h2>
+                            <p class="text-sm text-amber-300 myanmar-text">သတ္တုစပ်များ (Alloys) ပြုလုပ်ခြင်းနှင့် 3D အက်တမ်အလွှာ နှိုင်းယှဉ်ချက်</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel rounded-2xl p-6 space-y-5">
+                        <p class="text-xs sm:text-sm text-slate-200 myanmar-text">
+                            <strong>Alloy (သတ္တုစပ်)</strong> ဆိုသည်မှာ သတ္တုတစ်မျိုးကို အခြားသတ္တု (သို့မဟုတ် Carbon ကဲ့သို့ သတ္တုမဟုတ်သော ဒြပ်စင်) နှင့် အရည်ပျော်ရောစပ်၍ ပြုလုပ်ထားသော အရောအနှော ဖြစ်သည်။ သတ္တုစင်များတွင် အရွယ်အစားတူ အက်တမ်အလွှာများ ညီညာစွာ စီတန်းနေသဖြင့် အားသက်ရောက်သောအခါ အလွှာများ အလွယ်တကူ လျှောဆင်း (Slide) နိုင်ပြီး ပျော့ပျောင်းပါသည်။ သတ္တုစပ်တွင်မူ <strong>အရွယ်အစားမတူသော နိုင်ငံခြားအက်တမ်များ (Foreign Atoms)</strong> ကြားညှပ်ဝင်ရောက်နေသဖြင့် အက်တမ်အလွှာများ လျှောဆင်းမှုကို ပိတ်ဆို့တားဆီးထားသောကြောင့် ပိုမိုမာကျောခိုင်ခံ့လာပါသည်။
+                        </p>
+
+                        <!-- THREE.JS 3D METALLIC LATTICE & SHEAR STRESS SIMULATOR -->
+                        <div class="rounded-2xl overflow-hidden border border-yellow-500/40 bg-forge-950 shadow-xl">
+                            <div class="bg-forge-900 px-5 py-3.5 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div>
+                                    <span class="text-xs font-mono font-bold uppercase text-yellow-400">Interactive 3D Lab 02 • Section 5.4</span>
+                                    <h3 class="text-base sm:text-lg font-bold text-white">3D Metallic Lattice & Shear Stress Simulator</h3>
+                                </div>
+
+                                <div class="flex gap-2">
+                                    <button onclick="setLatticeMode('pure')" id="btn-lat-pure" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-500 to-orange-600 text-white shadow transition">
+                                        Pure Metal (Malleable)
+                                    </button>
+                                    <button onclick="setLatticeMode('alloy')" id="btn-lat-alloy" class="px-3.5 py-1.5 rounded-xl text-xs font-medium bg-forge-950 hover:bg-slate-800 text-slate-300 border border-slate-700 transition">
+                                        Alloy Lattice (Hard & Strong)
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 lg:grid-cols-12">
+                                <div class="lg:col-span-7 relative min-h-[330px] sm:min-h-[370px] flex flex-col">
+                                    <div id="lattice-3d-canvas" class="w-full h-full flex-grow cursor-grab active:cursor-grabbing"></div>
+                                    <div id="lattice-3d-badge" class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-forge-900/90 border border-amber-500/40 font-mono text-xs text-amber-300">
+                                        Uniform Atomic Layers (Low Slip Resistance)
+                                    </div>
+                                </div>
+
+                                <div class="lg:col-span-5 p-5 bg-forge-900/60 border-t lg:border-t-0 lg:border-l border-slate-800 flex flex-col justify-between space-y-4">
+                                    <div class="space-y-3">
+                                        <div class="p-3.5 rounded-xl bg-forge-950 border border-yellow-500/35 space-y-2">
+                                            <div class="flex justify-between text-xs font-mono">
+                                                <span class="text-amber-300 font-bold">➡ Apply Shear Force (တွန်းအား):</span>
+                                                <span id="shear-val-label" class="text-white font-bold">0%</span>
+                                            </div>
+                                            <input id="shear-force-slider" type="range" min="0" max="100" value="0" class="w-full accent-orange-500">
+                                            <div class="flex justify-between text-[11px] text-slate-400 font-mono">
+                                                <span>No Stress</span>
+                                                <span>Max Hammer Blow</span>
+                                            </div>
+                                        </div>
+
+                                        <div id="lattice-explanation" class="brass-box p-3.5 rounded-xl text-xs sm:text-sm text-slate-200 myanmar-text">
+                                            <!-- Injected by JS -->
+                                        </div>
+                                    </div>
+
+                                    <button onclick="document.getElementById('shear-force-slider').value=0; updateShearStress();" class="w-full py-2 rounded-xl bg-forge-950 hover:bg-slate-800 border border-slate-700 text-xs font-mono text-sky-300 transition">
+                                        ↺ Release Force (Reset Layers)
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Comprehensive Alloys Table -->
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                                <thead>
+                                    <tr class="border-b border-slate-700 text-amber-300 font-mono">
+                                        <th class="py-2.5 pr-3">Alloy Name</th>
+                                        <th class="py-2.5 px-3">Composition</th>
+                                        <th class="py-2.5 px-3">Enhanced Properties</th>
+                                        <th class="py-2.5 pl-3">Common Uses</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-800/80 myanmar-text">
+                                    <tr>
+                                        <td class="py-2.5 pr-3 font-bold text-white">Steel (သံမဏိ)</td>
+                                        <td class="py-2.5 px-3 font-mono text-xs text-sky-300">Fe (~99%) + C (0.2–1.5%)</td>
+                                        <td class="py-2.5 px-3">သံစင်ထက် များစွာ ပိုမိုမာကျောခိုင်ခံ့သည်</td>
+                                        <td class="py-2.5 pl-3">တံတားများ၊ အဆောက်အဦ၊ မော်တော်ကားကိုယ်ထည်</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 pr-3 font-bold text-white">Stainless Steel</td>
+                                        <td class="py-2.5 px-3 font-mono text-xs text-sky-300">Fe + Cr (18%) + Ni (8%) + C</td>
+                                        <td class="py-2.5 px-3">သံချေးလုံးဝမတက်ဘဲ တောက်ပခိုင်ခံ့သည်</td>
+                                        <td class="py-2.5 pl-3">ခွဲစိတ်ခန်းသုံးကိရိယာများ၊ မီးဖိုချောင်သုံးဓား/ဇွန်း</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 pr-3 font-bold text-yellow-300">Brass (ကြေးဝါ)</td>
+                                        <td class="py-2.5 px-3 font-mono text-xs text-sky-300">Cu (70%) + Zn (30%)</td>
+                                        <td class="py-2.5 px-3">ပိုမာကျောသည်၊ သံချေးမတက်ဘဲ ရွှေရောင်တောက်ပသည်</td>
+                                        <td class="py-2.5 pl-3">တူရိယာပစ္စည်းများ၊ တံခါးလက်ကိုင်၊ ဝက်အူ/မူလီ</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 pr-3 font-bold text-orange-300">Bronze (ကြေးညို)</td>
+                                        <td class="py-2.5 px-3 font-mono text-xs text-sky-300">Cu (90%) + Sn (10%)</td>
+                                        <td class="py-2.5 px-3">အလွန်မာကျောပြီး ပင်လယ်ရေငန်တိုက်စားမှု ခံနိုင်သည်</td>
+                                        <td class="py-2.5 pl-3">ရုပ်တုများ၊ ဆုတံဆိပ်များ၊ သင်္ဘောပန်ကာဒလက်</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 pr-3 font-bold text-sky-300">Duralumin</td>
+                                        <td class="py-2.5 px-3 font-mono text-xs text-sky-300">Al (95%) + Cu (4%) + Mg + Mn</td>
+                                        <td class="py-2.5 px-3">အလွန်ပေါ့ပါးပြီး သံမဏိကဲ့သို့ ခိုင်ခံ့သည်</td>
+                                        <td class="py-2.5 pl-3">လေယာဉ်ကိုယ်ထည်များ၊ ကျည်ဆန်ရထားအစိတ်အပိုင်း</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 pr-3 font-bold text-slate-300">Solder (ဂဟေသတ္တု)</td>
+                                        <td class="py-2.5 px-3 font-mono text-xs text-sky-300">Pb (50%) + Sn (50%)</td>
+                                        <td class="py-2.5 px-3">အရည်ပျော်မှတ် အလွန်နိမ့်သည် (~183°C)</td>
+                                        <td class="py-2.5 pl-3">လျှပ်စစ်ဝါယာကြိုးနှင့် ဆားကစ်ပြား ဂဟေဆော်ခြင်း</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =========================================================
+                     SECTION 5.5: CORROSION, PROTECTION & RECYCLING
+                     ========================================================= -->
+                <section id="sec-5-5" class="scroll-mt-24 space-y-6">
+                    <div class="flex items-center gap-3 border-b border-slate-800 pb-3">
+                        <span class="w-10 h-10 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-300 font-mono font-bold flex items-center justify-center">5.5</span>
+                        <div>
+                            <h2 class="text-2xl font-bold text-white">Metal Corrosion, Protection and Recycling</h2>
+                            <p class="text-sm text-amber-300 myanmar-text">သံချေးတက်ခြင်း၊ ကာကွယ်နည်းများနှင့် သတ္တုပြန်လည်အသုံးပြုခြင်း</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel rounded-2xl p-6 space-y-5">
+                        <!-- Conditions for Rusting & Methods -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm myanmar-text">
+                            <div class="molten-box p-4 rounded-xl space-y-1.5">
+                                <span class="font-mono text-xs font-bold text-orange-400">RUSTING OF IRON (သံချေးတက်ခြင်း)</span>
+                                <p>
+                                    • သံချေးတက်ရန် <strong>အောက်ဆီဂျင် ($\text{O}_2$)</strong> နှင့် <strong>ရေ ($\text{H}_2\text{O}$)</strong> နှစ်မျိုးလုံး မရှိမဖြစ် လိုအပ်သည် (ဆားရည်နှင့် အက်ဆစ်တို့က ပိုမိုမြန်ဆန်စေသည်)။<br>
+                                    • <strong>Formula of Rust:</strong> Hydrated Iron(III) Oxide — <code class="text-amber-300 font-mono">4Fe + 3O₂ + 2xH₂O → 2Fe₂O₃·xH₂O</code><br>
+                                    • <strong>Barrier Methods:</strong> ဆေးသုတ်ခြင်း (Painting)၊ ဆီ/အမဲဆီသုတ်ခြင်း (Oiling/Greasing)၊ ပလတ်စတစ်ဖုံးခြင်း၊ သံဖြူသုတ်ခြင်း (Tin-plating)။
+                                </p>
+                            </div>
+
+                            <div class="steel-box p-4 rounded-xl space-y-1.5">
+                                <span class="font-mono text-xs font-bold text-sky-400">GALVANISING & SACRIFICIAL PROTECTION</span>
+                                <p>
+                                    • <strong>Galvanising:</strong> သံထည်ပေါ်တွင် <strong>သွပ် ($\text{Zn}$)</strong> အလွှာပါး ဖုံးအုပ်ခြင်း။<br>
+                                    • <strong>Sacrificial Protection:</strong> သံထက် ပိုမိုဓာတ်ပြုလွယ်သော သတ္တုတုံးများ (<strong>$\text{Mg}$ သို့မဟုတ် $\text{Zn}$ blocks</strong>) ကို မြေအောက်သံပိုက်များ၊ သင်္ဘောကိုယ်ထည်များတွင် ချိတ်ဆက်ထားခြင်း။ $\text{Zn/Mg}$ က ဦးစားပေး အီလက်ထရွန် စွန့်လွှတ်ပေးသဖြင့် သံထည် သံချေးမတက်တော့ပါ။
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- SVG Diagram: Scratched Galvanised Iron (Zn) vs Scratched Tin-Plated Iron (Sn) -->
+                        <div class="p-4 sm:p-5 rounded-2xl bg-forge-950 border border-slate-800 overflow-x-auto">
+                            <h3 class="text-sm sm:text-base font-bold text-white mb-1">Critical Comparison: What Happens When the Coating is Scratched?</h3>
+                            <p class="text-xs text-slate-300 myanmar-text mb-4">
+                                မျက်နှာပြင် ခြစ်ရာပွန်းပဲ့သွားသောအခါ <strong>Galvanised Iron ($\text{Zn}$ coating)</strong> က သံကို ဆက်လက်ကာကွယ်ပေးသော်လည်း <strong>Tin-Plated Iron ($\text{Sn}$ coating)</strong> တွင် သံချေးတက်ခြင်း ပိုမိုမြန်ဆန်လာပုံ-
+                            </p>
+
+                            <svg viewBox="0 0 780 215" class="w-full min-w-[650px] h-auto">
+                                <!-- LEFT PANEL: SCRATCHED GALVANISED IRON (Zn > Fe) -->
+                                <rect x="10" y="10" width="370" height="195" rx="12" fill="#141720" stroke="#22c55e" stroke-width="1.8"/>
+                                <text x="195" y="34" fill="#4ade80" font-family="JetBrains Mono" font-size="11.5" font-weight="bold" text-anchor="middle">A. SCRATCHED GALVANISED IRON (Zn &gt; Fe)</text>
+                                <!-- Iron Base -->
+                                <rect x="45" y="110" width="300" height="45" rx="4" fill="#475569"/>
+                                <text x="195" y="137" fill="#ffffff" font-family="JetBrains Mono" font-size="12" font-weight="bold" text-anchor="middle">IRON BASE (Protected • No Rust)</text>
+                                <!-- Left & Right Zinc Layer with Scratch Gap in Middle -->
+                                <rect x="45" y="92" width="120" height="18" fill="#38bdf8"/>
+                                <text x="105" y="105" fill="#0c0d12" font-family="JetBrains Mono" font-size="10" font-weight="bold" text-anchor="middle">Zinc (Zn)</text>
+                                <rect x="225" y="92" width="120" height="18" fill="#38bdf8"/>
+                                <text x="285" y="105" fill="#0c0d12" font-family="JetBrains Mono" font-size="10" font-weight="bold" text-anchor="middle">Zinc (Zn)</text>
+                                <!-- Water droplet in scratch -->
+                                <path d="M 165 110 Q 195 75 225 110 Z" fill="#0284c7" opacity="0.65"/>
+                                <text x="195" y="72" fill="#7dd3fc" font-family="JetBrains Mono" font-size="10" font-weight="bold" text-anchor="middle">O₂ + H₂O</text>
+                                <!-- Electron arrows from Zn to Fe -->
+                                <path d="M 135 92 Q 165 78 185 110" fill="none" stroke="#fde047" stroke-width="2" stroke-dasharray="3,2"/>
+                                <text x="195" y="175" fill="#86efac" font-size="11" font-weight="bold" text-anchor="middle">Zn is more reactive → Zn sacrifices e⁻ to protect Fe!</text>
+                                <text x="195" y="191" fill="#cbd5e1" font-family="JetBrains Mono" font-size="10" text-anchor="middle">Zn → Zn²⁺ + 2e⁻ (Sacrificial Protection)</text>
+
+                                <!-- RIGHT PANEL: SCRATCHED TIN-PLATED IRON (Fe > Sn) -->
+                                <rect x="400" y="10" width="370" height="195" rx="12" fill="#141720" stroke="#f97316" stroke-width="1.8"/>
+                                <text x="585" y="34" fill="#fb923c" font-family="JetBrains Mono" font-size="11.5" font-weight="bold" text-anchor="middle">B. SCRATCHED TIN-PLATED IRON (Fe &gt; Sn)</text>
+                                <!-- Iron Base -->
+                                <rect x="435" y="110" width="300" height="45" rx="4" fill="#475569"/>
+                                <text x="585" y="137" fill="#ffffff" font-family="JetBrains Mono" font-size="12" font-weight="bold" text-anchor="middle">IRON BASE (Rusts Rapidly!)</text>
+                                <!-- Left & Right Tin Layer with Scratch Gap -->
+                                <rect x="435" y="92" width="120" height="18" fill="#cbd5e1"/>
+                                <text x="495" y="105" fill="#0c0d12" font-family="JetBrains Mono" font-size="10" font-weight="bold" text-anchor="middle">Tin (Sn)</text>
+                                <rect x="615" y="92" width="120" height="18" fill="#cbd5e1"/>
+                                <text x="675" y="105" fill="#0c0d12" font-family="JetBrains Mono" font-size="10" font-weight="bold" text-anchor="middle">Tin (Sn)</text>
+                                <!-- Rust mound in scratch -->
+                                <path d="M 555 110 Q 585 72 615 110 Z" fill="#ea580c" opacity="0.85"/>
+                                <text x="585" y="72" fill="#fdba74" font-family="JetBrains Mono" font-size="10" font-weight="bold" text-anchor="middle">RUST (Fe₂O₃·xH₂O)</text>
+                                <!-- Electron arrows from Fe to Sn -->
+                                <path d="M 575 110 Q 545 78 525 92" fill="none" stroke="#f97316" stroke-width="2" stroke-dasharray="3,2"/>
+                                <text x="585" y="175" fill="#fdba74" font-size="11" font-weight="bold" text-anchor="middle">Fe is more reactive than Sn → Fe loses e⁻ faster!</text>
+                                <text x="585" y="191" fill="#cbd5e1" font-family="JetBrains Mono" font-size="10" text-anchor="middle">Fe → Fe²⁺ + 2e⁻ (Accelerated Rusting)</text>
+                            </svg>
+                        </div>
+
+                        <!-- Recycling Metals Summary -->
+                        <div class="brass-box p-4 rounded-xl space-y-1.5 text-xs sm:text-sm myanmar-text">
+                            <div class="font-mono text-xs font-bold text-yellow-400">RECYCLING METALS (သတ္တုများ ပြန်လည်သန့်စင်အသုံးပြုခြင်း)</div>
+                            <p>
+                                • <strong>Energy & Cost Saving:</strong> ဥပမာ- အလူမီနီယမ်သံဘူးဟောင်းများကို ပြန်လည်အရည်ကျိုအသုံးပြုခြင်းသည် Bauxite သတ္တုရိုင်းမှ အသစ်ထုတ်လုပ်ခြင်းထက် <strong>လျှပ်စစ်စွမ်းအင် ၉၅% အထိ သက်သာစေသည်</strong>။<br>
+                                • <strong>Resource & Environmental Conservation:</strong> ကမ္ဘာ့သတ္တုရိုင်း သယံဇာတများ မကုန်ခမ်းအောင် ထိန်းသိမ်းနိုင်ခြင်း၊ သတ္တုတွင်းတူးဖော်မှုကြောင့် မြေယာပျက်စီးမှုနှင့် ဖန်လုံအိမ်ဓာတ်ငွေ့ ($\text{CO}_2$) ထုတ်လွှတ်မှုကို လျှော့ချနိုင်ခြင်း။
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =========================================================
+                     SECTION 6: INTERACTIVE CONCEPT CHECK QUIZ
+                     ========================================================= -->
+                <section id="sec-quiz" class="scroll-mt-24 space-y-6">
+                    <div class="flex items-center gap-3 border-b border-slate-800 pb-3">
+                        <span class="w-10 h-10 rounded-xl bg-orange-500/20 border border-orange-400/40 text-orange-300 font-mono font-bold flex items-center justify-center">✓</span>
+                        <div>
+                            <h2 class="text-2xl font-bold text-white">Chapter 5 Concept Check Quiz</h2>
+                            <p class="text-sm text-amber-300 myanmar-text">အခန်း (၅) နားလည်မှု စစ်ဆေးရန် ဉာဏ်စမ်းမေးခွန်း (၄) ပုဒ်</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel rounded-2xl p-6 space-y-4">
+                        <div id="ch5-quiz-container" class="space-y-4">
+                            <!-- Filled by JS -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =========================================================
+                     FOOTER CHAPTER NAVIGATION
+                     ========================================================= -->
+                <div class="pt-6 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <a href="chapter4.html" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-forge-900 hover:bg-sky-950/60 border border-sky-500/35 text-sm font-medium text-sky-300 flex items-center justify-center gap-2 transition">
+                        <span>← Previous: Chapter 4 — Electrolysis</span>
+                    </a>
+
+                    <a href="index.html" class="w-full sm:w-auto px-4 py-3 rounded-xl bg-forge-900 hover:bg-orange-950/60 border border-orange-500/35 text-xs sm:text-sm font-mono text-orange-300 text-center transition">
+                        Portal (index.html)
+                    </a>
+
+                    <a href="chapter6.html" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-500 hover:to-amber-500 text-sm font-bold text-white shadow-lg shadow-orange-600/25 flex items-center justify-center gap-2 transition">
+                        <span>Next: Chapter 6 — Non-metals →</span>
+                    </a>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <footer class="border-t border-slate-800/80 py-6 mt-10 text-center text-xs text-slate-500">
+        Grade 11 Chemistry Conceptual Notes & 3D Lab • Chapter 5: The Behaviour of Metals and Metallurgy
+    </footer>
+
+    <!-- =========================================================
+         JAVASCRIPT: INTERACTIVE SIMULATORS & DUAL 3D LABS
+         ========================================================= -->
+    <script>
+        /* ---------------------------------------------------------
+           0. STICKY SIDEBAR SCROLL-SPY HIGHLIGHTING
+           --------------------------------------------------------- */
+        const ch5Sections = document.querySelectorAll('section[id]');
+        const ch5TocLinks = document.querySelectorAll('.toc-link');
+
+        window.addEventListener('scroll', () => {
+            let activeId = '';
+            ch5Sections.forEach(sec => {
+                if (window.scrollY >= sec.offsetTop - 135) {
+                    activeId = sec.getAttribute('id');
+                }
+            });
+            ch5TocLinks.forEach(link => {
+                link.classList.remove('bg-orange-500/20', 'text-orange-300', 'font-bold', 'border-l-2', 'border-orange-500');
+                if (link.dataset.target === activeId) {
+                    link.classList.add('bg-orange-500/20', 'text-orange-300', 'font-bold', 'border-l-2', 'border-orange-500');
+                }
+            });
+        });
+
+        /* ---------------------------------------------------------
+           1. SECTION 5.1: DISPLACEMENT & THERMAL DECOMPOSITION SIMULATOR
+           --------------------------------------------------------- */
+        const reactivityRank = { Mg: 5, Zn: 4, Fe: 3, Cu: 2, Ag: 1 };
+        const saltMeta = {
+            MgSO4: { metal: "Mg", anion: "SO₄", formula: "MgSO₄(aq)", color: "Colorless solution" },
+            ZnSO4: { metal: "Zn", anion: "SO₄", formula: "ZnSO₄(aq)", color: "Colorless solution" },
+            FeSO4: { metal: "Fe", anion: "SO₄", formula: "FeSO₄(aq)", color: "Pale green solution" },
+            CuSO4: { metal: "Cu", anion: "SO₄", formula: "CuSO₄(aq)", color: "Bright blue solution" },
+            AgNO3: { metal: "Ag", anion: "NO₃", formula: "AgNO₃(aq)", color: "Colorless solution" }
+        };
+
+        window.switch51Tab = function(tab) {
+            const dispPanel = document.getElementById('panel-51-disp');
+            const thermPanel = document.getElementById('panel-51-therm');
+            const dispBtn = document.getElementById('tab-51-disp');
+            const thermBtn = document.getElementById('tab-51-therm');
+
+            if (tab === 'disp') {
+                dispPanel.classList.remove('hidden');
+                thermPanel.classList.add('hidden');
+                dispBtn.className = "px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-orange-600 to-amber-600 text-white shadow transition";
+                thermBtn.className = "px-3.5 py-2 rounded-xl text-xs font-medium bg-forge-900 hover:bg-slate-800 text-slate-300 border border-slate-700 transition";
+            } else {
+                thermPanel.classList.remove('hidden');
+                dispPanel.classList.add('hidden');
+                thermBtn.className = "px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-orange-600 to-amber-600 text-white shadow transition";
+                dispBtn.className = "px-3.5 py-2 rounded-xl text-xs font-medium bg-forge-900 hover:bg-slate-800 text-slate-300 border border-slate-700 transition";
+            }
+        };
+
+        function updateDisplacementTester() {
+            const mA = document.getElementById('disp-metal').value;
+            const sKey = document.getElementById('disp-salt').value;
+            const salt = saltMeta[sKey];
+            const mB = salt.metal;
+            const box = document.getElementById('disp-result-box');
+
+            if (mA === mB) {
+                box.innerHTML = `
+                    <div class="font-mono text-sm font-bold text-slate-300">NO REACTION (Same Metal)</div>
+                    <p class="text-xs sm:text-sm text-slate-300 myanmar-text">တူညီသော သတ္တု (${mA}) နှင့် ၎င်း၏ ဆားပျော်ရည် (${salt.formula}) ဖြစ်သောကြောင့် နေရာဖယ်ရှားမှု မဖြစ်ပေါ်ပါ။</p>
+                `;
+                return;
+            }
+
+            const reacts = reactivityRank[mA] > reactivityRank[mB];
+            if (!reacts) {
+                box.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono text-sm font-bold text-rose-400">✗ NO DISPLACEMENT REACTION</span>
+                        <span class="font-mono text-xs px-2.5 py-0.5 rounded bg-rose-500/20 text-rose-300">${mA} &lt; ${mB} in Reactivity</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-300 myanmar-text">
+                        <strong>${mA}</strong> သည် Reactivity Series တွင် <strong>${mB}</strong> ထက် အောက်ကျ (ဓာတ်ပြုနိုင်စွမ်း ပိုနည်း) သောကြောင့် ${salt.formula} ထဲမှ ${mB} ကို နေရာဖယ်ရှား မထုတ်နိုင်ပါ။
+                    </p>
+                `;
+                return;
+            }
+
+            // Build balanced equation & ionic equation
+            let eq = "", ionic = "", obsMm = "";
+            if (mB === "Ag") {
+                eq = `${mA}(s) + 2AgNO₃(aq) → ${mA}(NO₃)₂(aq) + 2Ag(s)`;
+                ionic = `${mA}(s) + 2Ag⁺(aq) → ${mA}²⁺(aq) + 2Ag(s)`;
+                obsMm = `${mA} သည် Ag ထက် ပိုမိုဓာတ်ပြုလွယ်သဖြင့် AgNO₃ ပျော်ရည်ထဲမှ ငွေသတ္တု (Ag) များ တောက်ပစွာ အနည်ကျထွက်လာပါသည်။`;
+            } else {
+                eq = `${mA}(s) + ${mB}SO₄(aq) → ${mA}SO₄(aq) + ${mB}(s)`;
+                ionic = `${mA}(s) + ${mB}²⁺(aq) → ${mA}²⁺(aq) + ${mB}(s)`;
+                if (mB === "Cu") {
+                    obsMm = `အပြာရောင် CuSO₄ ပျော်ရည်သည် အရောင်ဖျော့သွားပြီး (Fe ဖြစ်ပါက အစိမ်းဖျော့ရောင် ဖြစ်လာပြီး) အညိုနီရောင် ကြေးနီသတ္တု Cu(s) များ ${mA} ပြားပေါ်တွင် ကပ်တွယ်အနည်ကျပါသည်။`;
+                } else if (mB === "Fe") {
+                    obsMm = `အစိမ်းဖျော့ရောင် FeSO₄ ပျော်ရည်သည် အရောင်မဲ့သွားပြီး မီးခိုးရောင် သံမှုန် Fe(s) များ အနည်ကျထွက်လာပါသည်။`;
+                } else {
+                    obsMm = `${mA} သည် ${mB} ထက် ပိုမိုဓာတ်ပြုလွယ်သဖြင့် ${mB}SO₄ ထဲမှ ${mB}(s) သတ္တုကို နေရာဖယ်ရှား ထုတ်ပေးပါသည်။`;
+                }
+            }
+
+            box.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="font-mono text-sm font-bold text-emerald-400">✓ DISPLACEMENT OCCURS (${mA} &gt; ${mB})</span>
+                    <span class="font-mono text-xs px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Redox Reaction</span>
+                </div>
+                <div class="molten-box p-3 rounded-xl font-mono text-xs sm:text-sm text-white font-bold">
+                    Molecular: ${eq}<br>
+                    <span class="text-sky-300">Net Ionic: ${ionic}</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-200 myanmar-text">${obsMm}</p>
+            `;
+        }
+
+        const thermalDB = {
+            high: {
+                carbonate: {
+                    title: "Potassium / Sodium Carbonate (K₂CO₃, Na₂CO₃)",
+                    eq: "Na₂CO₃(s)  ──(Heat)──▶  No Decomposition (Melts only)",
+                    gasTest: "No gas evolved",
+                    descMm: "K နှင့် Na တို့သည် အလွန်ဓာတ်ပြုလွယ်သဖြင့် ၎င်းတို့၏ Carbonate ဒြပ်ပေါင်းများသည် အလွန်တည်ငြိမ်ပြီး ဘန်ဆန်မီးဖိုအပူချိန်ဖြင့် ပြိုကွဲခြင်း လုံးဝမရှိပါ။"
+                },
+                nitrate: {
+                    title: "Potassium / Sodium Nitrate (KNO₃, NaNO₃)",
+                    eq: "2NaNO₃(s)  ──(Heat)──▶  2NaNO₂(s) + O₂(g)",
+                    gasTest: "O₂ gas relights a glowing wooden splint",
+                    descMm: "ခြွင်းချက် (Exception): KNO₃ နှင့် NaNO₃ တို့ကို အပူပေးလျှင် Oxide မဖြစ်ဘဲ Metal Nitrite (NaNO₂) နှင့် Oxygen (O₂) ဓာတ်ငွေ့သာ ထွက်ရှိသည်။"
+                },
+                hydroxide: {
+                    title: "Potassium / Sodium Hydroxide (KOH, NaOH)",
+                    eq: "NaOH(s)  ──(Heat)──▶  No Decomposition (Stable to heat)",
+                    gasTest: "No water vapour evolved",
+                    descMm: "KOH နှင့် NaOH တို့သည် အပူဒဏ်ကို ခံနိုင်ရည်ရှိပြီး မပြိုကွဲဘဲ အရည်ပျော်ရုံသာ ဖြစ်သည်။"
+                }
+            },
+            mid: {
+                carbonate: {
+                    title: "Ca, Mg, Zn, Fe, Pb, Cu Carbonates",
+                    eq: "CaCO₃(s)  ──(Heat)──▶  CaO(s) + CO₂(g)   |   CuCO₃ → CuO + CO₂",
+                    gasTest: "CO₂ turns clear limewater Ca(OH)₂ milky/cloudy",
+                    descMm: "အလယ်အလတ် ဓာတ်ပြုသော သတ္တုကာဗွန်နိတ်များကို အပူပေးလျှင် သက်ဆိုင်ရာ Metal Oxide နှင့် Carbon Dioxide (CO₂) ဓာတ်ငွေ့ ထွက်ရှိသည်။"
+                },
+                nitrate: {
+                    title: "Ca, Mg, Zn, Fe, Pb, Cu Nitrates",
+                    eq: "2Pb(NO₃)₂(s)  ──(Heat)──▶  2PbO(s) + 4NO₂(g) + O₂(g)",
+                    gasTest: "Reddish-brown pungent NO₂ fumes + O₂ (relights glowing splint)",
+                    descMm: "ဤအုပ်စု၏ Nitrate များကို အပူပေးလျှင် Metal Oxide၊ အညိုရောင် Nitrogen Dioxide (NO₂) ဓာတ်ငွေ့နှင့် Oxygen (O₂) တို့ ထွက်ရှိသည်။"
+                },
+                hydroxide: {
+                    title: "Ca, Mg, Zn, Fe, Pb, Cu Hydroxides",
+                    eq: "Cu(OH)₂(s)  ──(Heat)──▶  CuO(s) + H₂O(g)",
+                    gasTest: "H₂O vapour turns anhydrous CuSO₄ from white to blue",
+                    descMm: "Metal Hydroxide များကို အပူပေးလျှင် Metal Oxide နှင့် ရေခိုးရေငွေ့ (Steam) အဖြစ် ပြိုကွဲသွားသည်။"
+                }
+            },
+            low: {
+                carbonate: {
+                    title: "Silver / Mercury Carbonate (Ag₂CO₃, HgCO₃)",
+                    eq: "2Ag₂CO₃(s)  ──(Heat)──▶  4Ag(s) + 2CO₂(g) + O₂(g)",
+                    gasTest: "CO₂ (limewater milky) + O₂ (relights glowing splint)",
+                    descMm: "Ag နှင့် Hg တို့၏ Oxide များသည် အပူဒဏ်မခံနိုင်သဖြင့် တိုက်ရိုက် Free Metal (Ag/Hg) အဖြစ်သို့ ပြိုကွဲထွက်ရှိသည်။"
+                },
+                nitrate: {
+                    title: "Silver / Mercury Nitrate (AgNO₃, Hg(NO₃)₂)",
+                    eq: "2AgNO₃(s)  ──(Heat)──▶  2Ag(s) + 2NO₂(g) + O₂(g)",
+                    gasTest: "Brown NO₂ gas + O₂ gas + Shiny Silver metal residue",
+                    descMm: "AgNO₃ ကို အပူပေးလျှင် Ag₂O အဆင့်တွင် မရပ်ဘဲ ငွေသတ္တုစင် Ag(s)၊ NO₂ နှင့် O₂ တို့အဖြစ် ပြိုကွဲသည်။"
+                },
+                hydroxide: {
+                    title: "Silver / Mercury Hydroxide (Unstable)",
+                    eq: "2AgOH  →  Ag₂O + H₂O  ──(Heat)──▶  2Ag(s) + ½O₂(g) + H₂O(g)",
+                    gasTest: "O₂ gas + Water vapour",
+                    descMm: "AgOH နှင့် Hg(OH)₂ တို့သည် အခန်းအပူချိန်မှာပင် မတည်ငြိမ်ဘဲ အပူပေးပါက သတ္တုစင် (Ag/Hg) အထိ ပြိုကွဲသွားသည်။"
+                }
+            }
+        };
+
+        function updateThermalExplorer() {
+            const grp = document.getElementById('therm-group').value;
+            const an = document.getElementById('therm-anion').value;
+            const item = thermalDB[grp][an];
+
+            document.getElementById('therm-result-box').innerHTML = `
+                <div class="font-bold text-sm sm:text-base text-white">${item.title}</div>
+                <div class="steel-box p-3 rounded-xl font-mono text-xs sm:text-sm text-amber-300 font-bold overflow-x-auto">
+                    ${item.eq}
+                </div>
+                <div class="text-xs font-mono text-sky-300">🧪 Gas Identification: ${item.gasTest}</div>
+                <p class="text-xs sm:text-sm text-slate-200 myanmar-text">${item.descMm}</p>
+            `;
+        }
+
+        document.getElementById('disp-metal').addEventListener('change', updateDisplacementTester);
+        document.getElementById('disp-salt').addEventListener('change', updateDisplacementTester);
+        document.getElementById('therm-group').addEventListener('change', updateThermalExplorer);
+        document.getElementById('therm-anion').addEventListener('change', updateThermalExplorer);
+        updateDisplacementTester();
+        updateThermalExplorer();
+
+        /* ---------------------------------------------------------
+           2. THREE.JS 3D INDUSTRIAL FURNACE & HALL-HEROULT CELL (SEC 5.3)
+           --------------------------------------------------------- */
+        const blastZones = {
+            top: {
+                name: "Top Zone (400°C – 700°C) — Reduction Zone",
+                eqs: "Fe₂O₃(s) + 3CO(g) → 2Fe(l) + 3CO₂(g)",
+                descMm: "မီးဖိုအပေါ်ပိုင်းတွင် ထည့်သွင်းလိုက်သော Haematite (Fe₂O₃) သတ္တုရိုင်းသည် အောက်ခြေမှ တက်လာသော Carbon Monoxide (CO) ဓာတ်ငွေ့ဖြင့် ဓာတ်လျှော့ခံရပြီး သံရည်အဖြစ် စတင်ပြောင်းလဲပါသည်။"
+            },
+            mid: {
+                name: "Middle Zone (800°C – 1200°C) — Slag & CO Formation",
+                eqs: "CaCO₃ → CaO + CO₂   |   CaO + SiO₂ → CaSiO₃ (Slag)\nCO₂(g) + C(s) → 2CO(g)",
+                descMm: "ထုံးကျောက် (CaCO₃) ပြိုကွဲ၍ ရလာသော CaO သည် သဲအညစ်အကြေး (SiO₂) နှင့် ပေါင်းစပ်ကာ ချော်ရည် (Calcium Silicate Slag) ဖြစ်ပေါ်သည်။ တစ်ပြိုင်နက် CO₂ သည် Coke (C) နှင့်ထိတွေ့ပြီး CO အဖြစ် ပြောင်းလဲသည်။"
+            },
+            bot: {
+                name: "Bottom Tuyere Zone (1500°C – 1900°C) — Combustion & Tapping",
+                eqs: "C(s) + O₂(g) → CO₂(g) + Heat  (Exothermic Blast)",
+                descMm: "Tuyere လေမှုတ်ပိုက်များမှ အပူပေးထားသော လေပူများ မှုတ်သွင်းလိုက်သောအခါ Coke (C) မီးလောင်ကျွမ်းပြီး အလွန်ပြင်းထန်သော အပူရှိန်ထွက်ပေါ်ကာ အောက်ခြေတွင် Molten Iron နှင့် အပေါ်ယံတွင် Molten Slag အလွှာနှစ်ထပ် စုပုံလာသည်။"
+            }
+        };
+
+        let currentFurnaceMode = 'blast';
+        let activeBlastZone = 'bot';
+        let fScene, fCamera, fRenderer, fControls, fRig;
+        let fAnimItems = {};
+
+        window.selectBlastZone = function(zKey) {
+            activeBlastZone = zKey;
+            renderFurnaceInspector();
+        };
+
+        function renderFurnaceInspector() {
+            const panel = document.getElementById('furnace-inspector-body');
+            if (currentFurnaceMode === 'blast') {
+                const z = blastZones[activeBlastZone];
+                panel.innerHTML = `
+                    <div class="space-y-2">
+                        <div class="text-xs font-mono uppercase text-orange-400 font-bold">Select Blast Furnace Temperature Zone</div>
+                        <div class="grid grid-cols-3 gap-1.5 font-mono text-xs">
+                            <button onclick="selectBlastZone('top')" class="py-2 px-2 rounded-xl border transition ${activeBlastZone === 'top' ? 'bg-amber-500/25 border-amber-400 text-amber-200 font-bold' : 'bg-forge-950 border-slate-800 text-slate-400'}">
+                                Top<br>400–700°C
+                            </button>
+                            <button onclick="selectBlastZone('mid')" class="py-2 px-2 rounded-xl border transition ${activeBlastZone === 'mid' ? 'bg-orange-500/25 border-orange-400 text-orange-200 font-bold' : 'bg-forge-950 border-slate-800 text-slate-400'}">
+                                Middle<br>800–1200°C
+                            </button>
+                            <button onclick="selectBlastZone('bot')" class="py-2 px-2 rounded-xl border transition ${activeBlastZone === 'bot' ? 'bg-red-500/25 border-red-400 text-red-200 font-bold' : 'bg-forge-950 border-slate-800 text-slate-400'}">
+                                Tuyeres<br>1500–1900°C
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="molten-box p-4 rounded-xl space-y-2">
+                        <div class="text-xs font-mono font-bold text-amber-300">${z.name}</div>
+                        <pre class="p-2.5 rounded-lg bg-forge-950 border border-orange-500/30 font-mono text-xs text-white whitespace-pre-wrap">${z.eqs}</pre>
+                        <p class="text-xs text-slate-200 myanmar-text">${z.descMm}</p>
+                    </div>
+
+                    <div class="steel-box p-3.5 rounded-xl text-xs space-y-1 myanmar-text">
+                        <div class="font-mono font-bold text-sky-300">TAPPING LAYERS AT BASE:</div>
+                        <div>• <strong>Upper Layer:</strong> Molten Slag ($\text{CaSiO}_3$) — သိပ်သည်းဆပိုနည်း၍ အပေါ်မှပေါ်သည်</div>
+                        <div>• <strong>Bottom Layer:</strong> Molten Pig Iron ($\text{Fe}$) — အောက်ခြေမှ ထုတ်ယူသည်</div>
+                    </div>
+                `;
+            } else {
+                panel.innerHTML = `
+                    <div class="text-xs font-mono uppercase text-sky-400 font-bold">Hall-Héroult Electrolytic Cell Inspector (~950°C)</div>
+
+                    <div class="steel-box p-3.5 rounded-xl space-y-1">
+                        <div class="font-mono text-xs font-bold text-sky-300">CATHODE (-) • Steel Tank Carbon Lining</div>
+                        <div class="font-mono text-xs sm:text-sm text-white font-bold">Al³⁺(l) + 3e⁻ → Al(l)</div>
+                        <p class="text-xs text-slate-200 myanmar-text">အလူမီနီယမ်အရည်သည် လျှပ်လိုက်ရည်ထက် ပိုလေးသဖြင့် ကန်အောက်ခြေတွင် စုပုံပြီး Tap-hole မှ ထုတ်ယူသည်။</p>
+                    </div>
+
+                    <div class="molten-box p-3.5 rounded-xl space-y-1">
+                        <div class="font-mono text-xs font-bold text-orange-300">ANODE (+) • Suspended Graphite Blocks</div>
+                        <div class="font-mono text-xs sm:text-sm text-white font-bold">2O²⁻(l) → O₂(g) + 4e⁻   |   C + O₂ → CO₂</div>
+                        <p class="text-xs text-slate-200 myanmar-text">ထွက်လာသော O₂ သည် အပူချိန် 950°C ရှိ ကာဗွန် Anode တုံးများကို လောင်ကျွမ်းစေသဖြင့် Anode များ တဖြည်းဖြည်း ပါးလွှာပျက်စီးသည်။</p>
+                    </div>
+
+                    <div class="brass-box p-3 rounded-xl text-xs myanmar-text">
+                        <strong class="text-yellow-300">Role of Cryolite (Na₃AlF₆):</strong> Al₂O₃ ၏ အရည်ပျော်မှတ်ကို 2050°C မှ 950°C သို့ လျှော့ချပေးပြီး စွမ်းအင်ကုန်ကျစရိတ် များစွာ သက်သာစေသည်။
+                    </div>
+                `;
+            }
+        }
+
+        function build3DFurnaceGeometry(mode) {
+            if (!fRig) return;
+            while (fRig.children.length > 0) fRig.remove(fRig.children[0]);
+            fAnimItems = { gasBubbles: [], chargePieces: [], tuyereFlames: [] };
+
+            if (mode === 'blast') {
+                // Cutaway Steel/Firebrick Outer Shell (Open Front Half-Cylinder)
+                const shellGeo = new THREE.CylinderGeometry(1.5, 2.0, 4.4, 32, 1, true, Math.PI * 0.65, Math.PI * 1.7);
+                const shellMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.7, roughness: 0.35, side: THREE.DoubleSide });
+                const shell = new THREE.Mesh(shellGeo, shellMat);
+                shell.position.y = 0.1;
+                fRig.add(shell);
+
+                // Inner Refractory Firebrick Lining
+                const brickGeo = new THREE.CylinderGeometry(1.38, 1.88, 4.3, 32, 1, true, Math.PI * 0.65, Math.PI * 1.7);
+                const brickMat = new THREE.MeshStandardMaterial({ color: 0x7c2d12, roughness: 0.8, side: THREE.DoubleSide });
+                const brick = new THREE.Mesh(brickGeo, brickMat);
+                brick.position.y = 0.1;
+                fRig.add(brick);
+
+                // Glowing Molten Iron Pool at Bottom
+                const ironGeo = new THREE.CylinderGeometry(1.82, 1.85, 0.65, 28);
+                const ironMat = new THREE.MeshStandardMaterial({ color: 0xf97316, emissive: 0xea580c, emissiveIntensity: 0.85 });
+                const moltenIron = new THREE.Mesh(ironGeo, ironMat);
+                moltenIron.position.y = -1.72;
+                fRig.add(moltenIron);
+
+                // Floating Molten Slag Layer Above Iron
+                const slagGeo = new THREE.CylinderGeometry(1.78, 1.82, 0.35, 28);
+                const slagMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xca8a04, emissiveIntensity: 0.55, transparent: true, opacity: 0.88 });
+                const moltenSlag = new THREE.Mesh(slagGeo, slagMat);
+                moltenSlag.position.y = -1.22;
+                fRig.add(moltenSlag);
+
+                // Hot Air Blast Tuyere Nozzles & Fire Cones (Left & Right)
+                const nozzleGeo = new THREE.CylinderGeometry(0.18, 0.22, 0.9, 16);
+                const nozzleMat = new THREE.MeshStandardMaterial({ color: 0x64748b, metalness: 0.8 });
+                const flameGeo = new THREE.ConeGeometry(0.32, 0.95, 16);
+                const flameMat = new THREE.MeshBasicMaterial({ color: 0xfb923c });
+
+                [-1, 1].forEach(side => {
+                    const noz = new THREE.Mesh(nozzleGeo, nozzleMat);
+                    noz.rotation.z = Math.PI / 2;
+                    noz.position.set(side * 2.15, -0.85, 0);
+                    fRig.add(noz);
+
+                    const flame = new THREE.Mesh(flameGeo, flameMat);
+                    flame.rotation.z = side * (Math.PI / 2);
+                    flame.position.set(side * 1.35, -0.85, 0);
+                    fRig.add(flame);
+                    fAnimItems.tuyereFlames.push(flame);
+                });
+
+                // Falling Raw Charge Particles (Haematite, Coke, Limestone)
+                const chunkGeo = new THREE.DodecahedronGeometry(0.16, 0);
+                const colors = [0xb91c1c, 0x1e293b, 0xe2e8f0];
+                for (let i = 0; i < 12; i++) {
+                    const mat = new THREE.MeshStandardMaterial({ color: colors[i % 3] });
+                    const m = new THREE.Mesh(chunkGeo, mat);
+                    m.position.set((Math.random() - 0.5) * 1.8, 0.5 + Math.random() * 1.8, (Math.random() - 0.5) * 1.2);
+                    fRig.add(m);
+                    fAnimItems.chargePieces.push(m);
+                }
+
+                // Rising CO / CO2 Gas Bubbles
+                const gasGeo = new THREE.SphereGeometry(0.1, 10, 10);
+                const gasMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+                for (let i = 0; i < 10; i++) {
+                    const g = new THREE.Mesh(gasGeo, gasMat);
+                    g.position.set((Math.random() - 0.5) * 1.8, -0.8 + Math.random() * 2.8, (Math.random() - 0.5) * 1.0);
+                    fRig.add(g);
+                    fAnimItems.gasBubbles.push(g);
+                }
+            } else {
+                // HALL-HEROULT ELECTROLYTIC CELL (ALUMINIUM)
+                // Steel Tank + Carbon Cathode Lining
+                const tankGeo = new THREE.BoxGeometry(4.4, 2.2, 2.8);
+                const tankMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.7, roughness: 0.35, transparent: true, opacity: 0.55 });
+                const tank = new THREE.Mesh(tankGeo, tankMat);
+                tank.position.y = -0.6;
+                fRig.add(tank);
+
+                // Molten Cryolite + Alumina Bath
+                const bathGeo = new THREE.BoxGeometry(4.1, 1.35, 2.5);
+                const bathMat = new THREE.MeshStandardMaterial({ color: 0xf97316, emissive: 0xc2410c, emissiveIntensity: 0.45, transparent: true, opacity: 0.68 });
+                const bath = new THREE.Mesh(bathGeo, bathMat);
+                bath.position.y = -0.55;
+                fRig.add(bath);
+
+                // Bottom Silvery Molten Aluminium Layer
+                const alPoolGeo = new THREE.BoxGeometry(4.1, 0.38, 2.5);
+                const alPoolMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.9, roughness: 0.15, emissive: 0x38bdf8, emissiveIntensity: 0.25 });
+                const alPool = new THREE.Mesh(alPoolGeo, alPoolMat);
+                alPool.position.y = -1.42;
+                fRig.add(alPool);
+
+                // 3 Suspended Graphite Anode Blocks + Copper Busbar
+                const busbar = new THREE.Mesh(
+                    new THREE.BoxGeometry(4.6, 0.22, 0.35),
+                    new THREE.MeshStandardMaterial({ color: 0xea580c, metalness: 0.85 })
+                );
+                busbar.position.set(0, 1.65, 0);
+                fRig.add(busbar);
+
+                const anodeGeo = new THREE.BoxGeometry(0.85, 1.4, 1.4);
+                const anodeMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.6 });
+                const rodGeo = new THREE.CylinderGeometry(0.09, 0.09, 1.1, 12);
+                [-1.3, 0, 1.3].forEach(xPos => {
+                    const block = new THREE.Mesh(anodeGeo, anodeMat);
+                    block.position.set(xPos, 0.35, 0);
+                    const rod = new THREE.Mesh(rodGeo, busbar.material);
+                    rod.position.set(xPos, 1.15, 0);
+                    fRig.add(block, rod);
+                });
+
+                // Rising O2 / CO2 Bubbles around Anodes
+                const bubGeo = new THREE.SphereGeometry(0.09, 10, 10);
+                const bubMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+                for (let i = 0; i < 14; i++) {
+                    const b = new THREE.Mesh(bubGeo, bubMat);
+                    b.position.set((Math.random() - 0.5) * 3.4, -0.9 + Math.random() * 1.4, (Math.random() - 0.5) * 1.8);
+                    fRig.add(b);
+                    fAnimItems.gasBubbles.push(b);
+                }
+            }
+        }
+
+        window.switch3DFurnace = function(mode) {
+            currentFurnaceMode = mode;
+            const btnBlast = document.getElementById('btn-3d-blast');
+            const btnHall = document.getElementById('btn-3d-hall');
+
+            if (mode === 'blast') {
+                btnBlast.className = "px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-orange-600 to-amber-600 text-white shadow transition";
+                btnHall.className = "px-3.5 py-2 rounded-xl text-xs font-medium bg-forge-950 hover:bg-slate-800 text-slate-300 border border-slate-700 transition";
+                document.getElementById('furnace-3d-legend').innerHTML = `
+                    <span class="px-2.5 py-1 rounded-lg bg-forge-900/90 border border-orange-500/40 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-orange-500"></span> Molten Iron (Bottom)</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-forge-900/90 border border-yellow-500/40 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-yellow-400"></span> Molten Slag (Top)</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-forge-900/90 border border-sky-500/40 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span> Rising CO Gas</span>
+                `;
+                document.getElementById('furnace-3d-caption').innerHTML = "<strong>Blast Furnace (Iron Extraction):</strong> အပေါ်မှ Fe₂O₃, Coke နှင့် ထုံးကျောက်များ ထည့်သွင်းပြီး အောက်ခြေမှ လေပူမှုတ်သွင်းကာ သံရည်နှင့် ချော်ရည် အလွှာနှစ်ထပ် ထုတ်ယူပုံ။";
+            } else {
+                btnHall.className = "px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-orange-600 to-amber-600 text-white shadow transition";
+                btnBlast.className = "px-3.5 py-2 rounded-xl text-xs font-medium bg-forge-950 hover:bg-slate-800 text-slate-300 border border-slate-700 transition";
+                document.getElementById('furnace-3d-legend').innerHTML = `
+                    <span class="px-2.5 py-1 rounded-lg bg-forge-900/90 border border-slate-500 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-slate-900 border border-slate-400"></span> Graphite Anodes (+)</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-forge-900/90 border border-orange-500/40 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-orange-500"></span> Cryolite Bath (950°C)</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-forge-900/90 border border-sky-500/40 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-slate-200"></span> Molten Al (Cathode -)</span>
+                `;
+                document.getElementById('furnace-3d-caption').innerHTML = "<strong>Hall-Héroult Cell (Aluminium Extraction):</strong> အရည်ပျော် Cryolite + Alumina ဗတ်ထဲတွင် Carbon Anode များမှ O₂/CO₂ ပူဖောင်းများ ထွက်ရှိပြီး ကန်အောက်ခြေတွင် အလူမီနီယမ်သတ္တုရည် စုပုံလာပုံ။";
+            }
+
+            renderFurnaceInspector();
+            build3DFurnaceGeometry(mode);
+        };
+
+        window.resetFurnaceCamera = function() {
+            if (!fCamera || !fControls) return;
+            fCamera.position.set(0, 0.9, 6.8);
+            fControls.target.set(0, 0, 0);
+            fControls.update();
+        };
+
+        function initFurnace3D() {
+            const container = document.getElementById('furnace-3d-canvas');
+            if (!container || typeof THREE === 'undefined') return;
+
+            fScene = new THREE.Scene();
+            fCamera = new THREE.PerspectiveCamera(44, container.clientWidth / container.clientHeight, 0.1, 100);
+            fCamera.position.set(0, 0.9, 6.8);
+
+            fRenderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            fRenderer.setSize(container.clientWidth, container.clientHeight);
+            fRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            container.appendChild(fRenderer.domElement);
+
+            if (typeof THREE.OrbitControls !== 'undefined') {
+                fControls = new THREE.OrbitControls(fCamera, fRenderer.domElement);
+                fControls.enableDamping = true;
+                fControls.dampingFactor = 0.06;
+                fControls.minDistance = 4.2;
+                fControls.maxDistance = 11.5;
+            }
+
+            fScene.add(new THREE.AmbientLight(0xffffff, 0.78));
+            const dirLight = new THREE.DirectionalLight(0xffffff, 1.0);
+            dirLight.position.set(5, 8, 7);
+            fScene.add(dirLight);
+
+            fRig = new THREE.Group();
+            fScene.add(fRig);
+
+            switch3DFurnace('blast');
+
+            new ResizeObserver(() => {
+                if (!container.clientWidth) return;
+                fCamera.aspect = container.clientWidth / container.clientHeight;
+                fCamera.updateProjectionMatrix();
+                fRenderer.setSize(container.clientWidth, container.clientHeight);
+            }).observe(container);
+
+            let clock = 0;
+            function animateFurnace() {
+                requestAnimationFrame(animateFurnace);
+                clock += 0.04;
+
+                if (fAnimItems.gasBubbles) {
+                    fAnimItems.gasBubbles.forEach(b => {
+                        b.position.y += 0.022;
+                        const maxY = currentFurnaceMode === 'blast' ? 2.1 : 0.65;
+                        const minY = currentFurnaceMode === 'blast' ? -0.9 : -1.0;
+                        if (b.position.y > maxY) b.position.y = minY;
+                    });
+                }
+                if (fAnimItems.chargePieces) {
+                    fAnimItems.chargePieces.forEach(c => {
+                        c.position.y -= 0.014;
+                        c.rotation.x += 0.02;
+                        if (c.position.y < -0.9) c.position.y = 2.1;
+                    });
+                }
+                if (fAnimItems.tuyereFlames) {
+                    fAnimItems.tuyereFlames.forEach((fl, i) => {
+                        const pulse = 0.88 + Math.sin(clock * 3 + i) * 0.16;
+                        fl.scale.set(1, pulse, 1);
+                    });
+                }
+
+                if (fControls) fControls.update();
+                fRenderer.render(fScene, fCamera);
+            }
+            animateFurnace();
+        }
+
+        /* ---------------------------------------------------------
+           3. THREE.JS 3D METALLIC LATTICE & SHEAR STRESS SIMULATOR (SEC 5.4)
+           --------------------------------------------------------- */
+        let latticeMode = 'pure';
+        let lScene, lCamera, lRenderer, lControls, lRig;
+        let topLayersGroup, bottomLayersGroup;
+
+        window.setLatticeMode = function(mode) {
+            latticeMode = mode;
+            const btnPure = document.getElementById('btn-lat-pure');
+            const btnAlloy = document.getElementById('btn-lat-alloy');
+
+            if (mode === 'pure') {
+                btnPure.className = "px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-500 to-orange-600 text-white shadow transition";
+                btnAlloy.className = "px-3.5 py-1.5 rounded-xl text-xs font-medium bg-forge-950 hover:bg-slate-800 text-slate-300 border border-slate-700 transition";
+                document.getElementById('lattice-3d-badge').textContent = "Uniform Atomic Layers (Low Slip Resistance)";
+            } else {
+                btnAlloy.className = "px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-500 to-orange-600 text-white shadow transition";
+                btnPure.className = "px-3.5 py-1.5 rounded-xl text-xs font-medium bg-forge-950 hover:bg-slate-800 text-slate-300 border border-slate-700 transition";
+                document.getElementById('lattice-3d-badge').textContent = "Distorted Alloy Lattice (Slip Locked by Solute Atoms)";
+            }
+
+            build3DLattice(mode);
+            updateShearStress();
+        };
+
+        window.updateShearStress = function() {
+            const val = parseFloat(document.getElementById('shear-force-slider').value);
+            document.getElementById('shear-val-label').textContent = `${val}%`;
+            const ratio = val / 100;
+
+            if (topLayersGroup) {
+                if (latticeMode === 'pure') {
+                    // Pure metal layers slide smoothly across!
+                    topLayersGroup.position.x = ratio * 1.45;
+                } else {
+                    // Alloy resists slipping (only tiny elastic deflection)
+                    topLayersGroup.position.x = ratio * 0.16;
+                }
+            }
+
+            const expBox = document.getElementById('lattice-explanation');
+            if (latticeMode === 'pure') {
+                expBox.innerHTML = `<strong>Pure Metal (သတ္တုစင်):</strong> အရွယ်အစားတူ အက်တမ်အလွှာများ ညီညာစွာ စီတန်းနေသဖြင့် တွန်းအား (${val}%) သက်ရောက်သောအခါ အပေါ်အလွှာများ <strong>အလွယ်တကူ လျှောဆင်း (Slide)</strong> သွားပြီး ပုံသဏ္ဌာန်ပြောင်းလွယ် (Malleable/Soft) ပါသည်။`;
+            } else {
+                expBox.innerHTML = `<strong>Alloy Lattice (သတ္တုစပ်):</strong> အရွယ်အစားမတူသော နိုင်ငံခြားအက်တမ်များ (အပြာရောင်/လိမ္မော်ရောင်) က အလွှာကြားထဲ ပိတ်ဆို့နေသဖြင့် တွန်းအား (${val}%) သက်ရောက်သော်လည်း <strong>အလွှာများ လျှောမဆင်းနိုင်ဘဲ အလွန်မာကျောခိုင်ခံ့</strong> နေပါသည်။`;
+            }
+        };
+
+        function build3DLattice(mode) {
+            if (!lRig) return;
+            while (lRig.children.length > 0) lRig.remove(lRig.children[0]);
+
+            bottomLayersGroup = new THREE.Group();
+            topLayersGroup = new THREE.Group();
+            lRig.add(bottomLayersGroup, topLayersGroup);
+
+            const hostGeo = new THREE.SphereGeometry(0.32, 20, 20);
+            const hostMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, metalness: 0.75, roughness: 0.25 });
+            const foreignBigGeo = new THREE.SphereGeometry(0.42, 20, 20);
+            const foreignBigMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, metalness: 0.7, roughness: 0.25 });
+            const foreignSmallGeo = new THREE.SphereGeometry(0.18, 16, 16);
+            const foreignSmallMat = new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.3 });
+
+            // 4 rows (y = 0,1 bottom; y = 2,3 top), 5 cols (x), 3 depth (z)
+            for (let row = 0; row < 4; row++) {
+                const targetGrp = row < 2 ? bottomLayersGroup : topLayersGroup;
+                for (let col = 0; col < 5; col++) {
+                    for (let dep = 0; dep < 3; dep++) {
+                        let geo = hostGeo;
+                        let mat = hostMat;
+                        let yJitter = 0;
+
+                        if (mode === 'alloy' && ((row === 1 && col === 1 && dep === 1) || (row === 2 && col === 3 && dep === 1))) {
+                            geo = foreignBigGeo;
+                            mat = foreignBigMat;
+                            yJitter = row === 1 ? 0.08 : -0.08;
+                        }
+
+                        const sphere = new THREE.Mesh(geo, mat);
+                        sphere.position.set((col - 2) * 0.68, (row - 1.5) * 0.66 + yJitter, (dep - 1) * 0.68);
+                        targetGrp.add(sphere);
+                    }
+                }
+            }
+
+            // Interstitial small Carbon-like atoms wedged between row 1 & row 2 in Alloy mode
+            if (mode === 'alloy') {
+                [[-0.95, 0, 0.32], [0.4, 0, -0.32], [1.05, 0, 0.32]].forEach(pos => {
+                    const cAtom = new THREE.Mesh(foreignSmallGeo, foreignSmallMat);
+                    cAtom.position.set(pos[0], pos[1], pos[2]);
+                    bottomLayersGroup.add(cAtom);
+                });
+            }
+        }
+
+        function initLattice3D() {
+            const container = document.getElementById('lattice-3d-canvas');
+            if (!container || typeof THREE === 'undefined') return;
+
+            lScene = new THREE.Scene();
+            lCamera = new THREE.PerspectiveCamera(42, container.clientWidth / container.clientHeight, 0.1, 100);
+            lCamera.position.set(0.6, 1.4, 5.4);
+
+            lRenderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            lRenderer.setSize(container.clientWidth, container.clientHeight);
+            lRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            container.appendChild(lRenderer.domElement);
+
+            if (typeof THREE.OrbitControls !== 'undefined') {
+                lControls = new THREE.OrbitControls(lCamera, lRenderer.domElement);
+                lControls.enableDamping = true;
+                lControls.dampingFactor = 0.06;
+            }
+
+            lScene.add(new THREE.AmbientLight(0xffffff, 0.8));
+            const light = new THREE.DirectionalLight(0xffffff, 0.95);
+            light.position.set(4, 7, 6);
+            lScene.add(light);
+
+            lRig = new THREE.Group();
+            lScene.add(lRig);
+
+            setLatticeMode('pure');
+
+            document.getElementById('shear-force-slider').addEventListener('input', updateShearStress);
+
+            new ResizeObserver(() => {
+                if (!container.clientWidth) return;
+                lCamera.aspect = container.clientWidth / container.clientHeight;
+                lCamera.updateProjectionMatrix();
+                lRenderer.setSize(container.clientWidth, container.clientHeight);
+            }).observe(container);
+
+            function animateLattice() {
+                requestAnimationFrame(animateLattice);
+                if (lControls) lControls.update();
+                lRenderer.render(lScene, lCamera);
+            }
+            animateLattice();
+        }
+
+        /* ---------------------------------------------------------
+           4. END-OF-CHAPTER CONCEPT CHECK QUIZ (4 MCQs)
+           --------------------------------------------------------- */
+        const ch5QuizData = [
+            {
+                q: "1. Lead(II) Nitrate, Pb(NO₃)₂ ကို ပြင်းထန်စွာ အပူပေး (Thermal Decomposition) သောအခါ မည်သည့်ပစ္စည်းများ ထွက်ရှိသနည်း။",
+                options: [
+                    "Pb(NO₂)₂(s) + O₂(g)",
+                    "PbO(s) + NO₂(g) + O₂(g)",
+                    "Pb(s) + NO₂(g) + O₂(g)"
+                ],
+                correct: 1,
+                explanation: "Ca မှ Cu အထိ အလယ်အလတ် ဓာတ်ပြုသော သတ္တုနိုက်ထရိတ်များကို အပူပေးလျှင် Metal Oxide (PbO)၊ အညိုရောင် NO₂ ဓာတ်ငွေ့နှင့် O₂ ဓာတ်ငွေ့တို့ ထွက်ရှိပါသည်။"
+            },
+            {
+                q: "2. Blast Furnace ဖြင့် သံထုတ်လုပ်ရာတွင် ထုံးကျောက် (Limestone, CaCO₃) ထည့်သွင်းရခြင်း၏ အဓိက ရည်ရွယ်ချက်မှာ မည်သည်နည်း။",
+                options: [
+                    "သံသတ္တုရိုင်းကို တိုက်ရိုက် ဓာတ်လျှော့ပေးရန် (Reducing Agent)",
+                    "ပြိုကွဲ၍ ရလာသော CaO ဖြင့် သဲအညစ်အကြေး (SiO₂) ကို ချော်ရည် (Slag, CaSiO₃) အဖြစ် ဖယ်ရှားရန်",
+                    "မီးဖို၏ အပူချိန်ကို 950°C အထိ လျှော့ချရန်"
+                ],
+                correct: 1,
+                explanation: "CaCO₃ → CaO + CO₂ ပြိုကွဲပြီး ရရှိသော CaO သည် အက်ဆစ်ဂုဏ်သတ္တိရှိသော SiO₂ အညစ်အကြေးနှင့် ပေါင်းစပ်ကာ CaSiO₃ (Slag) အဖြစ် ဖယ်ရှားပေးပါသည်။"
+            },
+            {
+                q: "3. Hall-Héroult Process ဖြင့် အလူမီနီယမ် ထုတ်လုပ်ရာတွင် အရည်ပျော် Cryolite (Na₃AlF₆) ထည့်ပေါင်းရခြင်း အကြောင်းရင်းမှာ မည်သည်နည်း။",
+                options: [
+                    "Alumina (Al₂O₃) ၏ အရည်ပျော်မှတ်ကို 2050°C မှ ~950°C သို့ လျှော့ချပေးပြီး စွမ်းအင်သက်သာစေရန်",
+                    "Carbon Anode များ မပျက်စီးအောင် ကာကွယ်ရန်",
+                    "သံချေးတက်ခြင်းမှ ကာကွယ်ရန်"
+                ],
+                correct: 0,
+                explanation: "သန့်စင်ပြီး Al₂O₃ သည် အရည်ပျော်မှတ် အလွန်မြင့်မား (2050°C) သောကြောင့် Cryolite ထည့်ပေါင်းခြင်းဖြင့် ~950°C တွင် အရည်ပျော်စေပြီး လျှပ်စစ်စွမ်းအင် များစွာ သက်သာစေပါသည်။"
+            },
+            {
+                q: "4. သွပ်ရည်စိမ်ထားသော သံပြား (Galvanised Iron) တွင် မျက်နှာပြင် ခြစ်ရာပွန်းပဲ့သွားသော်လည်း သံချေးမတက်ဘဲ ဆက်လက်ကာကွယ်နိုင်ရခြင်း အကြောင်းရင်းမှာ မည်သည်နည်း။",
+                options: [
+                    "သွပ် (Zn) သည် သံ (Fe) ထက် ဓာတ်ပြုနိုင်စွမ်း ပိုနည်းသောကြောင့်",
+                    "သွပ် (Zn) သည် သံ (Fe) ထက် ပိုမိုဓာတ်ပြုလွယ်သဖြင့် ဦးစားပေး အီလက်ထရွန် စွန့်လွှတ်ပေးသောကြောင့် (Sacrificial Protection)",
+                    "သွပ်သည် ရေနှင့် အောက်ဆီဂျင်ကို စုပ်ယူထားသောကြောင့်"
+                ],
+                correct: 1,
+                explanation: "Reactivity Series တွင် Zn သည် Fe ထက် ပိုမြင့်သောကြောင့် ခြစ်ရာပွန်းပဲ့သွားသည့်တိုင် Zn က ဦးစားပေး ဓာတ်တိုး (Zn → Zn²⁺ + 2e⁻) ပြီး Fe ကို ကာကွယ်ပေးပါသည်။"
+            }
+        ];
+
+        function renderCh5Quiz() {
+            const box = document.getElementById('ch5-quiz-container');
+            box.innerHTML = ch5QuizData.map((item, qIdx) => `
+                <div class="p-4 sm:p-5 rounded-xl bg-forge-900/95 border border-slate-800 space-y-3">
+                    <div class="text-sm sm:text-base font-semibold text-white myanmar-text">${item.q}</div>
+                    <div class="grid grid-cols-1 gap-2">
+                        ${item.options.map((opt, oIdx) => `
+                            <button onclick="checkCh5Answer(${qIdx}, ${oIdx}, this)"
+                                class="ch5-opt-${qIdx} text-left px-4 py-2.5 rounded-xl bg-forge-950 hover:bg-slate-900 border border-slate-800 text-xs sm:text-sm text-slate-200 myanmar-text transition">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="ch5-exp-${qIdx}" class="hidden p-3 rounded-xl text-xs sm:text-sm myanmar-text"></div>
+                </div>
+            `).join('');
+        }
+
+        window.checkCh5Answer = function(qIdx, oIdx, btnEl) {
+            const item = ch5QuizData[qIdx];
+            const expEl = document.getElementById(`ch5-exp-${qIdx}`);
+            const allBtns = document.querySelectorAll(`.ch5-opt-${qIdx}`);
+
+            allBtns.forEach((b, idx) => {
+                b.classList.remove('border-emerald-400', 'bg-emerald-500/20', 'border-rose-500', 'bg-rose-500/20');
+                if (idx === item.correct) {
+                    b.classList.add('border-emerald-400', 'bg-emerald-500/20', 'text-emerald-200');
+                }
+            });
+
+            if (oIdx === item.correct) {
+                expEl.className = "p-3 rounded-xl bg-emerald-950/80 border border-emerald-500/50 text-emerald-200 text-xs sm:text-sm myanmar-text";
+                expEl.innerHTML = `✅ <strong>မှန်ကန်ပါသည်!</strong> ${item.explanation}`;
+            } else {
+                btnEl.classList.add('border-rose-500', 'bg-rose-500/20', 'text-rose-200');
+                expEl.className = "p-3 rounded-xl bg-rose-950/80 border border-rose-500/50 text-rose-200 text-xs sm:text-sm myanmar-text";
+                expEl.innerHTML = `❌ <strong>ပြန်လည်စဉ်းစားကြည့်ပါဗျာ။</strong> ${item.explanation}`;
+            }
+            expEl.classList.remove('hidden');
+        };
+
+        window.addEventListener('load', () => {
+            initFurnace3D();
+            initLattice3D();
+            renderCh5Quiz();
+        });
+    </script>
+</body>
+</html>
