@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="my" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 6: Non-metals and their Compounds (Nitrogen & Sulphur) — Grade 11 Chemistry 3D Lab</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Three.js r128 & OrbitControls -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+    <!-- Google Fonts: Plus Jakarta Sans, JetBrains Mono & Padauk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Padauk:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Padauk', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                        myanmar: ['Padauk', 'sans-serif']
+                    },
+                    colors: {
+                        chembg: {
+                            800: '#1e293b',
+                            900: '#111827',
+                            950: '#090d16'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', 'Padauk', sans-serif;
+            background-color: #090d16;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+        .myanmar-text {
+            font-family: 'Padauk', 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.85;
+            letter-spacing: 0.01em;
+        }
+        .glass-panel {
+            background: rgba(17, 24, 39, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(59, 130, 246, 0.25);
+        }
+        .nitrogen-box {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.16), rgba(37, 99, 235, 0.05));
+            border-left: 4px solid #3b82f6;
+        }
+        .sulphur-box {
+            background: linear-gradient(135deg, rgba(234, 179, 8, 0.16), rgba(163, 230, 53, 0.05));
+            border-left: 4px solid #eab308;
+        }
+        .acid-box {
+            background: linear-gradient(135deg, rgba(244, 63, 94, 0.16), rgba(225, 29, 72, 0.05));
+            border-left: 4px solid #f43f5e;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #090d16; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3b82f6; }
+    </style>
+</head>
+<body class="bg-chembg-950 text-slate-200 min-h-screen flex flex-col">
+
+    <!-- =========================================================
+         TOP STICKY NAVIGATION BAR
+         ========================================================= -->
+    <nav class="sticky top-0 z-50 bg-chembg-950/92 backdrop-blur-md border-b border-blue-500/25">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 gap-2">
+                <!-- Left: Main Portal & Chapter 5 -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <a href="index.html" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-chembg-900 hover:bg-blue-950/70 border border-blue-500/35 text-xs sm:text-sm font-semibold text-blue-300 transition">
+                        <span>← Portal <span class="hidden sm:inline text-slate-400">(index.html)</span></span>
+                    </a>
+                    <a href="chapter5.html" class="hidden md:inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-chembg-900 hover:bg-amber-950/70 border border-amber-500/35 text-xs font-medium text-amber-300 transition">
+                        <span>← Ch 5: Metallurgy</span>
+                    </a>
+                </div>
+
+                <!-- Center: Chapter 6 Title Badge -->
+                <div class="hidden lg:flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-chembg-900 border border-yellow-500/30 text-xs font-mono text-yellow-300">
+                    <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
+                    <span>Chapter 6 • Non-metals: Nitrogen &amp; Sulphur</span>
+                </div>
+
+                <!-- Right: Next Chapter -->
+                <a href="chapter7.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-xs sm:text-sm font-bold text-white shadow-md shadow-blue-600/25 transition shrink-0">
+                    <span>Ch 7: Halogens →</span>
+                </a>
+            </div>
+
+            <!-- Mobile Section Jump Strip -->
+            <div class="flex lg:hidden overflow-x-auto py-2 space-x-2 border-t border-slate-800 text-xs">
+                <a href="#sec-6-1" class="px-3 py-1.5 rounded-lg bg-chembg-900 text-blue-300 whitespace-nowrap border border-slate-800">6.1 Nitrogen</a>
+                <a href="#sec-6-2" class="px-3 py-1.5 rounded-lg bg-chembg-900 text-indigo-300 whitespace-nowrap border border-slate-800">6.2 NH₃ &amp; HNO₃ (3D)</a>
+                <a href="#sec-6-3" class="px-3 py-1.5 rounded-lg bg-chembg-900 text-yellow-300 whitespace-nowrap border border-slate-800">6.3 Sulphur (3D)</a>
+                <a href="#sec-6-4" class="px-3 py-1.5 rounded-lg bg-chembg-900 text-lime-300 whitespace-nowrap border border-slate-800">6.4 H₂SO₄ &amp; Tests</a>
+                <a href="#sec-quiz" class="px-3 py-1.5 rounded-lg bg-chembg-900 text-rose-300 whitespace-nowrap border border-slate-800">Quiz</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- =========================================================
+         HERO HEADER BANNER
+         ========================================================= -->
+    <header class="relative overflow-hidden border-b border-blue-500/20 bg-gradient-to-b from-chembg-900 via-chembg-950 to-chembg-950 py-10 sm:py-14">
+        <div class="absolute -top-24 right-10 w-80 h-80 bg-blue-600/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 left-10 w-80 h-80 bg-yellow-500/12 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-wrap items-center gap-2.5 mb-4">
+                <span class="px-3 py-1 rounded-lg bg-blue-500/20 border border-blue-400/40 text-blue-300 font-mono text-xs font-bold uppercase tracking-wider">
+                    CHAPTER 06 / 08 • GRADE 11 CHEMISTRY
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-yellow-500/15 border border-yellow-400/35 text-yellow-300 text-xs font-medium">
+                    🧪 Cobalt Nitrogen &amp; Brimstone Yellow 3D Lab
+                </span>
+                <span class="text-xs text-slate-400">Myanmar New Curriculum</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+                Chapter 6: Non-metals and their Compounds: Nitrogen and Sulphur
+            </h1>
+            <h2 class="text-xl sm:text-2xl font-bold text-yellow-400 mt-2 myanmar-text">
+                သတ္တုမဟုတ်သော ဒြပ်စင်များနှင့် ၎င်းတို့၏ ဒြပ်ပေါင်းများ- နိုက်ထရိုဂျင်နှင့် ဆာလဖာ
+            </h2>
+
+            <p class="mt-4 text-slate-300 text-sm sm:text-base myanmar-text max-w-4xl">
+                နိုက်ထရိုဂျင် ($\text{N}_2$) ၏ Triple Covalent Bond ကြောင့် တည်ငြိမ်မှု၊ ဓာတ်မြေဩဇာနှင့် စက်မှုလုပ်ငန်းသုံး <strong>Haber Process</strong> ($\text{NH}_3$) နှင့် <strong>Ostwald Process</strong> ($\text{HNO}_3$) တို့၏ 3D ဓာတ်ပေါင်းဖို၊ ဆာလဖာ ($\text{S}$) ၏ <strong>Frasch Process</strong> ထုတ်ယူပုံနှင့် Allotropes ($\alpha, \beta,$ Plastic Sulphur) 3D ပုံဆောင်ခဲများ၊ <strong>Contact Process</strong> ($\text{H}_2\text{SO}_4$) နှင့် ဓာတ်ငွေ့/အိုင်းယွန်း စမ်းသပ်နည်းများကို လေ့လာကြပါမည်။
+            </p>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         MAIN CONTENT: STICKY LEFT SIDEBAR + RIGHT CONTENT STREAM
+         ========================================================= -->
+    <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-grow">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+            <!-- LEFT STICKY SIDEBAR (Desktop) -->
+            <aside class="hidden lg:block lg:col-span-3 sticky top-20 space-y-5">
+                <!-- Table of Contents -->
+                <div class="glass-panel rounded-2xl p-4 space-y-2">
+                    <div class="text-xs font-mono font-bold uppercase tracking-wider text-blue-400 px-2 pb-1.5 border-b border-slate-800">
+                        Chapter Contents
+                    </div>
+                    <nav id="toc-nav" class="flex flex-col space-y-1 text-xs">
+                        <a href="#sec-6-1" data-target="sec-6-1" class="toc-link px-3 py-2 rounded-xl text-slate-300 hover:bg-blue-500/15 hover:text-blue-300 transition">
+                            6.1 Nitrogen &amp; its Behaviour
+                        </a>
+                        <a href="#sec-6-2" data-target="sec-6-2" class="toc-link px-3 py-2 rounded-xl text-slate-300 hover:bg-blue-500/15 hover:text-blue-300 transition">
+                            6.2 NH₃, HNO₃ &amp; 3D Haber Lab
+                        </a>
+                        <a href="#sec-6-3" data-target="sec-6-3" class="toc-link px-3 py-2 rounded-xl text-slate-300 hover:bg-yellow-500/15 hover:text-yellow-300 transition">
+                            6.3 Sulphur &amp; 3D Allotropes
+                        </a>
+                        <a href="#sec-6-4" data-target="sec-6-4" class="toc-link px-3 py-2 rounded-xl text-slate-300 hover:bg-yellow-500/15 hover:text-yellow-300 transition">
+                            6.4 H₂S, SO₂, H₂SO₄ &amp; Test Bench
+                        </a>
+                        <a href="#sec-quiz" data-target="sec-quiz" class="toc-link px-3 py-2 rounded-xl text-slate-300 hover:bg-rose-500/15 hover:text-rose-300 transition">
+                            ✓ Concept Check Quiz
+                        </a>
+                    </nav>
+                </div>
+
+                <!-- Quick-Reference Industrial Processes Card -->
+                <div class="glass-panel rounded-2xl p-4 border border-yellow-500/30 space-y-3">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                        <span class="text-xs font-mono font-bold uppercase text-yellow-400">🏭 Industrial Processes</span>
+                        <span class="text-[10px] font-mono text-blue-300">Ch 06</span>
+                    </div>
+
+                    <div class="space-y-2 font-mono text-[11px]">
+                        <div class="p-2 rounded-lg bg-chembg-950 border border-blue-500/35">
+                            <div class="text-blue-400 font-bold">1. Haber Process (NH₃)</div>
+                            <div class="text-slate-300">N₂ + 3H₂ ⇌ 2NH₃ (ΔH = -92 kJ)</div>
+                            <div class="text-slate-400">Cat: Fe + Al₂O₃ | 450°C, 200 atm</div>
+                        </div>
+
+                        <div class="p-2 rounded-lg bg-chembg-950 border border-rose-500/35">
+                            <div class="text-rose-400 font-bold">2. Ostwald Process (HNO₃)</div>
+                            <div class="text-slate-300">4NH₃ + 5O₂ → 4NO + 6H₂O</div>
+                            <div class="text-slate-400">Cat: Pt-Rh gauze | 850°C</div>
+                        </div>
+
+                        <div class="p-2 rounded-lg bg-chembg-950 border border-yellow-500/35">
+                            <div class="text-yellow-400 font-bold">3. Frasch Process (S)</div>
+                            <div class="text-slate-300">3 concentric pipes underground</div>
+                            <div class="text-slate-400">170°C water + compressed hot air</div>
+                        </div>
+
+                        <div class="p-2 rounded-lg bg-chembg-950 border border-lime-500/35">
+                            <div class="text-lime-400 font-bold">4. Contact Process (H₂SO₄)</div>
+                            <div class="text-slate-300">2SO₂ + O₂ ⇌ 2SO₃ → H₂S₂O₇</div>
+                            <div class="text-slate-400">Cat: V₂O₅ | 450°C, 1–2 atm</div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- RIGHT MAIN CONTENT COLUMN -->
+            <main class="lg:col-span-9 space-y-16">
+
+                <!-- =========================================================
+                     SECTION 6.1: NITROGEN AND ITS BEHAVIOUR
+                     ========================================================= -->
+                <section id="sec-6-1" class="scroll-mt-24 space-y-6">
+                    <div class="flex items-center gap-3 border-b border-slate-800 pb-3">
+                        <span class="w-10 h-10 rounded-xl bg-blue-500/20 border border-blue-400/40 text-blue-300 font-mono font-bold flex items-center justify-center">6.1</span>
+                        <div>
+                            <h2 class="text-2xl font-bold text-white">Nitrogen and its Behaviour</h2>
+                            <p class="text-sm text-blue-300 myanmar-text">နိုက်ထရိုဂျင် ဒြပ်စင်၏ ဂုဏ်သတ္တိများနှင့် ဓာတ်ခွဲခန်းတွင် ထုတ်ယူပုံ</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel rounded-2xl p-6 space-y-5">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm myanmar-text">
+                            <div class="nitrogen-box p-4 rounded-xl space-y-1.5">
+                                <div class="font-mono text-xs font-bold text-blue-400">POSITION &amp; TRIPLE BOND INERTNESS</div>
+                                <h3 class="text-base font-bold text-white">အဘယ်ကြောင့် အခန်းအပူချိန်တွင် ဓာတ်ပြုမှု နည်းပါးသနည်း။</h3>
+                                <p class="text-slate-200">
+                                    • <strong>Periodic Table:</strong> Group VA (Group 15), Period 2, Atomic Number $Z = 7$ ($1s^2 2s^2 2p^3$)၊ လေထု၏ <strong>78%</strong> ပါဝင်သည်။<br>
+                                    • <strong>Triple Covalent Bond ($\text{N} \equiv \text{N}$):</strong> နိုက်ထရိုဂျင် အက်တမ်နှစ်လုံးကြားတွင် အလွန်ခိုင်မာသော <strong>Triple Bond (Bond Enthalpy = $945\text{ kJ mol}^{-1}$)</strong> ရှိသဖြင့် ဖြတ်တောက်ရန် စွမ်းအင်အမြောက်အမြား လိုအပ်သောကြောင့် အခန်းအပူချိန်တွင် ဓာတ်ပြုမှု အလွန်နည်းပါး (Inert) ပါသည်။<br>
+                                    • <strong>High-Temp Reactions:</strong> မိုးကြိုးပစ်ခြင်း (သို့) မြင့်မားသော အပူချိန်တွင်သာ $\text{O}_2$ နှင့်ပေါင်းစပ်၍ $\text{NO}$ ဖြစ်ပေါ်ပြီး မီးလောင်နေသော $\text{Mg}$ နှင့်ပေါင်းလျှင် $\text{Mg}_3\text{N}_2$ ဖြစ်သည်။
+                                </p>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-chembg-950 border border-slate-800 space-y-1.5">
+                                <div class="font-mono text-xs font-bold text-sky-400">LABORATORY PREPARATION &amp; USES</div>
+                                <h3 class="text-base font-bold text-white">ဓာတ်ခွဲခန်း ထုတ်ယူနည်း (၂) မျိုးနှင့် အသုံးဝင်ပုံ</h3>
+                                <p class="text-slate-200">
+                                    • <strong>Method 1 (From Air):</strong> လေကို $\text{NaOH}(aq)$ ဖြတ်စေ၍ $\text{CO}_2$ ဖယ်ရှားပြီး၊ အပူပေးထားသော ကြေးနီ ($\text{Cu}$) ဖြတ်စေ၍ $\text{O}_2$ ဖယ်ရှားခြင်းဖြင့် ရရှိသည် (Noble gases အနည်းငယ် ရောပါနိုင်သည်)။<br>
+                                    • <strong>Method 2 (Pure $\text{N}_2$ from Ammonium Nitrite):</strong> <code class="text-blue-300 font-mono">NH₄Cl(aq) + NaNO₂(aq) → NaCl(aq) + 2H₂O(l) + N₂(g)↑</code><br>
+                                    • <strong>Uses:</strong> အစားအစာထုပ်ပိုးရာတွင် ဓာတ်တိုးပုပ်သိုးမှု ကာကွယ်ရန် (Food packaging)၊ အအေးခံရည် (Liquid $\text{N}_2$, b.p. $-196^\circ\text{C}$) နှင့် ဓာတ်မြေဩဇာ ထုတ်လုပ်ရန်။
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Custom SVG Diagram: Laboratory Preparation of Nitrogen from Air -->
+                        <div class="p-4 sm:p-5 rounded-2xl bg-chembg-950 border border-slate-800 overflow-x-auto">
+                            <h3 class="text-sm sm:text-base font-bold text-white mb-2">Laboratory Preparation of Nitrogen from Air (Removing CO₂ &amp; O₂)</h3>
+                            <svg viewBox="0 0 800 215" class="w-full min-w-[660px] h-auto">
+                                <!-- 1. Water Aspirator / Air Bottle -->
+                                <rect x="18" y="55" width="110" height="120" rx="10" fill="#111827" stroke="#38bdf8" stroke-width="2"/>
+                                <rect x="20" y="105" width="106" height="68" rx="6" fill="#0284c7" opacity="0.35"/>
+                                <text x="73" y="42" fill="#7dd3fc" font-family="JetBrains Mono" font-size="11" font-weight="bold" text-anchor="middle">1. AIR INTAKE</text>
+                                <text x="73" y="138" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle">Air (N₂, O₂,</text>
+                                <text x="73" y="154" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle">CO₂, H₂O)</text>
+
+                                <!-- Tube 1 -> 2 -->
+                                <path d="M 128 80 L 185 80 L 185 135" fill="none" stroke="#94a3b8" stroke-width="3"/>
+                                <polygon points="185,142 180,132 190,132" fill="#38bdf8"/>
+
+                                <!-- 2. Wash Bottle with NaOH(aq) -->
+                                <rect x="160" y="55" width="135" height="120" rx="10" fill="#111827" stroke="#3b82f6" stroke-width="2"/>
+                                <rect x="162" y="112" width="131" height="61" rx="6" fill="#2563eb" opacity="0.35"/>
+                                <text x="227" y="42" fill="#60a5fa" font-family="JetBrains Mono" font-size="11" font-weight="bold" text-anchor="middle">2. REMOVE CO₂</text>
+                                <text x="227" y="138" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">Conc. NaOH(aq)</text>
+                                <text x="227" y="155" fill="#93c5fd" font-family="JetBrains Mono" font-size="9.5" text-anchor="middle">2NaOH+CO₂→Na₂CO₃+H₂O</text>
+
+                                <!-- Tube 2 -> 3 -->
+                                <path d="M 265 80 L 330 80 L 330 95" fill="none" stroke="#94a3b8" stroke-width="3"/>
+
+                                <!-- 3. Combustion Tube with Heated Copper -->
+                                <rect x="320" y="76" width="185" height="36" rx="8" fill="#1e293b" stroke="#f97316" stroke-width="2.2"/>
+                                <rect x="355" y="81" width="115" height="26" rx="4" fill="#ea580c" opacity="0.75"/>
+                                <text x="412" y="42" fill="#fb923c" font-family="JetBrains Mono" font-size="11" font-weight="bold" text-anchor="middle">3. REMOVE O₂ (HEAT)</text>
+                                <text x="412" y="98" fill="#ffffff" font-family="JetBrains Mono" font-size="10.5" font-weight="bold" text-anchor="middle">Heated Cu Turnings</text>
+                                <!-- Bunsen Flame -->
+                                <path d="M 402 145 Q 412 114 422 145 Z" fill="#f97316"/>
+                                <text x="412" y="164" fill="#fdba74" font-family="JetBrains Mono" font-size="10" text-anchor="middle">2Cu + O₂ → 2CuO (black)</text>
+
+                                <!-- Tube 3 -> 4 -->
+                                <path d="M 505 94 L 560 94 L 560 158 L 625 158" fill="none" stroke="#94a3b8" stroke-width="3"/>
+
+                                <!-- 4. Water Trough & Gas Jar Collecting N2 -->
+                                <rect x="575" y="128" width="195" height="55" rx="8" fill="#0284c7" opacity="0.28" stroke="#38bdf8" stroke-width="1.8"/>
+                                <rect x="635" y="42" width="75" height="105" rx="8" fill="#111827" stroke="#60a5fa" stroke-width="2.2"/>
+                                <rect x="637" y="44" width="71" height="65" rx="6" fill="#3b82f6" opacity="0.3"/>
+                                <text x="672" y="28" fill="#93c5fd" font-family="JetBrains Mono" font-size="11" font-weight="bold" text-anchor="middle">4. COLLECT N₂(g)</text>
+                                <text x="672" y="76" fill="#ffffff" font-family="JetBrains Mono" font-size="13" font-weight="bold" text-anchor="middle">N₂(g)</text>
+                                <text x="672" y="94" fill="#cbd5e1" font-size="9.5" text-anchor="middle">Over Water</text>
+                            </svg>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =========================================================
+                     SECTION 6.2: COMPOUNDS OF NITROGEN (NH3 & HNO3 + 3D LAB)
+                     ========================================================= -->
+                <section id="sec-6-2" class="scroll-mt-24 space-y-6">
+                    <div class="flex items-center gap-3 border-b border-slate-800 pb-3">
+                        <span class="w-10 h-10 rounded-xl bg-indigo-500/20 border border-indigo-400/40 text-indigo-300 font-mono font-bold flex items-center justify-center">6.2</span>
+                        <div>
+                            <h2 class="text-2xl font-bold text-white">Compounds of Nitrogen: Ammonia (NH₃) &amp; Nitric Acid (HNO₃)</h2>
+                            <p class="text-sm text-blue-300 myanmar-text">အမိုးနီးယား၊ နိုက်ထရစ်အက်ဆစ်၊ 3D Haber Reactor နှင့် မော်လီကျူးပုံသဏ္ဌာန်များ</p>
+                        </div>
+                    </div>
+
+                    <!-- THREE.JS 3D HABER REACTOR & MOLECULAR GEOMETRY LAB #1 -->
+                    <div class="glass-panel rounded-2xl overflow-hidden border border-blue-500/40 shadow-2xl">
+                        <div class="bg-chembg-900/95 px-6 py-4 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <span class="text-xs font-mono uppercase tracking-wider text-blue-400 font-bold">Interactive 3D Lab 01 • Section 6.2</span>
+                                <h3 class="text-lg font-bold text-white">3D Haber Process Reactor &amp; Nitrogen Molecule Viewer</h3>
+                            </div>
+
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="switchN3DMode('haber')" id="btn-n3d-haber" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow transition">
+                                    1. 3D Haber Reactor (NH₃)
+                                </button>
+                                <button onclick="switchN3DMode('molecules')" id="btn-n3d-mol" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-chembg-950 hover:bg-slate-800 text-slate-300 border border-slate-700 transition">
+                                    2. 3D Molecules (N₂, NH₃, NH₄⁺, HNO₃)
+                                </button>
+                                <button onclick="resetN3DCamera()" class="px-3 py-2 rounded-xl text-xs font-mono bg-chembg-950 hover:bg-slate-800 text-sky-300 border border-sky-500/40 transition">
+                                    ↺ Reset View
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12">
+                            <!-- Left 3D Viewport -->
+                            <div class="lg:col-span-7 relative bg-chembg-950 min-h-[410px] sm:min-h-[460px] flex flex-col">
+                                <div id="nitrogen-3d-canvas" class="w-full h-full flex-grow cursor-grab active:cursor-grabbing"></div>
+
+                                <div id="n3d-top-legend" class="absolute top-3 left-3 right-3 flex flex-wrap gap-2 pointer-events-none text-xs"></div>
+
+                                <div id="n3d-bottom-caption" class="absolute bottom-3 left-3 right-3 px-4 py-2.5 rounded-xl bg-chembg-900/95 border border-blue-500/45 text-xs text-slate-200 backdrop-blur-sm myanmar-text"></div>
+                            </div>
+
+                            <!-- Right Interactive Control Panel -->
+                            <div class="lg:col-span-5 p-5 sm:p-6 bg-chembg-900/70 border-t lg:border-t-0 lg:border-l border-slate-800 flex flex-col justify-between space-y-4">
+                                <div id="n3d-inspector-panel" class="space-y-4">
+                                    <!-- Dynamically populated -->
+                                </div>
+
+                                <div class="text-[11px] text-center text-slate-400 pt-2 border-t border-slate-800">
+                                    Drag to rotate 360° • Scroll to zoom • Adjust conditions to observe equilibrium
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Detailed Cards for Ammonia (NH3) & Nitric Acid (HNO3) + Fountain Experiment SVG -->
+                    <div class="glass-panel rounded-2xl p-6 space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs sm:text-sm myanmar-text">
+                            <!-- Ammonia Card -->
+                            <div class="nitrogen-box p-4 rounded-xl space-y-2">
+                                <span class="font-mono text-xs font-bold text-blue-400">AMMONIA (NH₃) • LAB &amp; PROPERTIES</span>
+                                <h3 class="text-base font-bold text-white">ဓာတ်ခွဲခန်း ထုတ်ယူပုံနှင့် ဂုဏ်သတ္တိများ</h3>
+                                <p class="text-slate-200">
+                                    • <strong>Lab Preparation:</strong> <code class="text-sky-300 font-mono">2NH₄Cl + Ca(OH)₂ ──(Δ)──▶ CaCl₂ + 2H₂O + 2NH₃↑</code><br>
+                                    • <strong>Drying Agent:</strong> မဖောက်ထုံး <strong>Quicklime ($\text{CaO}$)</strong> ဖြင့်သာ ခြောက်သွေ့စေရမည် (Conc. $\text{H}_2\text{SO}_4$ နှင့် $\text{CaCl}_2$ တို့သည် $\text{NH}_3$ နှင့် ဓာတ်ပြုသွားသဖြင့် မသုံးရပါ)။ လေထက်ပေါ့သဖြင့် <strong>Downward Displacement of Air</strong> ဖြင့် ဖမ်းယူသည်။<br>
+                                    • <strong>Reducing Agent:</strong> အပူပေးထားသော $\text{CuO}$ ကို ကြေးနီစင်အဖြစ် ဓာတ်လျှော့ပေးသည်- <code class="text-amber-300 font-mono">3CuO + 2NH₃ → 3Cu + N₂ + 3H₂O</code><br>
+                                    • <strong>NPK Fertilisers:</strong> $\text{NH}_4\text{NO}_3$, $(\text{NH}_4)_2\text{SO}_4$, Urea $\text{CO(NH}_2)_2$ တို့ ထုတ်လုပ်ရာတွင် အဓိကသုံးသည်။
+                                </p>
+                            </div>
+
+                            <!-- Nitric Acid Card -->
+                            <div class="acid-box p-4 rounded-xl space-y-2">
+                                <span class="font-mono text-xs font-bold text-rose-400">NITRIC ACID (HNO₃) • OSTWALD PROCESS</span>
+                                <h3 class="text-base font-bold text-white">Ostwald စက်မှုထုတ်လုပ်နည်းနှင့် ဓာတ်တိုးဂုဏ်သတ္တိ</h3>
+                                <p class="text-slate-200">
+                                    • <strong>Step 1:</strong> <code class="text-rose-200 font-mono">4NH₃ + 5O₂ ──(Pt-Rh, 850°C)──▶ 4NO + 6H₂O</code><br>
+                                    • <strong>Step 2:</strong> <code class="text-rose-200 font-mono">2NO(g) + O₂(g) → 2NO₂(g)</code> (အညိုရောင်ဓာတ်ငွေ့)<br>
+                                    • <strong>Step 3:</strong> <code class="text-rose-200 font-mono">4NO₂ + O₂ + 2H₂O → 4HNO₃(aq)</code><br>
+                                    • <strong>Oxidising Action with Copper:</strong><br>
+                                    &nbsp;&nbsp;– <em>Dilute $\text{HNO}_3$:</em> <code class="text-sky-300 font-mono">3Cu + 8HNO₃ → 3Cu(NO₃)₂ + 2NO + 4H₂O</code><br>
+                                    &nbsp;&nbsp;– <em>Conc. $\text{HNO}_3$:</em> <code class="text-amber-300 font-mono">Cu + 4HNO₃ → Cu(NO₃)₂ + 2NO₂ + 2H₂O</code>
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Fountain Experiment SVG Diagram -->
+                        <div class="p-4 sm:p-5 rounded-2xl bg-chembg-950 border border-slate-800 overflow-x-auto">
+                            <h3 class="text-sm sm:text-base font-bold text-white mb-1">Ammonia Fountain Experiment (Demonstrating Extreme Solubility &amp; Alkalinity)</h3>
+                            <p class="text-xs text-slate-300 myanmar-text mb-3">
+                                အမိုးနီးယား ($\text{NH}_3$) သည် ရေတွင် အလွန်အမင်း ပျော်ဝင်လွယ်ပြီး ($\text{NH}_3 + \text{H}_2\text{O} \rightleftharpoons \text{NH}_4^+ + \text{OH}^-$) အယ်လ်ကာလီ ပျော်ရည်ဖြစ်သဖြင့် Phenolphthalein ပါသော ရေပန်းသည် <strong>ပန်းရောင်ရင့် (Pink/Magenta)</strong> အဖြစ် ပန်းထွက်လာပုံ-
+                            </p>
+                            <svg viewBox="0 0 760 220" class="w-full min-w-[620px] h-auto">
+                                <!-- Upper Round-Bottom Flask inverted -->
+                                <circle cx="210" cy="68" r="54" fill="#111827" stroke="#60a5fa" stroke-width="2.2"/>
+                                <rect x="197" y="115" width="26" height="24" fill="#111827" stroke="#60a5fa" stroke-width="2"/>
+                                <!-- Pink Fountain Spray inside flask -->
+                                <path d="M 210 105 Q 178 48 168 68" fill="none" stroke="#f43f5e" stroke-width="2.5"/>
+                                <path d="M 210 105 Q 242 48 252 68" fill="none" stroke="#f43f5e" stroke-width="2.5"/>
+                                <path d="M 210 105 L 210 38" fill="none" stroke="#f43f5e" stroke-width="3"/>
+                                <circle cx="210" cy="48" r="14" fill="#f43f5e" opacity="0.45"/>
+                                <text x="210" y="34" fill="#fda4af" font-family="JetBrains Mono" font-size="10" font-weight="bold" text-anchor="middle">Pink Fountain</text>
+
+                                <!-- Jet Tube going down into trough -->
+                                <line x1="210" y1="105" x2="210" y2="188" stroke="#e2e8f0" stroke-width="3"/>
+                                <!-- Water Trough below -->
+                                <rect x="135" y="165" width="150" height="42" rx="6" fill="#0284c7" opacity="0.3" stroke="#38bdf8" stroke-width="1.8"/>
+                                <text x="210" y="198" fill="#bae6fd" font-size="10" font-weight="bold" text-anchor="middle">Water + Phenolphthalein</text>
+
+                                <!-- Explanation Box on Right -->
+                                <rect x="330" y="25" width="410" height="175" rx="12" fill="#111827" stroke="#3b82f6" stroke-width="1.5"/>
+                                <text x="350" y="52" fill="#60a5fa" font-family="JetBrains Mono" font-size="12" font-weight="bold">WHY DOES THE FOUNTAIN HAPPEN?</text>
+                                <text x="350" y="78" fill="#e2e8f0" font-size="11.5">1. Squeeze dropper introduces a few drops of water into NH₃ flask.</text>
+                                <text x="350" y="102" fill="#e2e8f0" font-size="11.5">2. NH₃ gas dissolves instantly (~700 vol. in 1 vol. water).</text>
+                                <text x="350" y="126" fill="#fde047" font-size="11.5" font-weight="bold">3. Sudden vacuum / pressure drop inside flask sucks water up!</text>
+                                <text x="350" y="150" fill="#fda4af" font-size="11.5" font-weight="bold">4. NH₄OH(aq) is alkaline → turns Phenolphthalein PINK.</text>
+                                <text x="350" y="176" fill="#94a3b8" font-family="JetBrains Mono" font-size="10.5">NH₃(g) + H₂O(l) ⇌ NH₄⁺(aq) + OH⁻(aq)</text>
+                            </svg>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =========================================================
+                     SECTION 6.3: SULPHUR, FRASCH PROCESS & 3D ALLOTROPES
+                     ========================================================= -->
+                <section id="sec-6-3" class="scroll-mt-24 space-y-6">
+                    <div class="flex items-center gap-3 border-b border-slate-800 pb-3">
+                        <span class="w-10 h-10 rounded-xl bg-yellow-500/20 border border-yellow-400/40 text-yellow-300 font-mono font-bold flex items-center justify-center">6.3</span>
+                        <div>
+                            <h2 class="text-2xl font-bold text-white">Sulphur, Frasch Process &amp; 3D Allotropes</h2>
+                            <p class="text-sm text-yellow-300 myanmar-text">ဆာလဖာ ထုတ်ယူခြင်း (Frasch Process) နှင့် 3D အသွင်ကွဲ (Allotropes) များ</p>
+                        </div>
+                    </div>
+
+                    <!-- Frasch Process Notes + SVG -->
+                    <div class="glass-panel rounded-2xl p-6 space-y-5">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                            <div class="lg:col-span-6 space-y-2.5 text-xs sm:text-sm myanmar-text">
+                                <span class="font-mono text-xs font-bold text-yellow-400">EXTRACTION OF SULPHUR • FRASCH PROCESS</span>
+                                <h3 class="text-base font-bold text-white">မြေအောက်နက်ပိုင်းမှ ဆာလဖာ ထုတ်ယူပုံ (Concentric Pipes)</h3>
+                                <p class="text-slate-200">
+                                    မြေအောက် မီတာ ၂၀၀ ခန့်အနက်ရှိ ဆာလဖာအလွှာသို့ <strong>သံပိုက်လုံး (၃) ထပ် (Concentric Pipes)</strong> ချ၍ ထုတ်ယူသည်-<br>
+                                    • <strong>Outer Pipe (အပြင်ဆုံးပိုက်):</strong> ဖိအားမြင့် ရေနွေးပူ <strong>Superheated Water ($170^\circ\text{C}$)</strong> မှုတ်သွင်း၍ ဆာလဖာ (m.p. $115^\circ\text{C}$) ကို အရည်ပျော်စေသည်။<br>
+                                    • <strong>Innermost Pipe (အတွင်းဆုံးပိုက်):</strong> ဖိအားမြင့် လေပူ <strong>Compressed Hot Air</strong> မှုတ်သွင်း၍ အမြှုပ်ထနေသော ဆာလဖာအရည်ကို အပေါ်သို့ တွန်းတင်သည်။<br>
+                                    • <strong>Middle Pipe (အလယ်ပိုက်):</strong> ၉၉.၅% စင်ကြယ်သော ဆာလဖာအရည် (Molten Sulphur) မြေပြင်ပေါ်သို့ စီးထွက်လာသည်။
+                                </p>
+                            </div>
+
+                            <!-- Frasch Process SVG Diagram -->
+                            <div class="lg:col-span-6 p-4 rounded-2xl bg-chembg-950 border border-slate-800 overflow-x-auto">
+                                <svg viewBox="0 0 420 235" class="w-full min-w-[340px] h-auto">
+                                    <!-- Ground & Underground Sulphur Deposit -->
+                                    <rect x="10" y="65" width="400" height="95" fill="#1e293b" opacity="0.55"/>
+                                    <rect x="10" y="160" width="400" height="65" rx="6" fill="#ca8a04" opacity="0.35" stroke="#eab308" stroke-width="1.5"/>
+                                    <text x="65" y="196" fill="#fde047" font-family="JetBrains Mono" font-size="10.5" font-weight="bold">Sulphur Bed</text>
+                                    <text x="345" y="196" fill="#fde047" font-family="JetBrains Mono" font-size="10.5" font-weight="bold">(m.p. 115°C)</text>
+
+                                    <!-- Outer Pipe (Superheated Water 170°C) -->
+                                    <rect x="165" y="25" width="90" height="175" fill="#0284c7" opacity="0.35" stroke="#38bdf8" stroke-width="1.8"/>
+                                    <!-- Middle Pipe (Molten Sulphur Rising) -->
+                                    <rect x="183" y="18" width="54" height="182" fill="#eab308" opacity="0.55" stroke="#facc15" stroke-width="1.8"/>
+                                    <!-- Innermost Pipe (Compressed Hot Air) -->
+                                    <rect x="201" y="10" width="18" height="195" fill="#f97316" opacity="0.7" stroke="#fb923c" stroke-width="1.5"/>
+
+                                    <!-- Top Labels & Arrows -->
+                                    <text x="90" y="38" fill="#7dd3fc" font-family="JetBrains Mono" font-size="9.5" font-weight="bold" text-anchor="middle">Superheated Water</text>
+                                    <text x="90" y="51" fill="#7dd3fc" font-family="JetBrains Mono" font-size="9.5" text-anchor="middle">(170°C) Down ↓</text>
+
+                                    <text x="330" y="38" fill="#fde047" font-family="JetBrains Mono" font-size="9.5" font-weight="bold" text-anchor="middle">Molten Sulphur</text>
+                                    <text x="330" y="51" fill="#fde047" font-family="JetBrains Mono" font-size="9.5" text-anchor="middle">(99.5% Pure) Up ↑</text>
+
+                                    <text x="210" y="220" fill="#fdba74" font-family="JetBrains Mono" font-size="9.5" font-weight="bold" text-anchor="middle">Hot Compressed Air</text>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- THREE.JS 3D SULPHUR ALLOTROPES & TEMPERATURE PHASE LAB #2 -->
+                    <div class="glass-panel rounded-2xl overflow-hidden border border-yellow-500/40 shadow-2xl">
+                        <div class="bg-chembg-900/95 px-6 py-4 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <span class="text-xs font-mono uppercase tracking-wider text-yellow-400 font-bold">Interactive 3D Lab 02 • Section 6.3</span>
+                                <h3 class="text-lg font-bold text-white">3D Sulphur Allotropes &amp; Thermal Transition Viewer</h3>
+                            </div>
+
+                            <div class="flex flex-wrap gap-1.5">
+                                <button onclick="setSulphurAllotrope('crown')" id="btn-sal-crown" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-yellow-500 to-amber-600 text-slate-950 shadow transition">
+                                    S₈ Crown Ring
+                                </button>
+                                <button onclick="setSulphurAllotrope('rhombic')" id="btn-sal-rhombic" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-chembg-950 hover:bg-slate-800 text-slate-300 border border-slate-700 transition">
+                                    Rhombic (α)
+                                </button>
+                                <button onclick="setSulphurAllotrope('monoclinic')" id="btn-sal-mono" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-chembg-950 hover:bg-slate-800 text-slate-300 border border-slate-700 transition">
+                                    Monoclinic (β)
+                                </button>
+                                <button onclick="setSulphurAllotrope('plastic')" id="btn-sal-plastic" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-chembg-950 hover:bg-slate-800 text-slate-300 border border-slate-700 transition">
+                                    Plastic (Sₙ)
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12">
+                            <!-- 3D Viewport -->
+                            <div class="lg:col-span-7 relative bg-chembg-950 min-h-[370px] sm:min-h-[420px] flex flex-col">
+                                <div id="sulphur-3d-canvas" class="w-full h-full flex-grow cursor-grab active:cursor-grabbing"></div>
+                                <div id="sulphur-3d-badge" class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-chembg-900/90 border border-yellow-500/40 font-mono text-xs text-yellow-300">
+                                    Puckered S₈ Ring Molecule (Bond Angle 108°)
+                                </div>
+                            </div>
+
+                            <!-- Right Allotrope & Temperature Transition Slider -->
+                            <div class="lg:col-span-5 p-5 sm:p-6 bg-chembg-900/70 border-t lg:border-t-0 lg:border-l border-slate-800 flex flex-col justify-between space-y-4">
+                                <div class="space-y-4">
+                                    <!-- Temperature Transition Slider -->
+                                    <div class="p-3.5 rounded-xl bg-chembg-950 border border-yellow-500/35 space-y-2">
+                                        <div class="flex justify-between text-xs font-mono">
+                                            <span class="text-yellow-300 font-bold">🌡️ Heating Sulphur (25°C → 444°C):</span>
+                                            <span id="s-temp-label" class="text-white font-bold">25°C</span>
+                                        </div>
+                                        <input id="s-temp-slider" type="range" min="25" max="444" value="25" class="w-full accent-yellow-500">
+                                        <div class="flex justify-between text-[10px] text-slate-400 font-mono">
+                                            <span>25°C (α)</span>
+                                            <span class="text-amber-300">96°C Trans.</span>
+                                            <span>119°C Melt</span>
+                                            <span>444°C Boil</span>
+                                        </div>
+                                        <div id="s-temp-status" class="text-xs text-lime-300 myanmar-text pt-1">
+                                            <!-- Injected by JS -->
+                                        </div>
+                                    </div>
+
+                                    <!-- Selected Allotrope Details -->
+                                    <div id="sulphur-allotrope-info" class="sulphur-box p-4 rounded-xl text-xs sm:text-sm text-slate-200 myanmar-text space-y-1.5">
+                                        <!-- Injected by JS -->
+                                    </div>
+                                </div>
+
+                                <div class="text-[11px] text-center text-slate-400 pt-2 border-t border-slate-800">
+                                    Transition Temperature = 96°C (Rhombic α ⇌ Monoclinic β)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =========================================================
+                     SECTION 6.4: COMPOUNDS OF SULPHUR & QUALITATIVE TEST BENCH
+                     ========================================================= -->
+                <section id="sec-6-4" class="scroll-mt-24 space-y-6">
+                    <div class="flex items-center gap-3 border-b border-slate-800 pb-3">
+                        <span class="w-10 h-10 rounded-xl bg-lime-500/20 border border-lime-400/40 text-lime-300 font-mono font-bold flex items-center justify-center">6.4</span>
+                        <div>
+                            <h2 class="text-2xl font-bold text-white">Compounds of Sulphur: H₂S, SO₂ &amp; Sulphuric Acid (H₂SO₄)</h2>
+                            <p class="text-sm text-yellow-300 myanmar-text">ဟိုက်ဒရိုဂျင်ဆာလဖိုက်၊ ဆာလဖာဒိုင်အောက်ဆိုက်၊ ဆာလဖျူရစ်အက်ဆစ်နှင့် ဓာတ်ခွဲခန်းစမ်းသပ်ချက်များ</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel rounded-2xl p-6 space-y-6">
+                        <!-- 3 Cards: H2S, SO2, Contact Process H2SO4 -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm myanmar-text">
+                            <!-- H2S -->
+                            <div class="p-4 rounded-xl bg-chembg-950 border border-lime-500/35 space-y-2">
+                                <span class="font-mono text-xs font-bold text-lime-400">HYDROGEN SULPHIDE (H₂S)</span>
+                                <p class="text-slate-200">
+                                    • <strong>Prep (Kipp's Apparatus):</strong> <code class="text-lime-300 font-mono">FeS + 2HCl → FeCl₂ + H₂S↑</code> (ကြက်ဥပုပ်နံ့ရှိ အဆိပ်ဓာတ်ငွေ့)။<br>
+                                    • <strong>Strong Reducing Agent:</strong> <code class="text-yellow-300 font-mono">2H₂S + SO₂ → 2H₂O + 3S↓</code> (အဝါရောင် ဆာလဖာအနည်ကျသည်)။<br>
+                                    • <strong>Precipitant:</strong> $\text{Cu}^{2+}$ နှင့် $\text{CuS}$ (အနက်)၊ $\text{Cd}^{2+}$ နှင့် $\text{CdS}$ (အဝါ)၊ $\text{Zn}^{2+}$ နှင့် $\text{ZnS}$ (အဖြူ) အနည်ကျစေသည်။
+                                </p>
+                            </div>
+
+                            <!-- SO2 -->
+                            <div class="p-4 rounded-xl bg-chembg-950 border border-yellow-500/35 space-y-2">
+                                <span class="font-mono text-xs font-bold text-yellow-400">SULPHUR DIOXIDE (SO₂)</span>
+                                <p class="text-slate-200">
+                                    • <strong>Prep:</strong> <code class="text-yellow-300 font-mono">Na₂SO₃ + H₂SO₄ → Na₂SO₄ + H₂O + SO₂↑</code> (သို့) <code class="text-amber-300 font-mono">Cu + 2H₂SO₄(conc.) → CuSO₄ + 2H₂O + SO₂↑</code><br>
+                                    • <strong>Acidic Oxide:</strong> ရေတွင်ပျော်လျှင် Sulphurous acid ($\text{H}_2\text{SO}_3$) ဖြစ်ပြီး Acid Rain ကို ဖြစ်စေသည်။<br>
+                                    • <strong>Temporary Bleaching:</strong> Reduction နည်းဖြင့် အရောင်ချွတ်သဖြင့် လေထဲပြန်ထိလျှင် အရောင်ပြန်ပေါ်သည် ($\text{Cl}_2$ ကဲ့သို့ အမြဲတမ်းမဟုတ်ပါ)။
+                                </p>
+                            </div>
+
+                            <!-- H2SO4 Contact Process -->
+                            <div class="p-4 rounded-xl bg-chembg-950 border border-rose-500/35 space-y-2">
+                                <span class="font-mono text-xs font-bold text-rose-400">CONTACT PROCESS (H₂SO₄)</span>
+                                <p class="text-slate-200">
+                                    • <strong>Catalytic Oxidation:</strong> <code class="text-rose-300 font-mono">2SO₂ + O₂ ⇌ 2SO₃</code> ($\text{V}_2\text{O}_5$ catalyst, $450^\circ\text{C}$, $1-2\text{ atm}$).<br>
+                                    • <strong>Oleum Formation:</strong> $\text{SO}_3$ ကို ရေထဲတိုက်ရိုက်မဖျော်ဘဲ (အက်ဆစ်မြူခိုးများ ထွက်လာမည်စိုး၍) Conc. $\text{H}_2\text{SO}_4$ ထဲ စုပ်ယူစေသည်- <code class="text-amber-300 font-mono">SO₃ + H₂SO₄ → H₂S₂O₇ (Oleum)</code><br>
+                                    • <strong>Dehydrating Agent:</strong> သကြား ($\text{C}_{12}\text{H}_{22}\text{O}_{11}$) မှ ရေမော်လီကျူး ၁၁ လုံး စုပ်ယူ၍ ကာဗွန်မီးသွေးမည်း ($12\text{C}$) ကျန်စေသည်။
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- INTERACTIVE QUALITATIVE GAS & ION TEST BENCH -->
+                        <div class="p-5 rounded-2xl bg-chembg-950 border border-blue-500/35 space-y-4 shadow-xl">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
+                                <div>
+                                    <span class="text-xs font-mono font-bold uppercase text-lime-400">Interactive Lab Simulator • Section 6.4</span>
+                                    <h3 class="text-base sm:text-lg font-bold text-white">Qualitative Gas &amp; Anion Identification Bench (N &amp; S Compounds)</h3>
+                                </div>
+                                <span class="text-xs font-mono text-slate-400">Select Species &amp; Reagent</span>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-mono text-blue-300 mb-1">1. Unknown Gas or Ion Sample</label>
+                                    <select id="test-species" class="w-full px-3.5 py-2.5 rounded-xl bg-chembg-900 border border-blue-500/50 font-mono text-xs sm:text-sm text-white">
+                                        <option value="NH3" selected>Ammonia Gas, NH₃(g)</option>
+                                        <option value="NO3">Nitrate Ion, NO₃⁻(aq)</option>
+                                        <option value="H2S">Hydrogen Sulphide Gas, H₂S(g)</option>
+                                        <option value="SO2">Sulphur Dioxide Gas, SO₂(g)</option>
+                                        <option value="SO4">Sulphate Ion, SO₄²⁻(aq)</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-mono text-yellow-300 mb-1">2. Chemical Reagent / Test Method</label>
+                                    <select id="test-reagent" class="w-full px-3.5 py-2.5 rounded-xl bg-chembg-900 border border-yellow-500/50 font-mono text-xs sm:text-sm text-white">
+                                        <option value="litmus" selected>Damp Red &amp; Blue Litmus Paper</option>
+                                        <option value="hcl">Glass Rod Dipped in Conc. HCl</option>
+                                        <option value="brownring">Fresh FeSO₄(aq) + Conc. H₂SO₄ (Brown Ring)</option>
+                                        <option value="dichromate">Acidified Potassium Dichromate, K₂Cr₂O₇/H⁺</option>
+                                        <option value="bacl2">Dilute HCl + Barium Chloride, BaCl₂(aq)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div id="test-bench-output" class="p-4 rounded-xl bg-chembg-900 border border-slate-800 space-y-2.5">
+                                <!-- Injected by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =========================================================
+                     SECTION 6.5: INTERACTIVE CONCEPT CHECK QUIZ
+                     ========================================================= -->
+                <section id="sec-quiz" class="scroll-mt-24 space-y-6">
+                    <div class="flex items-center gap-3 border-b border-slate-800 pb-3">
+                        <span class="w-10 h-10 rounded-xl bg-rose-500/20 border border-rose-400/40 text-rose-300 font-mono font-bold flex items-center justify-center">✓</span>
+                        <div>
+                            <h2 class="text-2xl font-bold text-white">Chapter 6 Concept Check Quiz</h2>
+                            <p class="text-sm text-yellow-300 myanmar-text">အခန်း (၆) နားလည်မှု စစ်ဆေးရန် ဉာဏ်စမ်းမေးခွန်း (၄) ပုဒ်</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel rounded-2xl p-6 space-y-4">
+                        <div class="flex items-center justify-between bg-chembg-950 px-4 py-2.5 rounded-xl border border-slate-800">
+                            <span class="text-xs font-mono text-slate-400">SCORE TRACKER</span>
+                            <span id="ch6-score-badge" class="font-mono text-sm font-bold text-yellow-400">Answered: 0 / 4 • Score: 0</span>
+                        </div>
+                        <div id="ch6-quiz-container" class="space-y-4">
+                            <!-- Filled by JS -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =========================================================
+                     FOOTER CHAPTER NAVIGATION
+                     ========================================================= -->
+                <div class="pt-6 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <a href="chapter5.html" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-chembg-900 hover:bg-amber-950/60 border border-amber-500/35 text-sm font-medium text-amber-300 flex items-center justify-center gap-2 transition">
+                        <span>← Previous: Chapter 5 — Metallurgy</span>
+                    </a>
+
+                    <a href="index.html" class="w-full sm:w-auto px-4 py-3 rounded-xl bg-chembg-900 hover:bg-blue-950/60 border border-blue-500/35 text-xs sm:text-sm font-mono text-blue-300 text-center transition">
+                        Portal (index.html)
+                    </a>
+
+                    <a href="chapter7.html" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-sm font-bold text-white shadow-lg shadow-blue-600/25 flex items-center justify-center gap-2 transition">
+                        <span>Next: Chapter 7 — Halogens →</span>
+                    </a>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <footer class="border-t border-slate-800/80 py-6 mt-10 text-center text-xs text-slate-500">
+        Grade 11 Chemistry Conceptual Notes &amp; 3D Lab • Chapter 6: Non-metals and their Compounds (Nitrogen &amp; Sulphur)
+    </footer>
+
+    <!-- =========================================================
+         JAVASCRIPT: DUAL 3D LABS, QUALITATIVE TEST BENCH & QUIZ
+         ========================================================= -->
+    <script>
+        /* ---------------------------------------------------------
+           0. STICKY SIDEBAR SCROLL-SPY HIGHLIGHTING
+           --------------------------------------------------------- */
+        const ch6Sections = document.querySelectorAll('section[id]');
+        const ch6TocLinks = document.querySelectorAll('.toc-link');
+
+        window.addEventListener('scroll', () => {
+            let activeId = '';
+            ch6Sections.forEach(sec => {
+                if (window.scrollY >= sec.offsetTop - 135) {
+                    activeId = sec.getAttribute('id');
+                }
+            });
+            ch6TocLinks.forEach(link => {
+                link.classList.remove('bg-blue-500/20', 'text-blue-300', 'font-bold', 'border-l-2', 'border-blue-500');
+                if (link.dataset.target === activeId) {
+                    link.classList.add('bg-blue-500/20', 'text-blue-300', 'font-bold', 'border-l-2', 'border-blue-500');
+                }
+            });
+        });
+
+        /* ---------------------------------------------------------
+           1. THREE.JS 3D HABER REACTOR & MOLECULE VIEWER (SEC 6.2)
+           --------------------------------------------------------- */
+        let n3dMode = 'haber';
+        let selectedNMol = 'NH3';
+        let haberTemp = 450;
+        let haberPress = 200;
+
+        let nScene, nCamera, nRenderer, nControls, nRig;
+        let haberParticles = [];
+
+        const nMolDatabase = {
+            N2: {
+                title: "Dinitrogen Molecule, N₂ (Linear)",
+                angle: "180° (Diatomic)",
+                bond: "Triple Covalent Bond (N ≡ N), 945 kJ mol⁻¹",
+                descMm: "နိုက်ထရိုဂျင် အက်တမ် ၂ လုံးကြားတွင် ခိုင်မာသော Triple Bond ရှိသဖြင့် အခန်းအပူချိန်တွင် ဓာတ်ပြုမှု နည်းပါးသည်။"
+            },
+            NH3: {
+                title: "Ammonia Molecule, NH₃ (Trigonal Pyramidal)",
+                angle: "107° (3 Bond Pairs + 1 Lone Pair)",
+                bond: "3 Polar N–H Single Bonds + 1 Lone Pair",
+                descMm: "နိုက်ထရိုဂျင်ပေါ်ရှိ Lone Pair အီလက်ထရွန်တစ်စုံ၏ တွန်းကန်အားကြောင့် Tetrahedral ထောင့် 109.5° မှ 107° သို့ ကျဉ်းသွားပြီး Pyramidal ပုံသဏ္ဌာန် ဖြစ်ပေါ်သည်။"
+            },
+            NH4: {
+                title: "Ammonium Ion, NH₄⁺ (Tetrahedral)",
+                angle: "109.5° (4 Equivalent Bond Pairs)",
+                bond: "3 Covalent Bonds + 1 Coordinate (Dative) Bond",
+                descMm: "NH₃ ၏ Lone Pair ကို H⁺ အိုင်းယွန်းသို့ မျှဝေပေးခြင်းဖြင့် Dative Bond ဖြစ်ပေါ်ကာ အပြည့်အဝ ညီညာသော Tetrahedral (109.5°) ဖြစ်လာသည်။"
+            },
+            HNO3: {
+                title: "Nitric Acid Molecule, HNO₃ (Trigonal Planar at N)",
+                angle: "~120° around central N atom",
+                bond: "N=O, N→O (Dative) and N–O–H bonds",
+                descMm: "ဗဟိုနိုက်ထရိုဂျင် အက်တမ်ပတ်လည်တွင် အောက်ဆီဂျင် ၃ လုံး ပြားချပ်သော Trigonal Planar ပုံသဏ္ဌာန်ဖြင့် ချိတ်ဆက်နေသည်။"
+            }
+        };
+
+        window.selectNMolecule = function(molKey) {
+            selectedNMol = molKey;
+            renderN3DInspector();
+            buildN3DScene();
+        };
+
+        window.updateHaberSliders = function() {
+            const tEl = document.getElementById('haber-temp-slider');
+            const pEl = document.getElementById('haber-press-slider');
+            if (!tEl || !pEl) return;
+            haberTemp = parseInt(tEl.value, 10);
+            haberPress = parseInt(pEl.value, 10);
+            renderN3DInspector();
+        };
+
+        function calculateHaberStats(T, P) {
+            // Exothermic reaction: lower T increases yield, higher P increases yield (4 mol gas -> 2 mol gas)
+            const tempFactor = Math.max(0.15, (650 - T) / 380);
+            const pressFactor = Math.min(1.25, 0.35 + (P / 400) * 0.9);
+            const yieldPct = Math.min(68, Math.max(6, Math.round(tempFactor * pressFactor * 36)));
+            const rateLabel = T < 380 ? "Too Slow (Low KE)" : (T <= 480 ? "Optimal Fast Rate (with Fe)" : "Very Fast Rate");
+            return { yieldPct, rateLabel };
+        }
+
+        function renderN3DInspector() {
+            const panel = document.getElementById('n3d-inspector-panel');
+            if (n3dMode === 'haber') {
+                const stats = calculateHaberStats(haberTemp, haberPress);
+                panel.innerHTML = `
+                    <div class="nitrogen-box p-3.5 rounded-xl space-y-1">
+                        <div class="font-mono text-xs font-bold text-blue-400">HABER PROCESS EQUILIBRIUM</div>
+                        <div class="font-mono text-xs sm:text-sm text-white font-bold">N₂(g) + 3H₂(g) ⇌ 2NH₃(g)   ΔH = -92 kJ mol⁻¹</div>
+                        <div class="text-[11px] text-slate-300">Catalyst: Finely divided Iron (Fe) + Al₂O₃ / K₂O promoter</div>
+                    </div>
+
+                    <div class="p-3.5 rounded-xl bg-chembg-950 border border-blue-500/35 space-y-3">
+                        <div>
+                            <div class="flex justify-between text-xs font-mono mb-1">
+                                <span class="text-rose-300 font-bold">🌡️ Temperature (Optimal: 450°C):</span>
+                                <span class="text-white font-bold">${haberTemp}°C</span>
+                            </div>
+                            <input id="haber-temp-slider" type="range" min="300" max="600" step="10" value="${haberTemp}" oninput="updateHaberSliders()" class="w-full accent-rose-500">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-mono mb-1">
+                                <span class="text-sky-300 font-bold">⏲️ Pressure (Optimal: 200 atm):</span>
+                                <span class="text-white font-bold">${haberPress} atm</span>
+                            </div>
+                            <input id="haber-press-slider" type="range" min="50" max="400" step="10" value="${haberPress}" oninput="updateHaberSliders()" class="w-full accent-blue-500">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2 pt-1 font-mono text-xs">
+                            <div class="p-2.5 rounded-lg bg-chembg-900 border border-emerald-500/40">
+                                <div class="text-slate-400 text-[10px]">EQUILIBRIUM YIELD</div>
+                                <div class="text-base font-bold text-emerald-400">${stats.yieldPct}% NH₃</div>
+                            </div>
+                            <div class="p-2.5 rounded-lg bg-chembg-900 border border-amber-500/40">
+                                <div class="text-slate-400 text-[10px]">REACTION RATE</div>
+                                <div class="text-xs font-bold text-amber-300 mt-0.5">${stats.rateLabel}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="text-xs text-slate-300 myanmar-text">
+                        <strong>Le Chatelier's Compromise:</strong> အပူချိန်နိမ့်လျှင် NH₃ အထွက်နှုန်း များသော်လည်း ဓာတ်ပြုနှုန်း နှေးကွေးသဖြင့် <strong>450°C</strong> နှင့် <strong>200 atm</strong> ကို Iron Catalyst ဖြင့် အသုံးပြုပြီး မဓာတ်ပြုရသေးသော N₂, H₂ များကို ပြန်လည်လည်ပတ် (Recycle) စေသည်။
+                    </p>
+                `;
+            } else {
+                const info = nMolDatabase[selectedNMol];
+                panel.innerHTML = `
+                    <div class="space-y-2">
+                        <div class="text-xs font-mono uppercase text-blue-400 font-bold">Select 3D Molecule / Ion</div>
+                        <div class="grid grid-cols-4 gap-1.5 font-mono text-xs">
+                            <button onclick="selectNMolecule('N2')" class="py-2 rounded-xl border transition ${selectedNMol === 'N2' ? 'bg-blue-600/30 border-blue-400 text-white font-bold' : 'bg-chembg-950 border-slate-800 text-slate-400'}">N₂</button>
+                            <button onclick="selectNMolecule('NH3')" class="py-2 rounded-xl border transition ${selectedNMol === 'NH3' ? 'bg-blue-600/30 border-blue-400 text-white font-bold' : 'bg-chembg-950 border-slate-800 text-slate-400'}">NH₃</button>
+                            <button onclick="selectNMolecule('NH4')" class="py-2 rounded-xl border transition ${selectedNMol === 'NH4' ? 'bg-blue-600/30 border-blue-400 text-white font-bold' : 'bg-chembg-950 border-slate-800 text-slate-400'}">NH₄⁺</button>
+                            <button onclick="selectNMolecule('HNO3')" class="py-2 rounded-xl border transition ${selectedNMol === 'HNO3' ? 'bg-rose-600/30 border-rose-400 text-white font-bold' : 'bg-chembg-950 border-slate-800 text-slate-400'}">HNO₃</button>
+                        </div>
+                    </div>
+
+                    <div class="nitrogen-box p-4 rounded-xl space-y-2">
+                        <div class="text-sm font-bold text-white">${info.title}</div>
+                        <div class="font-mono text-xs text-sky-300">Bond Angle: ${info.angle}</div>
+                        <div class="font-mono text-xs text-yellow-300">Bonding: ${info.bond}</div>
+                        <p class="text-xs text-slate-200 myanmar-text pt-1">${info.descMm}</p>
+                    </div>
+                `;
+            }
+        }
+
+        function createCylinderBond(p1, p2, radius, color) {
+            const dir = new THREE.Vector3().subVectors(p2, p1);
+            const len = dir.length();
+            const geom = new THREE.CylinderGeometry(radius, radius, len, 14);
+            const mat = new THREE.MeshStandardMaterial({ color: color, metalness: 0.3, roughness: 0.4 });
+            const mesh = new THREE.Mesh(geom, mat);
+            mesh.position.copy(p1).add(p2).multiplyScalar(0.5);
+            mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
+            return mesh;
+        }
+
+        function buildN3DScene() {
+            if (!nRig) return;
+            while (nRig.children.length > 0) nRig.remove(nRig.children[0]);
+            haberParticles = [];
+
+            if (n3dMode === 'haber') {
+                // Cutaway Catalytic Converter Vessel
+                const vesselGeo = new THREE.CylinderGeometry(1.75, 1.75, 4.2, 32, 1, true, Math.PI * 0.65, Math.PI * 1.7);
+                const vesselMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.75, roughness: 0.3, side: THREE.DoubleSide });
+                const vessel = new THREE.Mesh(vesselGeo, vesselMat);
+                nRig.add(vessel);
+
+                // 3 Iron Catalyst Beds (Horizontal perforated discs)
+                const bedGeo = new THREE.CylinderGeometry(1.68, 1.68, 0.22, 28);
+                const bedMat = new THREE.MeshStandardMaterial({ color: 0xd97706, metalness: 0.6, roughness: 0.4, transparent: true, opacity: 0.85 });
+                [-1.0, 0.0, 1.0].forEach(yPos => {
+                    const bed = new THREE.Mesh(bedGeo, bedMat);
+                    bed.position.y = yPos;
+                    nRig.add(bed);
+                });
+
+                // Cooling Condenser Coil at bottom right
+                const pool = new THREE.Mesh(
+                    new THREE.CylinderGeometry(1.68, 1.68, 0.4, 28),
+                    new THREE.MeshStandardMaterial({ color: 0x3b82f6, emissive: 0x1d4ed8, emissiveIntensity: 0.55 })
+                );
+                pool.position.y = -1.85;
+                nRig.add(pool);
+
+                // Animated Reactant & Product Molecules flowing down through catalyst beds
+                const nMat = new THREE.MeshStandardMaterial({ color: 0x3b82f6 });
+                const hMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc });
+
+                for (let i = 0; i < 16; i++) {
+                    const molGrp = new THREE.Group();
+                    const nSphere = new THREE.Mesh(new THREE.SphereGeometry(0.14, 14, 14), nMat);
+                    molGrp.add(nSphere);
+
+                    // Add H spheres (represents N2+H2 near top, NH3 near bottom)
+                    for (let h = 0; h < 3; h++) {
+                        const hSphere = new THREE.Mesh(new THREE.SphereGeometry(0.085, 10, 10), hMat);
+                        const ang = (h * Math.PI * 2) / 3;
+                        hSphere.position.set(Math.cos(ang) * 0.17, -0.08, Math.sin(ang) * 0.17);
+                        molGrp.add(hSphere);
+                    }
+
+                    molGrp.position.set((Math.random() - 0.5) * 2.2, -1.4 + Math.random() * 3.2, (Math.random() - 0.5) * 1.4);
+                    nRig.add(molGrp);
+                    haberParticles.push(molGrp);
+                }
+            } else {
+                const blueMat = new THREE.MeshStandardMaterial({ color: 0x3b82f6, roughness: 0.25 });
+                const whiteMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.25 });
+                const redMat = new THREE.MeshStandardMaterial({ color: 0xf43f5e, roughness: 0.25 });
+
+                if (selectedNMol === 'N2') {
+                    const p1 = new THREE.Vector3(-0.75, 0, 0);
+                    const p2 = new THREE.Vector3(0.75, 0, 0);
+                    const a1 = new THREE.Mesh(new THREE.SphereGeometry(0.45, 24, 24), blueMat);
+                    const a2 = new THREE.Mesh(new THREE.SphereGeometry(0.45, 24, 24), blueMat);
+                    a1.position.copy(p1);
+                    a2.position.copy(p2);
+                    nRig.add(a1, a2);
+                    // Triple bond (3 parallel cylinders)
+                    [-0.14, 0, 0.14].forEach(offset => {
+                        nRig.add(createCylinderBond(
+                            new THREE.Vector3(-0.75, offset, 0),
+                            new THREE.Vector3(0.75, offset, 0),
+                            0.055,
+                            0x93c5fd
+                        ));
+                    });
+                } else if (selectedNMol === 'NH3') {
+                    const nPos = new THREE.Vector3(0, 0.35, 0);
+                    const nAtom = new THREE.Mesh(new THREE.SphereGeometry(0.46, 24, 24), blueMat);
+                    nAtom.position.copy(nPos);
+                    nRig.add(nAtom);
+
+                    // Translucent Lone Pair Lobe on top
+                    const loneLobe = new THREE.Mesh(
+                        new THREE.SphereGeometry(0.32, 18, 18),
+                        new THREE.MeshStandardMaterial({ color: 0xfacc15, transparent: true, opacity: 0.45 })
+                    );
+                    loneLobe.scale.set(0.85, 1.35, 0.85);
+                    loneLobe.position.set(0, 0.95, 0);
+                    nRig.add(loneLobe);
+
+                    // 3 H atoms in trigonal pyramid base (107 deg)
+                    for (let i = 0; i < 3; i++) {
+                        const ang = (i * 2 * Math.PI) / 3;
+                        const hPos = new THREE.Vector3(Math.cos(ang) * 1.15, -0.45, Math.sin(ang) * 1.15);
+                        const hAtom = new THREE.Mesh(new THREE.SphereGeometry(0.28, 20, 20), whiteMat);
+                        hAtom.position.copy(hPos);
+                        nRig.add(hAtom, createCylinderBond(nPos, hPos, 0.08, 0xcbd5e1));
+                    }
+                } else if (selectedNMol === 'NH4') {
+                    const nPos = new THREE.Vector3(0, 0, 0);
+                    const nAtom = new THREE.Mesh(new THREE.SphereGeometry(0.46, 24, 24), blueMat);
+                    nRig.add(nAtom);
+
+                    const tetDirs = [
+                        new THREE.Vector3(0, 1.25, 0),
+                        new THREE.Vector3(1.18, -0.42, 0),
+                        new THREE.Vector3(-0.59, -0.42, 1.02),
+                        new THREE.Vector3(-0.59, -0.42, -1.02)
+                    ];
+                    tetDirs.forEach((pos, idx) => {
+                        const hAtom = new THREE.Mesh(new THREE.SphereGeometry(0.28, 20, 20), whiteMat);
+                        hAtom.position.copy(pos);
+                        // Highlight top coordinate bond in yellow-amber
+                        const bondColor = idx === 0 ? 0xfacc15 : 0xcbd5e1;
+                        nRig.add(hAtom, createCylinderBond(nPos, pos, 0.08, bondColor));
+                    });
+                } else if (selectedNMol === 'HNO3') {
+                    const nPos = new THREE.Vector3(0, 0, 0);
+                    const nAtom = new THREE.Mesh(new THREE.SphereGeometry(0.44, 24, 24), blueMat);
+                    nRig.add(nAtom);
+
+                    const o1Pos = new THREE.Vector3(0, 1.25, 0);
+                    const o2Pos = new THREE.Vector3(1.12, -0.65, 0);
+                    const o3Pos = new THREE.Vector3(-1.12, -0.65, 0);
+                    const hPos = new THREE.Vector3(-1.75, 0.05, 0);
+
+                    [o1Pos, o2Pos, o3Pos].forEach(op => {
+                        const oAtom = new THREE.Mesh(new THREE.SphereGeometry(0.36, 20, 20), redMat);
+                        oAtom.position.copy(op);
+                        nRig.add(oAtom, createCylinderBond(nPos, op, 0.08, 0xfda4af));
+                    });
+                    const hAtom = new THREE.Mesh(new THREE.SphereGeometry(0.25, 18, 18), whiteMat);
+                    hAtom.position.copy(hPos);
+                    nRig.add(hAtom, createCylinderBond(o3Pos, hPos, 0.07, 0xe2e8f0));
+                }
+            }
+        }
+
+        window.switchN3DMode = function(mode) {
+            n3dMode = mode;
+            const btnH = document.getElementById('btn-n3d-haber');
+            const btnM = document.getElementById('btn-n3d-mol');
+
+            if (mode === 'haber') {
+                btnH.className = "px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow transition";
+                btnM.className = "px-3.5 py-2 rounded-xl text-xs font-medium bg-chembg-950 hover:bg-slate-800 text-slate-300 border border-slate-700 transition";
+                document.getElementById('n3d-top-legend').innerHTML = `
+                    <span class="px-2.5 py-1 rounded-lg bg-chembg-900/90 border border-amber-500/40 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Iron Catalyst Beds</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-chembg-900/90 border border-blue-500/40 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span> Liquid NH₃ Condenser</span>
+                `;
+                document.getElementById('n3d-bottom-caption').innerHTML = "<strong>Haber Process Converter:</strong> N₂ နှင့် H₂ ဓာတ်ငွေ့များသည် Iron Catalyst အလွှာများကို ဖြတ်သန်းပြီး အမိုးနီးယား (NH₃) အရည်အဖြစ် အအေးခံစုဆောင်းပုံ။";
+            } else {
+                btnM.className = "px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow transition";
+                btnH.className = "px-3.5 py-2 rounded-xl text-xs font-medium bg-chembg-950 hover:bg-slate-800 text-slate-300 border border-slate-700 transition";
+                document.getElementById('n3d-top-legend').innerHTML = `
+                    <span class="px-2.5 py-1 rounded-lg bg-chembg-900/90 border border-blue-500/40 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span> Nitrogen (N)</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-chembg-900/90 border border-slate-500 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-white"></span> Hydrogen (H)</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-chembg-900/90 border border-rose-500/40 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> Oxygen (O)</span>
+                `;
+                document.getElementById('n3d-bottom-caption').innerHTML = "<strong>3D Molecular Geometry Viewer:</strong> Drag to inspect 3D bond angles (N₂ triple bond, NH₃ pyramidal 107°, NH₄⁺ tetrahedral 109.5°, HNO₃ planar).";
+            }
+
+            renderN3DInspector();
+            buildN3DScene();
+        };
+
+        window.resetN3DCamera = function() {
+            if (!nCamera || !nControls) return;
+            nCamera.position.set(0, 0.9, 6.2);
+            nControls.target.set(0, 0, 0);
+            nControls.update();
+        };
+
+        function initNitrogen3D() {
+            const container = document.getElementById('nitrogen-3d-canvas');
+            if (!container || typeof THREE === 'undefined') return;
+
+            nScene = new THREE.Scene();
+            nCamera = new THREE.PerspectiveCamera(44, container.clientWidth / container.clientHeight, 0.1, 100);
+            nCamera.position.set(0, 0.9, 6.2);
+
+            nRenderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            nRenderer.setSize(container.clientWidth, container.clientHeight);
+            nRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            container.appendChild(nRenderer.domElement);
+
+            if (typeof THREE.OrbitControls !== 'undefined') {
+                nControls = new THREE.OrbitControls(nCamera, nRenderer.domElement);
+                nControls.enableDamping = true;
+                nControls.dampingFactor = 0.06;
+            }
+
+            nScene.add(new THREE.AmbientLight(0xffffff, 0.8));
+            const dirLight = new THREE.DirectionalLight(0xffffff, 1.0);
+            dirLight.position.set(5, 8, 7);
+            nScene.add(dirLight);
+
+            nRig = new THREE.Group();
+            nScene.add(nRig);
+
+            switchN3DMode('haber');
+
+            new ResizeObserver(() => {
+                if (!container.clientWidth) return;
+                nCamera.aspect = container.clientWidth / container.clientHeight;
+                nCamera.updateProjectionMatrix();
+                nRenderer.setSize(container.clientWidth, container.clientHeight);
+            }).observe(container);
+
+            function animateN3D() {
+                requestAnimationFrame(animateN3D);
+                if (n3dMode === 'haber') {
+                    const speed = 0.01 + (haberTemp / 600) * 0.025;
+                    haberParticles.forEach(p => {
+                        p.position.y -= speed;
+                        p.rotation.y += 0.03;
+                        if (p.position.y < -1.55) p.position.y = 1.85;
+                    });
+                } else if (nRig) {
+                    nRig.rotation.y += 0.005;
+                }
+                if (nControls) nControls.update();
+                nRenderer.render(nScene, nCamera);
+            }
+            animateN3D();
+        }
+
+        /* ---------------------------------------------------------
+           2. THREE.JS 3D SULPHUR ALLOTROPE CRYSTAL VIEWER (SEC 6.3)
+           --------------------------------------------------------- */
+        let sAllotrope = 'crown';
+        let sScene, sCamera, sRenderer, sControls, sRig;
+
+        const sulphurInfoDB = {
+            crown: {
+                badge: "Puckered S₈ Crown-Shaped Ring Molecule (108°)",
+                title: "S₈ Crown Ring Molecule (သရဖူပုံ ဆာလဖာ မော်လီကျူး)",
+                descMm: "ဆာလဖာ အက်တမ် ၈ လုံးသည် ပြားချပ်မနေဘဲ <strong>Crown-shaped (သရဖူပုံ) S₈ Ring</strong> အဖြစ် စီတန်းဖွဲ့စည်းထားသည်။ Rhombic နှင့် Monoclinic ဆာလဖာ နှစ်မျိုးလုံးတွင် ဤ S₈ မော်လီကျူးများ ပါဝင်သည်။"
+            },
+            rhombic: {
+                badge: "Orthorhombic (α-Sulphur) • Stable Below 96°C",
+                title: "Rhombic Sulphur (α-Sulphur) — Octahedral Crystals",
+                descMm: "အခန်းအပူချိန် (<strong>96°C အောက်</strong>) တွင် အတည်ငြိမ်ဆုံး Allotrope ဖြစ်သည်။ S₈ မော်လီကျူးများ တင်းကျပ်စွာ စီတန်းနေသဖြင့် သိပ်သည်းဆ ပိုများ (2.06 g/cm³) ပြီး CS₂ ပျော်ရည်မှ အငွေ့ပျံစေလျှင် <strong>Octahedral ပုံဆောင်ခဲများ</strong> ရရှိသည်။"
+            },
+            monoclinic: {
+                badge: "Monoclinic (β-Sulphur) • Stable 96°C – 119°C",
+                title: "Monoclinic Sulphur (β-Sulphur) — Needle-Shaped Prisms",
+                descMm: "<strong>96°C (Transition Temperature)</strong> အထက် 96°C မှ 119°C ကြားတွင်သာ တည်ငြိမ်သော <strong>အပ်ချောင်းပုံ (Needle-shaped)</strong> ပုံဆောင်ခဲများ ဖြစ်သည်။ 96°C အောက်သို့ အအေးခံလျှင် Rhombic Sulphur အဖြစ်သို့ တဖြည်းဖြည်း ပြန်ပြောင်းသွားသည်။"
+            },
+            plastic: {
+                badge: "Plastic Sulphur (Amorphous) • Long Helical Sₙ Chains",
+                title: "Plastic Sulphur (ရော်ဘာကဲ့သို့ ပျော့ပျောင်းသော ဆာလဖာ)",
+                descMm: "ဆူပွက်နေသော ဆာလဖာအရည် (>200°C) ကို ရေအေးထဲသို့ ရုတ်တရက် လောင်းချ (Rapid Quenching) လိုက်သောအခါ S₈ ကွင်းများ ပြတ်ထွက်ပြီး ရှည်လျားသော <strong>Helical Sₙ Chains</strong> များအဖြစ် ရော်ဘာကဲ့သို့ ဆွဲဆန့်နိုင်သော Amorphous ဆာလဖာ ရရှိသည်။"
+            }
+        };
+
+        window.setSulphurAllotrope = function(key) {
+            sAllotrope = key;
+            const btns = {
+                crown: document.getElementById('btn-sal-crown'),
+                rhombic: document.getElementById('btn-sal-rhombic'),
+                monoclinic: document.getElementById('btn-sal-mono'),
+                plastic: document.getElementById('btn-sal-plastic')
+            };
+
+            Object.keys(btns).forEach(k => {
+                if (k === key) {
+                    btns[k].className = "px-3 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-yellow-500 to-amber-600 text-slate-950 shadow transition";
+                } else {
+                    btns[k].className = "px-3 py-1.5 rounded-xl text-xs font-medium bg-chembg-950 hover:bg-slate-800 text-slate-300 border border-slate-700 transition";
+                }
+            });
+
+            const info = sulphurInfoDB[key];
+            document.getElementById('sulphur-3d-badge').textContent = info.badge;
+            document.getElementById('sulphur-allotrope-info').innerHTML = `
+                <div class="font-bold text-white">${info.title}</div>
+                <p>${info.descMm}</p>
+            `;
+
+            buildSulphur3DGeometry(key);
+        };
+
+        function updateSulphurTempSlider() {
+            const t = parseInt(document.getElementById('s-temp-slider').value, 10);
+            document.getElementById('s-temp-label').textContent = `${t}°C`;
+            const statusEl = document.getElementById('s-temp-status');
+
+            if (t < 96) {
+                statusEl.innerHTML = `<strong>&lt; 96°C (Solid α-Sulphur):</strong> Rhombic (Octahedral) ပုံဆောင်ခဲ အဖြစ် အတည်ငြိမ်ဆုံး ရှိနေသည်။`;
+            } else if (t >= 96 && t < 119) {
+                statusEl.innerHTML = `<strong>96°C – 119°C (Solid β-Sulphur):</strong> Transition Point (96°C) ကျော်လွန်သဖြင့် Needle-shaped Monoclinic Sulphur ဖြစ်ပေါ်သည်။`;
+            } else if (t >= 119 && t < 200) {
+                statusEl.innerHTML = `<strong>119°C – 160°C (Amber Mobile Liquid):</strong> S₈ ကွင်းများ အရည်ပျော်ပြီး အဝါဖျော့ရောင် အရည်ကျဲအဖြစ် စီးဆင်းနိုင်သည်။`;
+            } else if (t >= 200 && t < 444) {
+                statusEl.innerHTML = `<strong>&gt; 200°C (Dark Viscous Liquid):</strong> S₈ ကွင်းများ ပြတ်ထွက်ပြီး ရှည်လျားသော Sₙ ကွင်းဆက်များကြောင့် အညိုရင့်ရောင် ပျစ်ခဲသောအရည် ဖြစ်လာသည်။`;
+            } else {
+                statusEl.innerHTML = `<strong>444°C (Boiling Point):</strong> ဆာလဖာ ဆူပွက်ပြီး အညိုဝါရောင် အငွေ့များ ထွက်ရှိသည်။`;
+            }
+        }
+
+        function buildSulphur3DGeometry(key) {
+            if (!sRig) return;
+            while (sRig.children.length > 0) sRig.remove(sRig.children[0]);
+
+            const sMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.25, roughness: 0.35 });
+            const bondMat = new THREE.MeshStandardMaterial({ color: 0xca8a04, roughness: 0.5 });
+
+            if (key === 'crown') {
+                // 8 Sulphur atoms alternating up/down in a puckered crown ring
+                const pts = [];
+                for (let i = 0; i < 8; i++) {
+                    const angle = (i * 2 * Math.PI) / 8;
+                    const y = (i % 2 === 0 ? 0.36 : -0.36);
+                    const pos = new THREE.Vector3(Math.cos(angle) * 1.45, y, Math.sin(angle) * 1.45);
+                    pts.push(pos);
+
+                    const atom = new THREE.Mesh(new THREE.SphereGeometry(0.36, 22, 22), sMat);
+                    atom.position.copy(pos);
+                    sRig.add(atom);
+                }
+                for (let i = 0; i < 8; i++) {
+                    const p1 = pts[i];
+                    const p2 = pts[(i + 1) % 8];
+                    sRig.add(createCylinderBond(p1, p2, 0.1, 0xfde047));
+                }
+            } else if (key === 'rhombic') {
+                // Octahedral Crystal (Bipyramid) + Wireframe edges
+                const octGeo = new THREE.OctahedronGeometry(1.85, 0);
+                const octMat = new THREE.MeshStandardMaterial({
+                    color: 0xfacc15,
+                    emissive: 0x854d0e,
+                    emissiveIntensity: 0.25,
+                    transparent: true,
+                    opacity: 0.78,
+                    roughness: 0.2
+                });
+                const octMesh = new THREE.Mesh(octGeo, octMat);
+                octMesh.scale.set(1.0, 1.25, 0.85);
+                const wire = new THREE.LineSegments(
+                    new THREE.EdgesGeometry(octGeo),
+                    new THREE.LineBasicMaterial({ color: 0xfef08a })
+                );
+                wire.scale.copy(octMesh.scale);
+                sRig.add(octMesh, wire);
+            } else if (key === 'monoclinic') {
+                // Cluster of tilted Monoclinic Needle Prisms
+                const needleGeo = new THREE.BoxGeometry(0.35, 3.2, 0.35);
+                const needleMat = new THREE.MeshStandardMaterial({
+                    color: 0xfde047,
+                    transparent: true,
+                    opacity: 0.85,
+                    roughness: 0.25
+                });
+                const offsets = [
+                    [0, 0, 0, 0.22, 0.1],
+                    [-0.65, -0.15, 0.3, -0.25, 0.2],
+                    [0.65, 0.1, -0.25, 0.35, -0.15],
+                    [0.15, -0.1, 0.65, -0.15, -0.28],
+                    [-0.25, 0.15, -0.65, 0.18, 0.25]
+                ];
+                offsets.forEach(o => {
+                    const m = new THREE.Mesh(needleGeo, needleMat);
+                    m.position.set(o[0], o[1], o[2]);
+                    m.rotation.set(o[3], 0, o[4]);
+                    sRig.add(m);
+                });
+            } else if (key === 'plastic') {
+                // Helical Long Polymer Chain of Sulphur Atoms
+                const chainPts = [];
+                for (let i = 0; i < 26; i++) {
+                    const t = i * 0.48;
+                    const pos = new THREE.Vector3(Math.cos(t) * 0.95, (i - 12.5) * 0.16, Math.sin(t) * 0.95);
+                    chainPts.push(pos);
+                    const atom = new THREE.Mesh(new THREE.SphereGeometry(0.24, 16, 16), new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.4 }));
+                    atom.position.copy(pos);
+                    sRig.add(atom);
+                    if (i > 0) {
+                        sRig.add(createCylinderBond(chainPts[i - 1], pos, 0.08, 0xfbbf24));
+                    }
+                }
+            }
+        }
+
+        function initSulphur3D() {
+            const container = document.getElementById('sulphur-3d-canvas');
+            if (!container || typeof THREE === 'undefined') return;
+
+            sScene = new THREE.Scene();
+            sCamera = new THREE.PerspectiveCamera(42, container.clientWidth / container.clientHeight, 0.1, 100);
+            sCamera.position.set(0, 1.3, 5.2);
+
+            sRenderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            sRenderer.setSize(container.clientWidth, container.clientHeight);
+            sRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            container.appendChild(sRenderer.domElement);
+
+            if (typeof THREE.OrbitControls !== 'undefined') {
+                sControls = new THREE.OrbitControls(sCamera, sRenderer.domElement);
+                sControls.enableDamping = true;
+                sControls.dampingFactor = 0.06;
+            }
+
+            sScene.add(new THREE.AmbientLight(0xffffff, 0.8));
+            const light = new THREE.DirectionalLight(0xffffff, 0.95);
+            light.position.set(4, 7, 6);
+            sScene.add(light);
+
+            sRig = new THREE.Group();
+            sScene.add(sRig);
+
+            setSulphurAllotrope('crown');
+            document.getElementById('s-temp-slider').addEventListener('input', updateSulphurTempSlider);
+            updateSulphurTempSlider();
+
+            new ResizeObserver(() => {
+                if (!container.clientWidth) return;
+                sCamera.aspect = container.clientWidth / container.clientHeight;
+                sCamera.updateProjectionMatrix();
+                sRenderer.setSize(container.clientWidth, container.clientHeight);
+            }).observe(container);
+
+            function animateSulphur() {
+                requestAnimationFrame(animateSulphur);
+                if (sRig) sRig.rotation.y += 0.006;
+                if (sControls) sControls.update();
+                sRenderer.render(sScene, sCamera);
+            }
+            animateSulphur();
+        }
+
+        /* ---------------------------------------------------------
+           3. QUALITATIVE GAS & ION TEST BENCH (SECTION 6.4)
+           --------------------------------------------------------- */
+        function updateQualitativeBench() {
+            const sp = document.getElementById('test-species').value;
+            const rg = document.getElementById('test-reagent').value;
+            const out = document.getElementById('test-bench-output');
+
+            let badge = "NO POSITIVE / SPECIFIC CHANGE";
+            let badgeStyle = "bg-slate-800 text-slate-300";
+            let eq = "No specific confirmatory reaction with this reagent.";
+            let descMm = "ရွေးချယ်ထားသော ဓာတ်စမ်းပစ္စည်းဖြင့် ထူးခြားသော အရောင်ပြောင်းလဲမှု သို့မဟုတ် အနည်ကျမှု မရှိပါ။ သက်ဆိုင်ရာ ဓာတ်စမ်းပစ္စည်း အမှန်ကို ရွေးချယ်စမ်းသပ်ကြည့်ပါ။";
+
+            if (sp === 'NH3' && rg === 'litmus') {
+                badge = "✓ POSITIVE: DAMP RED LITMUS TURNS BLUE";
+                badgeStyle = "bg-blue-500/20 text-blue-300 border border-blue-400/50";
+                eq = "NH₃(g) + H₂O(l) ⇌ NH₄⁺(aq) + OH⁻(aq)";
+                descMm = "အမိုးနီးယား (NH₃) သည် ရေတွင်ပျော်ဝင်၍ OH⁻ အိုင်းယွန်းများ ထုတ်ပေးသော <strong>တစ်ခုတည်းသော အယ်လ်ကာလီဓာတ်ငွေ့ (Alkaline Gas)</strong> ဖြစ်သဖြင့် စိုစွတ်သော Litmus အနီကို အပြာရောင်သို့ ပြောင်းလဲစေသည်။";
+            } else if (sp === 'NH3' && rg === 'hcl') {
+                badge = "✓ POSITIVE: DENSE WHITE FUMES OF NH₄Cl";
+                badgeStyle = "bg-blue-500/20 text-blue-300 border border-blue-400/50";
+                eq = "NH₃(g) + HCl(g) → NH₄Cl(s)  (Dense white smoke)";
+                descMm = "Conc. HCl နှစ်ထားသော ဖန်ချောင်းနှင့် ထိတွေ့သောအခါ ဓာတ်ငွေ့နှစ်ခု ပေါင်းစပ်၍ <strong>အဖြူရောင် အခိုးအငွေ့ထူထပ်စွာ (Dense white fumes of NH₄Cl)</strong> ဖြစ်ပေါ်လာသည်။";
+            } else if (sp === 'NO3' && rg === 'brownring') {
+                badge = "✓ POSITIVE: BROWN RING AT JUNCTION";
+                badgeStyle = "bg-amber-500/20 text-amber-300 border border-amber-400/50";
+                eq = "[Fe(H₂O)₆]²⁺ + NO → [Fe(H₂O)₅(NO)]²⁺ + H₂O  (Brown Ring)";
+                descMm = "လတ်ဆတ်သော FeSO₄(aq) ထည့်ပြီး ဖန်ပြွန်နံရံတစ်လျှောက် Conc. H₂SO₄ ဖြည်းညင်းစွာ လောင်းထည့်လျှင် အရည်နှစ်လွှာကြားတွင် <strong>အညိုရောင်ကွင်း (Brown Ring)</strong> ပေါ်လာသည်။";
+            } else if (sp === 'H2S' && rg === 'dichromate') {
+                badge = "✓ POSITIVE: ORANGE → GREEN + YELLOW SULPHUR";
+                badgeStyle = "bg-lime-500/20 text-lime-300 border border-lime-400/50";
+                eq = "Cr₂O₇²⁻ + 3H₂S + 8H⁺ → 2Cr³⁺(green) + 3S↓(yellow) + 7H₂O";
+                descMm = "H₂S သည် အားကောင်းသော Reducing Agent ဖြစ်သဖြင့် လိမ္မော်ရောင် K₂Cr₂O₇/H⁺ ပျော်ရည်ကို <strong>အစိမ်းရောင် (Cr³⁺)</strong> ပြောင်းစေပြီး <strong>အဝါရောင် ဆာလဖာမှုန် (S↓)</strong> အနည်ကျစေသည်။";
+            } else if (sp === 'SO2' && rg === 'dichromate') {
+                badge = "✓ POSITIVE: ORANGE → CLEAR GREEN SOLUTION";
+                badgeStyle = "bg-emerald-500/20 text-emerald-300 border border-emerald-400/50";
+                eq = "Cr₂O₇²⁻ + 3SO₂ + 2H⁺ → 2Cr³⁺(green) + 3SO₄²⁻ + H₂O";
+                descMm = "SO₂ သည် လိမ္မော်ရောင် Acidified K₂Cr₂O₇ စက္ကူကို <strong>ကြည်လင်သော အစိမ်းရောင် (Cr³⁺)</strong> သို့ ပြောင်းလဲစေသည် (H₂S ကဲ့သို့ ဆာလဖာအဝါမှုန် အနည်မကျပါ)။";
+            } else if (sp === 'SO2' && rg === 'litmus') {
+                badge = "✓ ACIDIC GAS: DAMP BLUE LITMUS TURNS RED";
+                badgeStyle = "bg-rose-500/20 text-rose-300 border border-rose-400/50";
+                eq = "SO₂(g) + H₂O(l) ⇌ H₂SO₃(aq)  (Sulphurous Acid)";
+                descMm = "SO₂ သည် Acidic Oxide ဖြစ်သဖြင့် စိုစွတ်သော Litmus အပြာကို အနီရောင်သို့ ပြောင်းလဲစေသည်။";
+            } else if (sp === 'SO4' && rg === 'bacl2') {
+                badge = "✓ POSITIVE: INSOLUBLE WHITE BaSO₄ PRECIPITATE";
+                badgeStyle = "bg-sky-500/20 text-sky-300 border border-sky-400/50";
+                eq = "Ba²⁺(aq) + SO₄²⁻(aq) → BaSO₄(s)↓  (Insoluble in dilute HCl)";
+                descMm = "Dilute HCl နှင့် BaCl₂(aq) ထည့်သောအခါ <strong>အက်ဆစ်ထဲတွင် မပျော်ဝင်သော အဖြူရောင် Barium Sulphate (BaSO₄) အနည်</strong> ချက်ချင်းကျလာသည်။";
+            }
+
+            out.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="px-3 py-1 rounded-lg font-mono text-xs font-bold ${badgeStyle}">${badge}</span>
+                </div>
+                <div class="nitrogen-box p-3 rounded-xl font-mono text-xs sm:text-sm text-white font-bold">
+                    ${eq}
+                </div>
+                <p class="text-xs sm:text-sm text-slate-200 myanmar-text">${descMm}</p>
+            `;
+        }
+
+        document.getElementById('test-species').addEventListener('change', updateQualitativeBench);
+        document.getElementById('test-reagent').addEventListener('change', updateQualitativeBench);
+        updateQualitativeBench();
+
+        /* ---------------------------------------------------------
+           4. END-OF-CHAPTER CONCEPT CHECK QUIZ (4 MCQs + SCORE)
+           --------------------------------------------------------- */
+        const ch6QuizData = [
+            {
+                q: "1. Haber Process ဖြင့် အမိုးနီးယား (NH₃) စက်မှုလုပ်ငန်းသုံး ထုတ်လုပ်ရာတွင် အသုံးပြုသော ဓာတ်ကူပစ္စည်း (Catalyst) နှင့် အပူချိန်/ဖိအား အခြေအနေမှာ မည်သည်နည်း။",
+                options: [
+                    "Vanadium(V) Oxide (V₂O₅), 450°C, 1–2 atm",
+                    "Finely divided Iron (Fe) with Al₂O₃ promoter, 450°C, 200 atm",
+                    "Platinum-Rhodium (Pt-Rh) gauze, 850°C, 5 atm"
+                ],
+                correct: 1,
+                explanation: "Haber Process (N₂ + 3H₂ ⇌ 2NH₃) တွင် Finely divided Iron (Fe) catalyst ကို Al₂O₃/K₂O promoter နှင့်အတူ 450°C နှင့် 200 atm တွင် အသုံးပြုပါသည်။"
+            },
+            {
+                q: "2. Rhombic Sulphur (α-sulphur) နှင့် Monoclinic Sulphur (β-sulphur) တို့ အပြန်အလှန် ပြောင်းလဲသော Transition Temperature မှာ မည်မျှနည်း။",
+                options: [
+                    "96°C",
+                    "115°C",
+                    "444°C"
+                ],
+                correct: 0,
+                explanation: "96°C အောက်တွင် Rhombic Sulphur (α) တည်ငြိမ်ပြီး 96°C မှ 119°C ကြားတွင် Monoclinic Sulphur (β) တည်ငြိမ်သောကြောင့် 96°C သည် Transition Temperature ဖြစ်ပါသည်။"
+            },
+            {
+                q: "3. Contact Process တွင် Sulphur Trioxide (SO₃) ကို ရေထဲသို့ တိုက်ရိုက်မဖျော်ဘဲ Concentrated H₂SO₄ ထဲသို့ စုပ်ယူစေရခြင်း အကြောင်းရင်းမှာ မည်သည်နည်း။",
+                options: [
+                    "SO₃ သည် ရေထဲတွင် လုံးဝမပျော်ဝင်နိုင်သောကြောင့်",
+                    "SO₃ နှင့် ရေ တိုက်ရိုက်ဓာတ်ပြုလျှင် အလွန်ပြင်းထန်သော အပူထွက်ပြီး ငွေ့ရည်ဖွဲ့ရခက်သည့် အက်ဆစ်မြူခိုး (Dense Acid Mist) များ ထွက်လာမည်စိုးသောကြောင့်",
+                    "V₂O₅ ဓာတ်ကူပစ္စည်း ပျက်စီးမည်စိုးသောကြောင့်"
+                ],
+                correct: 1,
+                explanation: "SO₃ + H₂O ဓာတ်ပြုမှုသည် အလွန်ပြင်းထန်သော Exothermic ဖြစ်၍ ဖမ်းယူရခက်ခဲသော အဆိပ်အက်ဆစ်မြူခိုး (Acid Mist) များ ဖြစ်ပေါ်စေသောကြောင့် Conc. H₂SO₄ ထဲဖျော်၍ Oleum (H₂S₂O₇) အဖြစ် ဦးစွာ ပြောင်းလဲရပါသည်။"
+            },
+            {
+                q: "4. Sulphur Dioxide (SO₂) ၏ အရောင်ချွတ်ခြင်း (Bleaching) နှင့် Chlorine (Cl₂) ၏ အရောင်ချွတ်ခြင်းတို့ မည်သို့ ကွာခြားသနည်း။",
+                options: [
+                    "SO₂ သည် Oxidation ဖြင့် အမြဲတမ်း အရောင်ချွတ်ပြီး Cl₂ သည် Reduction ဖြင့် ယာယီအရောင်ချွတ်သည်",
+                    "SO₂ သည် Reduction ဖြင့် ယာယီသာ အရောင်ချွတ်နိုင်ပြီး (လေထဲပြန်ထိလျှင် အရောင်ပြန်ပေါ်သည်) Cl₂ သည် Oxidation ဖြင့် အမြဲတမ်း အရောင်ချွတ်သည်",
+                    "နှစ်မျိုးလုံးသည် ယာယီသာ အရောင်ချွတ်နိုင်သည်"
+                ],
+                correct: 1,
+                explanation: "SO₂ သည် အောက်ဆီဂျင်ဖယ်ရှားသော Reduction နည်းဖြင့် အရောင်ချွတ်သဖြင့် လေထဲရှိ O₂ နှင့် ပြန်ထိတွေ့လျှင် မူလအရောင် ပြန်ပေါ်လာနိုင်ပါသည်။"
+            }
+        ];
+
+        const ch6AnsweredState = {};
+
+        function renderCh6Quiz() {
+            const box = document.getElementById('ch6-quiz-container');
+            box.innerHTML = ch6QuizData.map((item, qIdx) => `
+                <div class="p-4 sm:p-5 rounded-xl bg-chembg-900/95 border border-slate-800 space-y-3">
+                    <div class="text-sm sm:text-base font-semibold text-white myanmar-text">${item.q}</div>
+                    <div class="grid grid-cols-1 gap-2">
+                        ${item.options.map((opt, oIdx) => `
+                            <button onclick="checkCh6Answer(${qIdx}, ${oIdx}, this)"
+                                class="ch6-opt-${qIdx} text-left px-4 py-2.5 rounded-xl bg-chembg-950 hover:bg-slate-900 border border-slate-800 text-xs sm:text-sm text-slate-200 myanmar-text transition">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="ch6-exp-${qIdx}" class="hidden p-3 rounded-xl text-xs sm:text-sm myanmar-text"></div>
+                </div>
+            `).join('');
+        }
+
+        window.checkCh6Answer = function(qIdx, oIdx, btnEl) {
+            const item = ch6QuizData[qIdx];
+            const expEl = document.getElementById(`ch6-exp-${qIdx}`);
+            const allBtns = document.querySelectorAll(`.ch6-opt-${qIdx}`);
+
+            allBtns.forEach((b, idx) => {
+                b.classList.remove('border-emerald-400', 'bg-emerald-500/20', 'border-rose-500', 'bg-rose-500/20');
+                if (idx === item.correct) {
+                    b.classList.add('border-emerald-400', 'bg-emerald-500/20', 'text-emerald-200');
+                }
+            });
+
+            if (oIdx === item.correct) {
+                ch6AnsweredState[qIdx] = 1;
+                expEl.className = "p-3 rounded-xl bg-emerald-950/80 border border-emerald-500/50 text-emerald-200 text-xs sm:text-sm myanmar-text";
+                expEl.innerHTML = `✅ <strong>မှန်ကန်ပါသည်!</strong> ${item.explanation}`;
+            } else {
+                if (ch6AnsweredState[qIdx] === undefined) ch6AnsweredState[qIdx] = 0;
+                btnEl.classList.add('border-rose-500', 'bg-rose-500/20', 'text-rose-200');
+                expEl.className = "p-3 rounded-xl bg-rose-950/80 border border-rose-500/50 text-rose-200 text-xs sm:text-sm myanmar-text";
+                expEl.innerHTML = `❌ <strong>ပြန်လည်စဉ်းစားကြည့်ပါဗျာ။</strong> ${item.explanation}`;
+            }
+            expEl.classList.remove('hidden');
+
+            const answeredCount = Object.keys(ch6AnsweredState).length;
+            const totalScore = Object.values(ch6AnsweredState).reduce((a, b) => a + b, 0);
+            document.getElementById('ch6-score-badge').textContent = `Answered: ${answeredCount} / 4 • Score: ${totalScore}`;
+        };
+
+        window.addEventListener('load', () => {
+            initNitrogen3D();
+            initSulphur3D();
+            renderCh6Quiz();
+        });
+    </script>
+</body>
+</html>
