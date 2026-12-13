@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="my" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 1: The Behaviour of Gases — Grade 11 Chemistry 3D Lab</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Three.js for Interactive 3D Simulations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- Google Fonts: Inter, JetBrains Mono & Noto Sans Myanmar / Padauk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+Myanmar:wght@300;400;500;600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans Myanmar', 'Padauk', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                        myanmar: ['Noto Sans Myanmar', 'Padauk', 'sans-serif']
+                    },
+                    colors: {
+                        slate: {
+                            850: '#131c31',
+                            900: '#0b1120',
+                            950: '#060a14'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', 'Noto Sans Myanmar', sans-serif;
+            overflow-x: hidden;
+        }
+        .myanmar-text {
+            line-height: 1.9;
+            letter-spacing: 0.01em;
+        }
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(56, 189, 248, 0.16);
+        }
+        .formula-box {
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.12), rgba(59, 130, 246, 0.08));
+            border-left: 4px solid #22d3ee;
+        }
+        /* Custom Range Slider */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 18px;
+            width: 18px;
+            border-radius: 50%;
+            background: #22d3ee;
+            cursor: pointer;
+            margin-top: -6px;
+            box-shadow: 0 0 10px rgba(34, 211, 238, 0.6);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            background: #1e293b;
+            border-radius: 3px;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #060a14; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #334155; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+
+    <!-- Sticky Top Navigation Bar -->
+    <nav class="sticky top-0 z-50 bg-slate-950/90 backdrop-blur-md border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 gap-2">
+                <!-- Left: Back to Index -->
+                <a href="index.html" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-xs sm:text-sm font-medium text-cyan-300 transition shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                    <span>မာတိကာသို့ <span class="hidden md:inline text-slate-400">(Index)</span></span>
+                </a>
+
+                <!-- Center: Quick Section Jump Pills (Desktop) -->
+                <div class="hidden lg:flex items-center space-x-1.5 bg-slate-900/90 p-1.5 rounded-xl border border-slate-800">
+                    <a href="#sec-1-1" class="px-3 py-1 rounded-lg text-xs font-medium text-slate-300 hover:text-cyan-300 hover:bg-slate-800 transition">1.1 Kinetic Theory</a>
+                    <a href="#sec-1-2" class="px-3 py-1 rounded-lg text-xs font-medium text-slate-300 hover:text-cyan-300 hover:bg-slate-800 transition">1.2 Quantities</a>
+                    <a href="#sec-1-3" class="px-3 py-1 rounded-lg text-xs font-medium text-slate-300 hover:text-cyan-300 hover:bg-slate-800 transition">1.3 Gas Laws</a>
+                    <a href="#sec-1-4" class="px-3 py-1 rounded-lg text-xs font-medium text-slate-300 hover:text-cyan-300 hover:bg-slate-800 transition">1.4 Diffusion</a>
+                    <a href="#sec-1-5" class="px-3 py-1 rounded-lg text-xs font-medium text-slate-300 hover:text-cyan-300 hover:bg-slate-800 transition">Concept Map & Quiz</a>
+                </div>
+
+                <!-- Right: Next Chapter -->
+                <a href="chapter2.html" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-xs sm:text-sm font-semibold text-white shadow-md shadow-cyan-500/20 transition shrink-0">
+                    <span>Chapter 2 <span class="hidden sm:inline">: Stoichiometry</span></span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                </a>
+            </div>
+
+            <!-- Mobile Section Jump Bar -->
+            <div class="flex lg:hidden overflow-x-auto py-2 space-x-2 border-t border-slate-800/60 no-scrollbar text-xs">
+                <a href="#sec-1-1" class="px-3 py-1.5 rounded-lg bg-slate-900 text-cyan-300 whitespace-nowrap border border-slate-800">1.1 KMT & 3D Lab</a>
+                <a href="#sec-1-2" class="px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 whitespace-nowrap border border-slate-800">1.2 P, V, T & Manometers</a>
+                <a href="#sec-1-3" class="px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 whitespace-nowrap border border-slate-800">1.3 Gas Laws</a>
+                <a href="#sec-1-4" class="px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 whitespace-nowrap border border-slate-800">1.4 Diffusion 3D</a>
+                <a href="#sec-1-5" class="px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 whitespace-nowrap border border-slate-800">Concept Map & Quiz</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Chapter Header Banner -->
+    <header class="relative overflow-hidden border-b border-slate-800/80 bg-gradient-to-b from-slate-900 via-slate-950 to-slate-950 py-12 sm:py-16">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap items-center gap-3 mb-4">
+                <span class="px-3 py-1 rounded-lg bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 font-mono text-xs font-bold uppercase tracking-wider">
+                    CHAPTER 01 • GRADE 11 CHEMISTRY
+                </span>
+                <span class="text-xs text-slate-400">Textbook Reference: Pages 1 – 28</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+                The Behaviour of Gases
+            </h1>
+            <h2 class="text-xl sm:text-2xl font-bold text-cyan-400 mt-2 myanmar-text">
+                ဓာတ်ငွေ့များ၏ အပြုအမူ နှင့် ရုပ်ပိုင်းဆိုင်ရာ နိယာမများ
+            </h2>
+
+            <p class="mt-5 text-slate-300 text-sm sm:text-base myanmar-text max-w-4xl">
+                ကျွန်ုပ်တို့ ပတ်ဝန်းကျင်ရှိ လေထုသည် အစိုင်အခဲ (Solid) နှင့် အရည် (Liquid) တို့နှင့် မတူဘဲ ထုထည်နှင့် ပုံသဏ္ဌာန် အတိအကျမရှိသည့် ဓာတ်ငွေ့ (Gas) အခြေအနေဖြင့် တည်ရှိပါသည်။ ဤအခန်းတွင် ဓာတ်ငွေ့မော်လီကျူးများ မည်သို့ရွေ့လျားနေသနည်း၊ အပူချိန် ($T$)၊ ဖိအား ($P$) နှင့် ထုထည် ($V$) တို့ အပြန်အလှန် မည်သို့ဆက်စပ်နေသနည်း ဆိုသည်ကို 3D လက်တွေ့သရုပ်ပြပုံစံများ၊ ဂရပ်ဖ်ပုံကြမ်းများဖြင့် အသေးစိတ် လေ့လာကြပါမည်ဗျာ။
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Conceptual Content -->
+    <main class="max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-16">
+
+        <!-- =========================================================
+             SECTION 1.1: KINETIC MOLECULAR THEORY OF GASES + 3D LAB
+             ========================================================= -->
+        <section id="sec-1-1" class="scroll-mt-24 space-y-6">
+            <div class="flex items-center gap-3 border-b border-slate-800 pb-3">
+                <span class="w-10 h-10 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 font-mono font-bold flex items-center justify-center">1.1</span>
+                <div>
+                    <h2 class="text-2xl font-bold text-white">Kinetic Molecular Theory of Gases (KMT)</h2>
+                    <p class="text-sm text-cyan-300 myanmar-text">ဓာတ်ငွေ့များ၏ အရွေ့မော်လီကျူး သီအိုရီ</p>
+                </div>
+            </div>
+
+            <!-- Conceptual Article Box -->
+            <div class="glass-panel rounded-2xl p-6 sm:p-8 space-y-5">
+                <p class="text-slate-200 text-sm sm:text-base myanmar-text">
+                    ဓာတ်ငွေ့များ၏ အပြုအမူကို နားလည်ရန် သိပ္ပံပညာရှင်များက <strong>Kinetic Molecular Theory (KMT)</strong> ခေါ် အခြေခံယူဆချက် (၄) ချက်ဖြင့် ရှင်းပြထားပါသည်-
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800">
+                        <div class="flex items-center gap-2 text-cyan-400 font-semibold text-sm mb-1.5">
+                            <span class="px-2 py-0.5 rounded bg-cyan-500/20 font-mono text-xs">01</span>
+                            <span>Tiny Particles & Negligible Volume</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-300 myanmar-text">
+                            ဓာတ်ငွေ့များကို အလွန်သေးငယ်သော အမှုန်လေးများ (မော်လီကျူး သို့မဟုတ် အက်တမ်များ) ဖြင့် ဖွဲ့စည်းထားသည်။ ၎င်းတို့ကြား အကွာအဝေး အလွန်ကျယ်ဝန်းသဖြင့် အမှုန်ကိုယ်တိုင်၏ ထုထည်ကို လျစ်လျူရှု (Negligible) နိုင်ပါသည်။
+                        </p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800">
+                        <div class="flex items-center gap-2 text-emerald-400 font-semibold text-sm mb-1.5">
+                            <span class="px-2 py-0.5 rounded bg-emerald-500/20 font-mono text-xs">02</span>
+                            <span>Continuous Random Straight-Line Motion</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-300 myanmar-text">
+                            ဓာတ်ငွေ့မော်လီကျူးများသည် ဦးတည်ရာမဲ့ (Random) မျဉ်းဖြောင့်အတိုင်း အဆက်မပြတ် အရှိန်ပြင်းစွာ ရွေ့လျားနေကြသည်။
+                        </p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800">
+                        <div class="flex items-center gap-2 text-amber-400 font-semibold text-sm mb-1.5">
+                            <span class="px-2 py-0.5 rounded bg-amber-500/20 font-mono text-xs">03</span>
+                            <span>Elastic Collisions & No Intermolecular Forces</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-300 myanmar-text">
+                            အမှုန်အချင်းချင်း တိုက်မိခြင်းနှင့် ထည့်ထားသော ခွက်နံရံကို တိုက်မိခြင်းတို့သည် <strong>Elastic Collisions</strong> (စွမ်းအင်ဆုံးရှုံးမှုမရှိသော တိုက်မိခြင်း) ဖြစ်ပြီး အချင်းချင်း ဆွဲငင်အား/တွန်းကန်အား မရှိသလောက် နည်းပါးပါသည်။ ခွက်နံရံကို တိုက်မိခြင်းကြောင့် <strong>ဓာတ်ငွေ့ဖိအား (Gas Pressure)</strong> ဖြစ်ပေါ်လာပါသည်။
+                        </p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800">
+                        <div class="flex items-center gap-2 text-rose-400 font-semibold text-sm mb-1.5">
+                            <span class="px-2 py-0.5 rounded bg-rose-500/20 font-mono text-xs">04</span>
+                            <span>Kinetic Energy $\propto$ Kelvin Temperature</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-300 myanmar-text">
+                            ဓာတ်ငွေ့မော်လီကျူးများ၏ ပျမ်းမျှအရွေ့စွမ်းအင် (Average Kinetic Energy, $KE = \frac{1}{2}mv^2$) သည် ပကတိအပူချိန် (<strong>Kelvin Temperature, $T$</strong>) နှင့် တိုက်ရိုက်အချိုးကျပါသည်။ အပူချိန်မြင့်လေ မော်လီကျူးများ ပိုမိုလျင်မြန်စွာ ရွေ့လျားလေ ဖြစ်သည်။
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- INTERACTIVE 3D SIMULATION #1: GAS PISTON & KINETIC CHAMBER -->
+            <div class="glass-panel rounded-2xl overflow-hidden border border-cyan-500/30 shadow-2xl">
+                <div class="bg-slate-900/95 px-6 py-4 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-wider text-cyan-400 font-bold">Interactive 3D Lab 01</span>
+                        <h3 class="text-lg font-bold text-white">3D Gas Piston & Molecular Kinetic Simulator</h3>
+                    </div>
+                    <div class="text-xs text-slate-400 flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                        <span>Drag mouse/finger to rotate 3D cylinder</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    <!-- 3D Canvas Area -->
+                    <div class="lg:col-span-7 relative bg-slate-950 min-h-[360px] sm:min-h-[420px] flex flex-col">
+                        <div id="gas-piston-canvas" class="w-full h-full flex-grow cursor-grab active:cursor-grabbing"></div>
+                        
+                        <!-- Live Digital Readout Overlay -->
+                        <div class="absolute top-3 left-3 right-3 flex flex-wrap gap-2 pointer-events-none">
+                            <div class="px-3 py-1.5 rounded-xl bg-slate-900/85 border border-slate-700/80 backdrop-blur-sm">
+                                <div class="text-[10px] uppercase text-slate-400">Pressure ($P$)</div>
+                                <div id="readout-pressure" class="font-mono text-sm sm:text-base font-bold text-amber-400">1.00 atm</div>
+                            </div>
+                            <div class="px-3 py-1.5 rounded-xl bg-slate-900/85 border border-slate-700/80 backdrop-blur-sm">
+                                <div class="text-[10px] uppercase text-slate-400">Volume ($V$)</div>
+                                <div id="readout-volume" class="font-mono text-sm sm:text-base font-bold text-cyan-400">24.6 L</div>
+                            </div>
+                            <div class="px-3 py-1.5 rounded-xl bg-slate-900/85 border border-slate-700/80 backdrop-blur-sm">
+                                <div class="text-[10px] uppercase text-slate-400">Temperature ($T$)</div>
+                                <div id="readout-temp" class="font-mono text-sm sm:text-base font-bold text-rose-400">300 K</div>
+                            </div>
+                        </div>
+
+                        <!-- Law Mode Badge -->
+                        <div id="sim-mode-banner" class="absolute bottom-3 left-3 right-3 px-3 py-2 rounded-xl bg-cyan-950/80 border border-cyan-500/30 text-xs text-cyan-200 backdrop-blur-sm myanmar-text">
+                            <strong>Free Sandbox Mode:</strong> အပူချိန် ($T$)၊ ထုထည် ($V$) နှင့် မော်လီကျူးအရေအတွက် ($n$) တို့ကို စိတ်ကြိုက်ပြောင်းလဲ စမ်းသပ်ကြည့်ပါ။
+                        </div>
+                    </div>
+
+                    <!-- Controls Panel -->
+                    <div class="lg:col-span-5 p-5 sm:p-6 bg-slate-900/60 border-t lg:border-t-0 lg:border-l border-slate-800 flex flex-col justify-between space-y-5">
+                        <!-- Gas Law Presets -->
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Quick Law Experiments (နိယာမအလိုက် စမ်းသပ်ရန်):</label>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button onclick="setSimPreset('sandbox')" id="btn-preset-sandbox" class="preset-btn px-3 py-2 rounded-xl text-xs font-semibold bg-cyan-500 text-slate-950 transition">
+                                    Free Sandbox
+                                </button>
+                                <button onclick="setSimPreset('boyle')" id="btn-preset-boyle" class="preset-btn px-3 py-2 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+                                    Boyle's (Const T)
+                                </button>
+                                <button onclick="setSimPreset('charles')" id="btn-preset-charles" class="preset-btn px-3 py-2 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+                                    Charles' (Const P)
+                                </button>
+                                <button onclick="setSimPreset('gaylussac')" id="btn-preset-gaylussac" class="preset-btn px-3 py-2 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+                                    Gay-Lussac (Const V)
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Sliders -->
+                        <div class="space-y-4">
+                            <!-- Temperature Control -->
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="font-medium text-slate-300">Temperature ($T$): <span class="text-slate-400">(Particle Speed)</span></span>
+                                    <span id="label-temp" class="font-mono font-bold text-rose-400">300 K (27°C)</span>
+                                </div>
+                                <input type="range" id="slider-temp" min="100" max="600" value="300" class="w-full">
+                            </div>
+
+                            <!-- Volume / Piston Height Control -->
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="font-medium text-slate-300">Container Volume ($V$): <span class="text-slate-400">(Piston)</span></span>
+                                    <span id="label-vol" class="font-mono font-bold text-cyan-400">24.6 L</span>
+                                </div>
+                                <input type="range" id="slider-vol" min="10" max="45" step="0.5" value="24.6" class="w-full">
+                            </div>
+
+                            <!-- Moles / Particle Count Control -->
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="font-medium text-slate-300">Gas Amount ($n$): <span class="text-slate-400">(Particles)</span></span>
+                                    <span id="label-moles" class="font-mono font-bold text-emerald-400">1.00 mol (40 particles)</span>
+                                </div>
+                                <input type="range" id="slider-moles" min="15" max="80" value="40" class="w-full">
+                            </div>
+                        </div>
+
+                        <!-- Observation Tip -->
+                        <div class="p-3.5 rounded-xl bg-slate-950/90 border border-slate-800 text-xs text-slate-300 myanmar-text">
+                            💡 <strong>လေ့လာကြည့်ပါ-</strong> Piston ကို အောက်သို့ဖိချ၍ ထုထည် ($V$) ကို လျှော့ချလိုက်ပါက မော်လီကျူးများ နံရံကို တိုက်မိနှုန်း ပိုစိပ်လာပြီး ဖိအား ($P$) မြင့်တက်လာသည်ကို မျက်စိထဲမြင်နိုင်ပါသည်။
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 1.2: MEASURABLE QUANTITIES OF GASES + DIAGRAMS
+             ========================================================= -->
+        <section id="sec-1-2" class="scroll-mt-24 space-y-6">
+            <div class="flex items-center gap-3 border-b border-slate-800 pb-3">
+                <span class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-mono font-bold flex items-center justify-center">1.2</span>
+                <div>
+                    <h2 class="text-2xl font-bold text-white">Measurable Quantities of Gases</h2>
+                    <p class="text-sm text-emerald-300 myanmar-text">ဓာတ်ငွေ့များ၏ တိုင်းတာနိုင်သော ပမာဏများ (အပူချိန်၊ ထုထည်နှင့် ဖိအား)</p>
+                </div>
+            </div>
+
+            <!-- 3 Quantity Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <!-- Temperature Card -->
+                <div class="glass-panel rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-mono font-bold uppercase px-2.5 py-1 rounded bg-rose-500/20 text-rose-300">Temperature ($T$)</span>
+                            <span class="text-xl">🌡️</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-300 myanmar-text mb-4">
+                            ဓာတ်ငွေ့နိယာမ တွက်ချက်မှုတိုင်းတွင် အပူချိန်ကို <strong>Kelvin ($K$)</strong> ယူနစ်ဖြင့်သာ အမြဲတမ်း ထည့်သွင်းတွက်ချက်ရပါမည်။ <strong>$-273^\circ\text{C}$ ($0\text{ K}$)</strong> ကို မော်လီကျူးရွေ့လျားမှု ရပ်တန့်သွားသည့် <strong>Absolute Zero</strong> ဟု ခေါ်ပါသည်။
+                        </p>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-900 border border-slate-800 font-mono text-xs space-y-1.5 text-rose-300">
+                        <div>K = °C + 273</div>
+                        <div>°C = K - 273</div>
+                        <div>°F = 1.8(°C) + 32</div>
+                    </div>
+                </div>
+
+                <!-- Volume Card -->
+                <div class="glass-panel rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-mono font-bold uppercase px-2.5 py-1 rounded bg-cyan-500/20 text-cyan-300">Volume ($V$)</span>
+                            <span class="text-xl">🧊</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-300 myanmar-text mb-4">
+                            ဓာတ်ငွေ့တစ်ခု၏ ထုထည်သည် ၎င်းကို ထည့်ထားသော ခွက် (Container) ၏ ထုထည်နှင့် အတူတူပင် ဖြစ်ပါသည်။ ယူနစ်ပြောင်းလဲပုံများမှာ အောက်ပါအတိုင်း ဖြစ်သည်-
+                        </p>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-900 border border-slate-800 font-mono text-xs space-y-1.5 text-cyan-300">
+                        <div>1 L = 1 dm³ = 1000 cm³</div>
+                        <div>1 cm³ = 1 mL</div>
+                        <div>1 m³ = 1000 dm³ = 10⁶ cm³</div>
+                    </div>
+                </div>
+
+                <!-- Pressure Card -->
+                <div class="glass-panel rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-mono font-bold uppercase px-2.5 py-1 rounded bg-amber-500/20 text-amber-300">Pressure ($P$)</span>
+                            <span class="text-xl">⏲️</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-300 myanmar-text mb-4">
+                            ဖိအားဆိုသည်မှာ ယူနစ်ဧရိယာတစ်ခုပေါ်သို့ သက်ရောက်သော အား ($P = F/A$) ဖြစ်သည်။ လေထုဖိအားကို <strong>Barometer</strong> ဖြင့် တိုင်းတာပြီး ခွက်ပိတ်အတွင်းရှိ ဓာတ်ငွေ့ဖိအားကို <strong>Manometer</strong> ဖြင့် တိုင်းတာပါသည်။
+                        </p>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-900 border border-slate-800 font-mono text-xs space-y-1 text-amber-300">
+                        <div>1 atm = 760 mmHg = 760 torr</div>
+                        <div>1 atm = 101.3 kPa = 101,325 Pa</div>
+                        <div>1 Pa = 1 N m⁻²</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SVG Diagrams: Barometer & Manometers -->
+            <div class="glass-panel rounded-2xl p-6">
+                <h3 class="text-lg font-bold text-white mb-1">Pressure Measuring Instruments (ဖိအားတိုင်းကိရိယာများ ပုံကြမ်း)</h3>
+                <p class="text-xs sm:text-sm text-slate-400 myanmar-text mb-6">
+                    လေထုဖိအား (Atmospheric Pressure) နှင့် ဓာတ်ငွေ့ဖိအား (Gas Pressure) တိုင်းတာပုံ ကွာခြားချက်ကို အောက်ပါပုံကြမ်းများဖြင့် နှိုင်းယှဉ်လေ့လာပါ-
+                </p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- SVG 1: Mercury Barometer -->
+                    <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 flex flex-col items-center">
+                        <span class="text-xs font-mono font-semibold text-cyan-300 mb-2">1. Mercury Barometer (လေထုဖိအားတိုင်းကိရိယာ)</span>
+                        <svg viewBox="0 0 320 240" class="w-full max-w-xs h-auto">
+                            <!-- Dish -->
+                            <path d="M 70 175 L 70 215 Q 70 222 77 222 L 243 222 Q 250 222 250 215 L 250 175" fill="none" stroke="#64748b" stroke-width="3"/>
+                            <!-- Mercury in Dish -->
+                            <rect x="72" y="185" width="176" height="35" rx="3" fill="#94a3b8" opacity="0.85"/>
+                            <!-- Inverted Tube -->
+                            <path d="M 148 195 L 148 30 Q 148 20 160 20 Q 172 20 172 30 L 172 195" fill="#0f172a" stroke="#cbd5e1" stroke-width="2.5"/>
+                            <!-- Vacuum label -->
+                            <text x="160" y="45" fill="#38bdf8" font-size="10" text-anchor="middle" font-family="Inter">Vacuum</text>
+                            <text x="160" y="56" fill="#64748b" font-size="8" text-anchor="middle" font-family="Inter">(P = 0)</text>
+                            <!-- Mercury Column inside Tube -->
+                            <rect x="150" y="65" width="20" height="130" fill="#cbd5e1"/>
+                            <!-- Height bracket -->
+                            <line x1="185" y1="65" x2="195" y2="65" stroke="#fbbf24" stroke-width="1.5"/>
+                            <line x1="185" y1="185" x2="195" y2="185" stroke="#fbbf24" stroke-width="1.5"/>
+                            <line x1="190" y1="65" x2="190" y2="185" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="3,2"/>
+                            <text x="200" y="122" fill="#fbbf24" font-size="11" font-weight="bold" font-family="JetBrains Mono">h = 760 mm</text>
+                            <text x="200" y="136" fill="#94a3b8" font-size="9" font-family="Inter">(at 1 atm)</text>
+                            <!-- Atmospheric Pressure Arrows -->
+                            <line x1="105" y1="150" x2="105" y2="180" stroke="#22d3ee" stroke-width="2.5"/>
+                            <polygon points="105,184 100,175 110,175" fill="#22d3ee"/>
+                            <text x="105" y="143" fill="#22d3ee" font-size="10" font-weight="bold" text-anchor="middle">P_atm</text>
+
+                            <line x1="215" y1="150" x2="215" y2="180" stroke="#22d3ee" stroke-width="2.5"/>
+                            <polygon points="215,184 210,175 220,175" fill="#22d3ee"/>
+                            <text x="215" y="143" fill="#22d3ee" font-size="10" font-weight="bold" text-anchor="middle">P_atm</text>
+                        </svg>
+                        <p class="text-xs text-slate-300 text-center mt-2 myanmar-text">
+                            ပြင်ပလေထုဖိအား ($P_{\text{atm}}$) က ပြဒါးမျက်နှာပြင်ကို ဖိထားသဖြင့် ပြွန်အတွင်း ပြဒါးအမြင့် $760\text{ mm}$ ($1\text{ atm}$) အထိ တက်နေခြင်း ဖြစ်သည်။
+                        </p>
+                    </div>
+
+                    <!-- SVG 2: Open-End Manometer -->
+                    <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 flex flex-col items-center">
+                        <span class="text-xs font-mono font-semibold text-amber-300 mb-2">2. Open-End Manometer ($P_{\text{gas}} > P_{\text{atm}}$)</span>
+                        <svg viewBox="0 0 320 240" class="w-full max-w-xs h-auto">
+                            <!-- Gas Bulb -->
+                            <circle cx="75" cy="110" r="42" fill="#0e7490" fill-opacity="0.3" stroke="#22d3ee" stroke-width="2.5"/>
+                            <text x="75" y="106" fill="#22d3ee" font-size="12" font-weight="bold" text-anchor="middle">GAS</text>
+                            <text x="75" y="122" fill="#bae6fd" font-size="10" text-anchor="middle">P_gas</text>
+                            <!-- U-Tube Outline -->
+                            <path d="M 117 110 L 145 110 L 145 190 Q 145 215 175 215 Q 205 215 205 190 L 205 45" fill="none" stroke="#cbd5e1" stroke-width="14" stroke-linecap="round"/>
+                            <path d="M 117 110 L 145 110 L 145 190 Q 145 215 175 215 Q 205 215 205 190 L 205 45" fill="none" stroke="#0f172a" stroke-width="10" stroke-linecap="round"/>
+                            <!-- Mercury in U-Tube (Left lower: y=155, Right higher: y=85) -->
+                            <path d="M 145 155 L 145 190 Q 145 215 175 215 Q 205 215 205 190 L 205 85" fill="none" stroke="#94a3b8" stroke-width="10"/>
+                            <!-- Level Dashed Lines -->
+                            <line x1="140" y1="155" x2="225" y2="155" stroke="#fbbf24" stroke-width="1" stroke-dasharray="3,2"/>
+                            <line x1="200" y1="85" x2="225" y2="85" stroke="#fbbf24" stroke-width="1" stroke-dasharray="3,2"/>
+                            <line x1="220" y1="85" x2="220" y2="155" stroke="#fbbf24" stroke-width="1.5"/>
+                            <text x="230" y="124" fill="#fbbf24" font-size="11" font-weight="bold" font-family="JetBrains Mono">h</text>
+                            <!-- P_atm arrow on open right end -->
+                            <line x1="205" y1="15" x2="205" y2="40" stroke="#34d399" stroke-width="2"/>
+                            <polygon points="205,43 201,35 209,35" fill="#34d399"/>
+                            <text x="235" y="30" fill="#34d399" font-size="10" font-weight="bold">P_atm</text>
+                        </svg>
+                        <p class="text-xs text-slate-300 text-center mt-2 myanmar-text">
+                            ဓာတ်ငွေ့ဖိအားက လေထုဖိအားထက် များလျှင် ညာဘက်ပြဒါးတိုင် မြင့်တက်သွားပြီး <span class="font-mono text-amber-300">$P_{\text{gas}} = P_{\text{atm}} + h$</span> ဖြစ်သည်။ (နည်းလျှင် <span class="font-mono text-cyan-300">$P_{\text{gas}} = P_{\text{atm}} - h$</span> ဖြစ်သည်)
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 1.3: THE GAS LAWS + GRAPHS & DIAGRAMS
+             ========================================================= -->
+        <section id="sec-1-3" class="scroll-mt-24 space-y-6">
+            <div class="flex items-center gap-3 border-b border-slate-800 pb-3">
+                <span class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-300 font-mono font-bold flex items-center justify-center">1.3</span>
+                <div>
+                    <h2 class="text-2xl font-bold text-white">Relationship Among P, V and T (The Gas Laws)</h2>
+                    <p class="text-sm text-amber-300 myanmar-text">ဖိအား၊ ထုထည်နှင့် အပူချိန်တို့ ဆက်စပ်နေသော ဓာတ်ငွေ့နိယာမများ</p>
+                </div>
+            </div>
+
+            <!-- Three Core Gas Laws Grid with SVG Graphs -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- 1. Boyle's Law -->
+                <div class="glass-panel rounded-2xl p-5 flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-mono font-bold text-cyan-400">1. BOYLE'S LAW</span>
+                            <span class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">Constant $T, n$</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mt-1">Pressure vs. Volume</h3>
+                        <p class="text-xs text-slate-300 myanmar-text mt-2">
+                            အပူချိန်နှင့် ဒြပ်ထုကိန်းသေဖြစ်လျှင် ဓာတ်ငွေ့၏ ထုထည် ($V$) သည် ဖိအား ($P$) နှင့် <strong>ပြောင်းပြန်အချိုးကျ (Inversely Proportional)</strong> သည်။ ဖိအား ၂ ဆတိုးလျှင် ထုထည် တစ်ဝက်လျော့သွားမည်။
+                        </p>
+                    </div>
+
+                    <!-- SVG Graph: P vs V Hyperbola -->
+                    <div class="bg-slate-950 rounded-xl p-3 border border-slate-800">
+                        <svg viewBox="0 0 200 130" class="w-full h-28">
+                            <line x1="30" y1="15" x2="30" y2="105" stroke="#64748b" stroke-width="1.5"/>
+                            <line x1="30" y1="105" x2="180" y2="105" stroke="#64748b" stroke-width="1.5"/>
+                            <text x="15" y="25" fill="#22d3ee" font-size="11" font-weight="bold">V</text>
+                            <text x="172" y="120" fill="#fbbf24" font-size="11" font-weight="bold">P</text>
+                            <!-- Hyperbola curve -->
+                            <path d="M 42 22 Q 55 88 168 96" fill="none" stroke="#22d3ee" stroke-width="2.5"/>
+                            <text x="115" y="55" fill="#94a3b8" font-size="9">Isotherm (Const T)</text>
+                        </svg>
+                    </div>
+
+                    <div class="formula-box p-3 rounded-xl font-mono text-sm font-bold text-cyan-300 text-center">
+                        P₁V₁ = P₂V₂
+                    </div>
+                </div>
+
+                <!-- 2. Charles' Law -->
+                <div class="glass-panel rounded-2xl p-5 flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-mono font-bold text-emerald-400">2. CHARLES' LAW</span>
+                            <span class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">Constant $P, n$</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mt-1">Volume vs. Temperature</h3>
+                        <p class="text-xs text-slate-300 myanmar-text mt-2">
+                            ဖိအားနှင့် ဒြပ်ထုကိန်းသေဖြစ်လျှင် ဓာတ်ငွေ့၏ ထုထည် ($V$) သည် Kelvin အပူချိန် ($T$) နှင့် <strong>တိုက်ရိုက်အချိုးကျ (Directly Proportional)</strong> သည်။ အပူပေးလျှင် ဓာတ်ငွေ့ထုထည် ပွလာမည်။
+                        </p>
+                    </div>
+
+                    <!-- SVG Graph: V vs T -->
+                    <div class="bg-slate-950 rounded-xl p-3 border border-slate-800">
+                        <svg viewBox="0 0 200 130" class="w-full h-28">
+                            <line x1="75" y1="15" x2="75" y2="105" stroke="#64748b" stroke-width="1.5"/>
+                            <line x1="20" y1="105" x2="180" y2="105" stroke="#64748b" stroke-width="1.5"/>
+                            <text x="62" y="25" fill="#34d399" font-size="11" font-weight="bold">V</text>
+                            <text x="165" y="120" fill="#fbbf24" font-size="10" font-weight="bold">T (°C)</text>
+                            <!-- Extrapolated dashed line to -273°C -->
+                            <line x1="25" y1="105" x2="75" y2="75" stroke="#34d399" stroke-width="2" stroke-dasharray="3,3"/>
+                            <!-- Solid line above 0°C -->
+                            <line x1="75" y1="75" x2="165" y2="22" stroke="#34d399" stroke-width="2.5"/>
+                            <circle cx="25" cy="105" r="3" fill="#f43f5e"/>
+                            <text x="25" y="120" fill="#f43f5e" font-size="9" text-anchor="middle">-273°C (0 K)</text>
+                            <text x="75" y="120" fill="#94a3b8" font-size="9" text-anchor="middle">0°C</text>
+                        </svg>
+                    </div>
+
+                    <div class="formula-box p-3 rounded-xl font-mono text-sm font-bold text-emerald-300 text-center">
+                        V₁ / T₁ = V₂ / T₂
+                    </div>
+                </div>
+
+                <!-- 3. Gay-Lussac's Law -->
+                <div class="glass-panel rounded-2xl p-5 flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-mono font-bold text-rose-400">3. GAY-LUSSAC'S LAW</span>
+                            <span class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">Constant $V, n$</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mt-1">Pressure vs. Temperature</h3>
+                        <p class="text-xs text-slate-300 myanmar-text mt-2">
+                            ထုထည်နှင့် ဒြပ်ထုကိန်းသေဖြစ်လျှင် ဓာတ်ငွေ့၏ ဖိအား ($P$) သည် Kelvin အပူချိန် ($T$) နှင့် <strong>တိုက်ရိုက်အချိုးကျ</strong> သည်။ ခွက်ပိတ်အတွင်း အပူပေးလျှင် ဖိအားတက်လာပြီး ပေါက်ကွဲနိုင်သည်။
+                        </p>
+                    </div>
+
+                    <!-- SVG Graph: P vs T (Kelvin) -->
+                    <div class="bg-slate-950 rounded-xl p-3 border border-slate-800">
+                        <svg viewBox="0 0 200 130" class="w-full h-28">
+                            <line x1="35" y1="15" x2="35" y2="105" stroke="#64748b" stroke-width="1.5"/>
+                            <line x1="35" y1="105" x2="180" y2="105" stroke="#64748b" stroke-width="1.5"/>
+                            <text x="20" y="25" fill="#fb7185" font-size="11" font-weight="bold">P</text>
+                            <text x="165" y="120" fill="#fbbf24" font-size="10" font-weight="bold">T (K)</text>
+                            <line x1="35" y1="105" x2="165" y2="25" stroke="#fb7185" stroke-width="2.5"/>
+                            <text x="35" y="120" fill="#94a3b8" font-size="9" text-anchor="middle">0 K</text>
+                        </svg>
+                    </div>
+
+                    <div class="formula-box p-3 rounded-xl font-mono text-sm font-bold text-rose-300 text-center">
+                        P₁ / T₁ = P₂ / T₂
+                    </div>
+                </div>
+            </div>
+
+            <!-- Combined Gas Law, Avogadro's Law, Ideal Gas Law & Combining Volumes -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Combined Gas Law & STP vs RTP -->
+                <div class="glass-panel rounded-2xl p-6 space-y-4">
+                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                        <span class="text-cyan-400">4.</span> Combined Gas Law & Standard Conditions
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-300 myanmar-text">
+                        Boyle's, Charles' နှင့် Gay-Lussac's နိယာမ (၃) ခုကို ပေါင်းစပ်လိုက်သောအခါ <strong>Combined Gas Law</strong> ရရှိပါသည်။ ဓာတ်ငွေ့ထုထည်များကို နှိုင်းယှဉ်ရန် စံသတ်မှတ်ချက် (၂) မျိုး အသုံးပြုပါသည်-
+                    </p>
+                    <div class="formula-box p-3.5 rounded-xl font-mono text-base font-bold text-cyan-300 text-center">
+                        (P₁V₁) / T₁ = (P₂V₂) / T₂
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 text-xs">
+                        <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
+                            <div class="font-bold text-cyan-300 mb-1">STP (Standard T & P)</div>
+                            <ul class="space-y-1 text-slate-300 font-mono">
+                                <li>• T = 0°C (273 K)</li>
+                                <li>• P = 1 atm (760 mmHg)</li>
+                                <li class="text-amber-300 font-bold">• Vₘ = 22.4 dm³ mol⁻¹</li>
+                            </ul>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
+                            <div class="font-bold text-emerald-300 mb-1">r.t.p. (Room T & P)</div>
+                            <ul class="space-y-1 text-slate-300 font-mono">
+                                <li>• T = 25°C (298 K)</li>
+                                <li>• P = 1 atm (101.3 kPa)</li>
+                                <li class="text-amber-300 font-bold">• Vₘ = 24 dm³ mol⁻¹</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ideal Gas Law & Real Gas Comparison -->
+                <div class="glass-panel rounded-2xl p-6 space-y-4">
+                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                        <span class="text-amber-400">5.</span> Avogadro's Law & Ideal Gas Equation
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-300 myanmar-text">
+                        <strong>Avogadro's Law:</strong> တူညီသော အပူချိန်နှင့် ဖိအားအောက်တွင် ထုထည်တူညီသော ဓာတ်ငွေ့အားလုံး၌ မော်လီကျူးအရေအတွက် ($n$) တူညီစွာ ပါရှိသည် ($V \propto n$)။ ၎င်းကို Combined Gas Law နှင့် ပေါင်းစပ်လျှင် <strong>Ideal Gas Law</strong> ရရှိပါသည်။
+                    </p>
+                    <div class="formula-box p-3.5 rounded-xl font-mono text-sm sm:text-base font-bold text-amber-300 flex flex-wrap justify-around gap-2">
+                        <span>PV = nRT</span>
+                        <span class="text-slate-500">|</span>
+                        <span>M = (dRT) / P</span>
+                    </div>
+                    <div class="text-xs text-slate-300 bg-slate-900 p-3.5 rounded-xl border border-slate-800 space-y-1.5 myanmar-text">
+                        <div>• <strong>Gas Constant ($R$):</strong> <code class="text-cyan-300">0.0821 L·atm·K⁻¹·mol⁻¹</code> (သို့) <code class="text-cyan-300">8.314 J·K⁻¹·mol⁻¹</code></div>
+                        <div>• <strong>Ideal Gas vs Real Gas:</strong> လက်တွေ့ဓာတ်ငွေ့ (Real Gases) များသည် <strong>အပူချိန်မြင့်ပြီး ဖိအားနိမ့်သော အခြေအနေ (High T, Low P)</strong> တွင်သာ Ideal Gas ကဲ့သို့ ပြုမူနိုင်ပါသည်။</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gay-Lussac's Law of Combining Volumes SVG Diagram -->
+            <div class="glass-panel rounded-2xl p-6">
+                <h3 class="text-lg font-bold text-white mb-1">6. Gay-Lussac's Law of Combining Volumes (ဓာတ်ငွေ့ထုထည် ပေါင်းစပ်ခြင်းနိယာမ)</h3>
+                <p class="text-xs sm:text-sm text-slate-300 myanmar-text mb-4">
+                    တူညီသော အပူချိန်နှင့် ဖိအားအောက်တွင် ဓာတ်ပြုဓာတ်ငွေ့များနှင့် ဖြစ်ပေါ်လာသော ဓာတ်ငွေ့ထွက်ကုန်များ၏ ထုထည်အချိုးသည် ကိန်းပြည့်အချိုးငယ်များ (Simple Whole Number Ratio) ဖြင့်သာ ဆက်စပ်နေပါသည်-
+                </p>
+                <div class="bg-slate-950 rounded-xl p-4 border border-slate-800 overflow-x-auto">
+                    <svg viewBox="0 0 680 120" class="w-full min-w-[540px] h-auto">
+                        <!-- Box 1: H2 -->
+                        <rect x="15" y="20" width="85" height="75" rx="8" fill="#0e7490" fill-opacity="0.2" stroke="#22d3ee" stroke-width="2"/>
+                        <circle cx="48" cy="57" r="9" fill="#22d3ee"/><circle cx="65" cy="57" r="9" fill="#22d3ee"/>
+                        <text x="57" y="110" fill="#22d3ee" font-size="11" font-weight="bold" text-anchor="middle">1 Vol H₂</text>
+
+                        <text x="115" y="62" fill="#94a3b8" font-size="18" font-weight="bold" text-anchor="middle">+</text>
+
+                        <!-- Box 2: H2 -->
+                        <rect x="130" y="20" width="85" height="75" rx="8" fill="#0e7490" fill-opacity="0.2" stroke="#22d3ee" stroke-width="2"/>
+                        <circle cx="163" cy="57" r="9" fill="#22d3ee"/><circle cx="180" cy="57" r="9" fill="#22d3ee"/>
+                        <text x="172" y="110" fill="#22d3ee" font-size="11" font-weight="bold" text-anchor="middle">1 Vol H₂</text>
+
+                        <text x="235" y="62" fill="#94a3b8" font-size="18" font-weight="bold" text-anchor="middle">+</text>
+
+                        <!-- Box 3: O2 -->
+                        <rect x="255" y="20" width="85" height="75" rx="8" fill="#9f1239" fill-opacity="0.25" stroke="#fb7185" stroke-width="2"/>
+                        <circle cx="288" cy="57" r="10" fill="#fb7185"/><circle cx="307" cy="57" r="10" fill="#fb7185"/>
+                        <text x="297" y="110" fill="#fb7185" font-size="11" font-weight="bold" text-anchor="middle">1 Vol O₂</text>
+
+                        <!-- Arrow -->
+                        <line x1="360" y1="57" x2="405" y2="57" stroke="#fbbf24" stroke-width="2.5"/>
+                        <polygon points="410,57 400,52 400,62" fill="#fbbf24"/>
+
+                        <!-- Box 4: H2O Steam -->
+                        <rect x="425" y="20" width="85" height="75" rx="8" fill="#065f46" fill-opacity="0.25" stroke="#34d399" stroke-width="2"/>
+                        <circle cx="467" cy="53" r="10" fill="#fb7185"/>
+                        <circle cx="454" cy="64" r="7" fill="#22d3ee"/><circle cx="480" cy="64" r="7" fill="#22d3ee"/>
+                        <text x="467" y="110" fill="#34d399" font-size="11" font-weight="bold" text-anchor="middle">1 Vol H₂O (g)</text>
+
+                        <text x="528" y="62" fill="#94a3b8" font-size="18" font-weight="bold" text-anchor="middle">+</text>
+
+                        <!-- Box 5: H2O Steam -->
+                        <rect x="545" y="20" width="85" height="75" rx="8" fill="#065f46" fill-opacity="0.25" stroke="#34d399" stroke-width="2"/>
+                        <circle cx="587" cy="53" r="10" fill="#fb7185"/>
+                        <circle cx="574" cy="64" r="7" fill="#22d3ee"/><circle cx="600" cy="64" r="7" fill="#22d3ee"/>
+                        <text x="587" y="110" fill="#34d399" font-size="11" font-weight="bold" text-anchor="middle">1 Vol H₂O (g)</text>
+                    </svg>
+                    <div class="text-center text-xs font-mono text-amber-300 mt-2">
+                        2H₂(g) + O₂(g) → 2H₂O(g) &nbsp;|&nbsp; Volume Ratio = 2 : 1 : 2
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 1.4: GAS MIXTURES & GRAHAM'S LAW + 3D DIFFUSION LAB
+             ========================================================= -->
+        <section id="sec-1-4" class="scroll-mt-24 space-y-6">
+            <div class="flex items-center gap-3 border-b border-slate-800 pb-3">
+                <span class="w-10 h-10 rounded-xl bg-purple-500/20 border border-purple-500/40 text-purple-300 font-mono font-bold flex items-center justify-center">1.4</span>
+                <div>
+                    <h2 class="text-2xl font-bold text-white">A Gas Mixture and Movement of Gases</h2>
+                    <p class="text-sm text-purple-300 myanmar-text">ဓာတ်ငွေ့အရောအနှော ဖိအားနှင့် ဓာတ်ငွေ့များ ပျံ့နှံ့ရွေ့လျားခြင်း</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Dalton's Law of Partial Pressures -->
+                <div class="glass-panel rounded-2xl p-6 space-y-4">
+                    <h3 class="text-lg font-bold text-white">1. Dalton's Law of Partial Pressures</h3>
+                    <p class="text-xs sm:text-sm text-slate-300 myanmar-text">
+                        အချင်းချင်း ဓာတ်မပြုသော ဓာတ်ငွေ့အရောအနှောတစ်ခု၏ စုစုပေါင်းဖိအား ($P_{\text{total}}$) သည် ပါဝင်သော ဓာတ်ငွေ့တစ်မျိုးချင်းစီ၏ တစ်စိတ်တစ်ပိုင်းဖိအား (<strong>Partial Pressures</strong>) များ ပေါင်းလဒ်နှင့် တူညီပါသည်။
+                    </p>
+                    <div class="formula-box p-3 rounded-xl font-mono text-sm font-bold text-cyan-300 text-center">
+                        P_total = P₁ + P₂ + P₃ + ...
+                    </div>
+                    <p class="text-xs text-slate-300 myanmar-text">
+                        <strong>ရေပေါ်တွင် ဓာတ်ငွေ့စုဆောင်းခြင်း (Collecting Gas over Water):</strong> ဓာတ်ခွဲခန်းတွင် ဓာတ်ငွေ့ကို ရေပေါ်၌ ဖြတ်သန်းစုဆောင်းသည့်အခါ ရေငွေ့ဖိအား ($P_{\text{water vapour}}$) ရောနှောပါဝင်နေသဖြင့် ဓာတ်ငွေ့အစစ်၏ ဖိအားကို အောက်ပါအတိုင်း နုတ်ယူရပါသည်-
+                    </p>
+                    <div class="p-3 rounded-xl bg-slate-900 border border-slate-800 font-mono text-xs text-amber-300 text-center">
+                        P_dry gas = P_total − P_water vapour
+                    </div>
+                </div>
+
+                <!-- Graham's Law of Diffusion & Effusion -->
+                <div class="glass-panel rounded-2xl p-6 space-y-4">
+                    <h3 class="text-lg font-bold text-white">2. Graham's Law of Diffusion and Effusion</h3>
+                    <p class="text-xs sm:text-sm text-slate-300 myanmar-text">
+                        • <strong>Diffusion (ပျံ့နှံ့ခြင်း):</strong> ပြင်းအားများရာမှ နည်းရာသို့ ဓာတ်ငွေ့မော်လီကျူးများ အလိုအလျောက် ရောနှောပျံ့နှံ့ခြင်း။<br>
+                        • <strong>Effusion (စိမ့်ထွက်ခြင်း):</strong> အပေါက်ငယ် (Pinhole) တစ်ခုမှတစ်ဆင့် လေဟာနယ်ထဲသို့ ဓာတ်ငွေ့များ စိမ့်ထွက်ခြင်း။
+                    </p>
+                    <p class="text-xs sm:text-sm text-slate-300 myanmar-text">
+                        တူညီသော $T$ နှင့် $P$ အောက်တွင် ဓာတ်ငွေ့တစ်ခု၏ ပျံ့နှံ့နှုန်း ($r$) သည် ၎င်း၏ <strong>Molar Mass ($M$) သို့မဟုတ် Density ($d$) ၏ နှစ်ထပ်ကိန်းရင်းနှင့် ပြောင်းပြန်အချိုးကျ</strong> သည်။ ဆိုလိုသည်မှာ <strong>ပေါ့ပါးသော ဓာတ်ငွေ့က ပိုမြန်မြန် ပျံ့နှံ့သည်</strong>။
+                    </p>
+                    <div class="formula-box p-3 rounded-xl font-mono text-sm font-bold text-purple-300 text-center">
+                        r₁ / r₂ = √(M₂ / M₁) = √(d₂ / d₁)
+                    </div>
+                </div>
+            </div>
+
+            <!-- INTERACTIVE 3D SIMULATION #2: GRAHAM'S LAW DIFFUSION TUBE (NH3 vs HCl) -->
+            <div class="glass-panel rounded-2xl overflow-hidden border border-purple-500/30 shadow-2xl">
+                <div class="bg-slate-900/95 px-6 py-4 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-wider text-purple-400 font-bold">Interactive 3D Lab 02 • Graham's Law Experiment</span>
+                        <h3 class="text-lg font-bold text-white">3D Gas Diffusion Race: $\text{NH}_3$ (Light) vs $\text{HCl}$ (Heavy)</h3>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="resetDiffusionRace()" class="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold shadow-md transition flex items-center gap-1.5">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                            <span>Restart Diffusion Race</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="relative bg-slate-950 h-[300px] sm:h-[340px]">
+                    <div id="diffusion-canvas" class="w-full h-full cursor-grab active:cursor-grabbing"></div>
+                    
+                    <!-- Left Label: Ammonia -->
+                    <div class="absolute top-3 left-3 px-3 py-1.5 rounded-xl bg-cyan-950/85 border border-cyan-500/40 text-xs pointer-events-none">
+                        <div class="font-bold text-cyan-300">Left: Ammonia ($\text{NH}_3$)</div>
+                        <div class="font-mono text-[11px] text-slate-300">M = 17 g/mol (Lighter & Faster!)</div>
+                    </div>
+
+                    <!-- Right Label: HCl -->
+                    <div class="absolute top-3 right-3 px-3 py-1.5 rounded-xl bg-amber-950/85 border border-amber-500/40 text-xs text-right pointer-events-none">
+                        <div class="font-bold text-amber-300">Right: Hydrogen Chloride ($\text{HCl}$)</div>
+                        <div class="font-mono text-[11px] text-slate-300">M = 36.5 g/mol (Heavier & Slower)</div>
+                    </div>
+
+                    <!-- Bottom Status Explanation -->
+                    <div id="diffusion-status" class="absolute bottom-3 left-3 right-3 px-4 py-2 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs text-slate-200 backdrop-blur-sm myanmar-text text-center">
+                        $\text{NH}_3$ ($M=17$) သည် $\text{HCl}$ ($M=36.5$) ထက် ပေါ့ပါးသဖြင့် <strong>$\sqrt{36.5/17} \approx 1.47$ ဆ ပိုမြန်စွာ</strong> ပျံ့နှံ့ပြီး $\text{HCl}$ ဘက်ခြမ်းနှင့် ပိုနီးသောနေရာတွင် အဖြူရောင် <strong>$\text{NH}_4\text{Cl}$ အခိုးအငွေ့ကွင်း</strong> ဖြစ်ပေါ်လာပါသည်။
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 1.5: CONCEPT MAP & INTERACTIVE SELF-CHECK QUIZ
+             ========================================================= -->
+        <section id="sec-1-5" class="scroll-mt-24 space-y-8">
+            <div class="flex items-center gap-3 border-b border-slate-800 pb-3">
+                <span class="w-10 h-10 rounded-xl bg-blue-500/20 border border-blue-500/40 text-blue-300 font-mono font-bold flex items-center justify-center">1.5</span>
+                <div>
+                    <h2 class="text-2xl font-bold text-white">Chapter 1 Concept Map & Quick Check</h2>
+                    <p class="text-sm text-blue-300 myanmar-text">အခန်း (၁) အနှစ်ချုပ် မြေပုံနှင့် ဉာဏ်စမ်းမေးခွန်းများ</p>
+                </div>
+            </div>
+
+            <!-- Visual SVG Concept Map -->
+            <div class="glass-panel rounded-2xl p-6 overflow-x-auto">
+                <h3 class="text-base font-bold text-white mb-4">Chapter 1 Summary Concept Map</h3>
+                <svg viewBox="0 0 800 320" class="w-full min-w-[680px] h-auto">
+                    <!-- Central Node -->
+                    <rect x="295" y="15" width="210" height="46" rx="12" fill="#0891b2" stroke="#67e8f9" stroke-width="2"/>
+                    <text x="400" y="36" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle">THE BEHAVIOUR OF GASES</text>
+                    <text x="400" y="52" fill="#cffafe" font-size="10" text-anchor="middle">Kinetic Molecular Theory (KMT)</text>
+
+                    <!-- Connectors from Center -->
+                    <path d="M 330 61 L 120 105" stroke="#475569" stroke-width="2"/>
+                    <path d="M 400 61 L 400 105" stroke="#475569" stroke-width="2"/>
+                    <path d="M 470 61 L 680 105" stroke="#475569" stroke-width="2"/>
+
+                    <!-- Branch 1: Measurable Quantities -->
+                    <rect x="20" y="105" width="200" height="40" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+                    <text x="120" y="129" fill="#38bdf8" font-size="12" font-weight="bold" text-anchor="middle">Measurable Quantities</text>
+                    <rect x="20" y="160" width="200" height="135" rx="10" fill="#0f172a" stroke="#334155"/>
+                    <text x="32" y="182" fill="#e2e8f0" font-size="11">• Temp (T): K = °C + 273</text>
+                    <text x="32" y="204" fill="#e2e8f0" font-size="11">• Vol (V): 1 L = 1 dm³ = 1000 cm³</text>
+                    <text x="32" y="226" fill="#e2e8f0" font-size="11">• Press (P): 1 atm = 760 mmHg</text>
+                    <text x="32" y="248" fill="#94a3b8" font-size="10">  = 101.3 kPa = 101,325 Pa</text>
+                    <text x="32" y="272" fill="#fbbf24" font-size="10">• Barometer & Manometer</text>
+
+                    <!-- Branch 2: Gas Laws -->
+                    <rect x="260" y="105" width="280" height="40" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="1.5"/>
+                    <text x="400" y="129" fill="#34d399" font-size="12" font-weight="bold" text-anchor="middle">Fundamental Gas Laws</text>
+                    <rect x="260" y="160" width="280" height="135" rx="10" fill="#0f172a" stroke="#334155"/>
+                    <text x="275" y="182" fill="#22d3ee" font-size="11" font-family="JetBrains Mono">• Boyle's: P₁V₁ = P₂V₂ (Const T)</text>
+                    <text x="275" y="203" fill="#34d399" font-size="11" font-family="JetBrains Mono">• Charles': V₁/T₁ = V₂/T₂ (Const P)</text>
+                    <text x="275" y="224" fill="#fb7185" font-size="11" font-family="JetBrains Mono">• Gay-Lussac: P₁/T₁ = P₂/T₂ (Const V)</text>
+                    <text x="275" y="245" fill="#e2e8f0" font-size="11" font-family="JetBrains Mono">• Combined: P₁V₁/T₁ = P₂V₂/T₂</text>
+                    <text x="275" y="268" fill="#fbbf24" font-size="11" font-weight="bold" font-family="JetBrains Mono">• Ideal Gas Law: PV = nRT</text>
+
+                    <!-- Branch 3: Mixtures & Movement -->
+                    <rect x="580" y="105" width="200" height="40" rx="10" fill="#1e293b" stroke="#c084fc" stroke-width="1.5"/>
+                    <text x="680" y="129" fill="#c084fc" font-size="12" font-weight="bold" text-anchor="middle">Mixtures & Movement</text>
+                    <rect x="580" y="160" width="200" height="135" rx="10" fill="#0f172a" stroke="#334155"/>
+                    <text x="592" y="185" fill="#e2e8f0" font-size="11" font-weight="bold">Dalton's Partial Pressures:</text>
+                    <text x="592" y="205" fill="#22d3ee" font-size="11" font-family="JetBrains Mono">P_total = P₁ + P₂ + ...</text>
+                    <text x="592" y="238" fill="#e2e8f0" font-size="11" font-weight="bold">Graham's Diffusion Law:</text>
+                    <text x="592" y="260" fill="#c084fc" font-size="11" font-family="JetBrains Mono">r₁ / r₂ = √(M₂ / M₁)</text>
+                </svg>
+            </div>
+
+            <!-- Interactive Quick Check Quiz -->
+            <div class="glass-panel rounded-2xl p-6 space-y-5">
+                <div>
+                    <h3 class="text-lg font-bold text-white">Conceptual Quick Check (နားလည်မှု စစ်ဆေးရန် မေးခွန်းများ)</h3>
+                    <p class="text-xs text-slate-400 myanmar-text">အဖြေမှန်ကို ရွေးချယ်နှိပ်ကြည့်ပါ။</p>
+                </div>
+
+                <div id="quiz-container" class="space-y-4">
+                    <!-- Quiz questions injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Bottom Chapter Navigation -->
+        <div class="pt-6 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <a href="index.html" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-sm font-medium text-slate-200 flex items-center justify-center gap-2 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                <span>Back to Chapter Index (မာတိကာသို့)</span>
+            </a>
+
+            <a href="chapter2.html" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-sm font-bold text-white shadow-lg shadow-cyan-500/25 flex items-center justify-center gap-2 transition">
+                <span>Next: Chapter 2 — Stoichiometry</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+            </a>
+        </div>
+    </main>
+
+    <footer class="border-t border-slate-800/80 py-6 mt-10 text-center text-xs text-slate-500">
+        Grade 11 Chemistry Conceptual Notes & 3D Lab • Chapter 1: The Behaviour of Gases
+    </footer>
+
+    <!-- =========================================================
+         JAVASCRIPT: 3D SIMULATIONS & INTERACTIVE QUIZ
+         ========================================================= -->
+    <script>
+        /* ---------------------------------------------------------
+           1. THREE.JS SIMULATION #1: 3D GAS PISTON CYLINDER
+           --------------------------------------------------------- */
+        let simMode = 'sandbox';
+        let tempK = 300;
+        let volL = 24.6;
+        let particleCount = 40;
+        const R_CONST = 0.0821;
+
+        const sliderTemp = document.getElementById('slider-temp');
+        const sliderVol = document.getElementById('slider-vol');
+        const sliderMoles = document.getElementById('slider-moles');
+
+        const labelTemp = document.getElementById('label-temp');
+        const labelVol = document.getElementById('label-vol');
+        const labelMoles = document.getElementById('label-moles');
+
+        const readoutPressure = document.getElementById('readout-pressure');
+        const readoutVolume = document.getElementById('readout-volume');
+        const readoutTemp = document.getElementById('readout-temp');
+        const simModeBanner = document.getElementById('sim-mode-banner');
+
+        let pistonMesh, pistonRodMesh, gasParticles = [], particleGroup;
+        const CYLINDER_RADIUS = 2.4;
+        const CYLINDER_BASE_Y = -3.0;
+        const MAX_CYLINDER_HEIGHT = 6.0;
+
+        function getPistonYFromVolume(v) {
+            // Map volume [10..45] to height [1.4..5.8]
+            const ratio = (v - 10) / (45 - 10);
+            const h = 1.4 + ratio * 4.4;
+            return CYLINDER_BASE_Y + h;
+        }
+
+        function updateSimulationReadouts() {
+            const moles = particleCount / 40; // 40 particles = 1.00 mol
+            const pressure = (moles * R_CONST * tempK) / volL;
+
+            const tempC = Math.round(tempK - 273);
+            labelTemp.textContent = `${Math.round(tempK)} K (${tempC}°C)`;
+            labelVol.textContent = `${volL.toFixed(1)} L`;
+            labelMoles.textContent = `${moles.toFixed(2)} mol (${particleCount} particles)`;
+
+            readoutPressure.textContent = `${pressure.toFixed(2)} atm`;
+            readoutVolume.textContent = `${volL.toFixed(1)} L`;
+            readoutTemp.textContent = `${Math.round(tempK)} K`;
+
+            if (pistonMesh && pistonRodMesh) {
+                const py = getPistonYFromVolume(volL);
+                pistonMesh.position.y = py;
+                pistonRodMesh.position.y = py + 1.8;
+            }
+        }
+
+        window.setSimPreset = function(mode) {
+            simMode = mode;
+            document.querySelectorAll('.preset-btn').forEach(btn => {
+                btn.classList.remove('bg-cyan-500', 'text-slate-950', 'font-semibold');
+                btn.classList.add('bg-slate-800', 'text-slate-200', 'font-medium');
+            });
+            const activeBtn = document.getElementById(`btn-preset-${mode}`);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-cyan-500', 'text-slate-950', 'font-semibold');
+                activeBtn.classList.remove('bg-slate-800', 'text-slate-200', 'font-medium');
+            }
+
+            sliderTemp.disabled = false;
+            sliderVol.disabled = false;
+            sliderMoles.disabled = false;
+
+            if (mode === 'boyle') {
+                tempK = 300;
+                sliderTemp.value = 300;
+                sliderTemp.disabled = true;
+                simModeBanner.innerHTML = `<strong>Boyle's Law (Constant T = 300 K):</strong> ထုထည် ($V$) ကို ပြောင်းလဲကြည့်ပါ။ $P_1V_1 = P_2V_2$ အတိုင်း ဖိအား ပြောင်းပြန်အချိုးကျ ပြောင်းလဲပါမည်။`;
+            } else if (mode === 'charles') {
+                sliderVol.disabled = true;
+                // Keep P constant at 1.00 atm -> V = nRT / P
+                const moles = particleCount / 40;
+                volL = Math.min(45, Math.max(10, (moles * R_CONST * tempK) / 1.0));
+                sliderVol.value = volL;
+                simModeBanner.innerHTML = `<strong>Charles' Law (Constant P = 1.00 atm):</strong> အပူချိန် ($T$) တိုးလိုက်လျှင် ဖိအားကိန်းသေရှိနေစေရန် Piston အပေါ်သို့ မြင့်တက်ပြီး ထုထည် ($V$) ကျယ်ပြန့်လာပါမည်။`;
+            } else if (mode === 'gaylussac') {
+                volL = 24.6;
+                sliderVol.value = 24.6;
+                sliderVol.disabled = true;
+                simModeBanner.innerHTML = `<strong>Gay-Lussac's Law (Constant V = 24.6 L):</strong> Piston ကို အသေပိတ်ထားပြီး အပူချိန် ($T$) မြှင့်တင်ကြည့်ပါ။ မော်လီကျူးများ အရှိန်ပြင်းလာပြီး ဖိအား ($P$) တိုက်ရိုက်တက်လာပါမည်။`;
+            } else {
+                simModeBanner.innerHTML = `<strong>Free Sandbox Mode:</strong> အပူချိန် ($T$)၊ ထုထည် ($V$) နှင့် မော်လီကျူးအရေအတွက် ($n$) တို့ကို စိတ်ကြိုက်ပြောင်းလဲ စမ်းသပ်ကြည့်ပါ။`;
+            }
+            updateSimulationReadouts();
+        };
+
+        sliderTemp.addEventListener('input', (e) => {
+            tempK = parseFloat(e.target.value);
+            if (simMode === 'charles') {
+                const moles = particleCount / 40;
+                volL = Math.min(45, Math.max(10, (moles * R_CONST * tempK) / 1.0));
+                sliderVol.value = volL;
+            }
+            updateSimulationReadouts();
+        });
+
+        sliderVol.addEventListener('input', (e) => {
+            volL = parseFloat(e.target.value);
+            updateSimulationReadouts();
+        });
+
+        sliderMoles.addEventListener('input', (e) => {
+            const newCount = parseInt(e.target.value);
+            syncParticleCount(newCount);
+            particleCount = newCount;
+            if (simMode === 'charles') {
+                const moles = particleCount / 40;
+                volL = Math.min(45, Math.max(10, (moles * R_CONST * tempK) / 1.0));
+                sliderVol.value = volL;
+            }
+            updateSimulationReadouts();
+        });
+
+        function syncParticleCount(target) {
+            if (!particleGroup) return;
+            const sphereGeo = new THREE.SphereGeometry(0.16, 16, 16);
+            while (gasParticles.length < target) {
+                const mat = new THREE.MeshStandardMaterial({ color: 0x22d3ee, roughness: 0.25, metalness: 0.2 });
+                const mesh = new THREE.Mesh(sphereGeo, mat);
+                const angle = Math.random() * Math.PI * 2;
+                const r = Math.random() * (CYLINDER_RADIUS - 0.3);
+                const topY = getPistonYFromVolume(volL) - 0.25;
+                mesh.position.set(
+                    Math.cos(angle) * r,
+                    CYLINDER_BASE_Y + 0.3 + Math.random() * (topY - CYLINDER_BASE_Y - 0.5),
+                    Math.sin(angle) * r
+                );
+                const dir = new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).normalize();
+                gasParticles.push({ mesh, dir });
+                particleGroup.add(mesh);
+            }
+            while (gasParticles.length > target) {
+                const removed = gasParticles.pop();
+                particleGroup.remove(removed.mesh);
+            }
+        }
+
+        function initGasPiston3D() {
+            const container = document.getElementById('gas-piston-canvas');
+            if (!container || typeof THREE === 'undefined') return;
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100);
+            camera.position.set(0, 1.2, 11.5);
+            camera.lookAt(0, 0, 0);
+
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            container.appendChild(renderer.domElement);
+
+            // Lights
+            scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+            const dirLight = new THREE.DirectionalLight(0xffffff, 0.9);
+            dirLight.position.set(5, 10, 7);
+            scene.add(dirLight);
+
+            const rig = new THREE.Group();
+            scene.add(rig);
+
+            // Glass Cylinder Wall
+            const cylGeo = new THREE.CylinderGeometry(CYLINDER_RADIUS, CYLINDER_RADIUS, MAX_CYLINDER_HEIGHT, 36, 1, true);
+            const cylMat = new THREE.MeshPhysicalMaterial({
+                color: 0x38bdf8,
+                transparent: true,
+                opacity: 0.16,
+                roughness: 0.1,
+                side: THREE.DoubleSide
+            });
+            const cylinder = new THREE.Mesh(cylGeo, cylMat);
+            cylinder.position.y = CYLINDER_BASE_Y + MAX_CYLINDER_HEIGHT / 2;
+            rig.add(cylinder);
+
+            // Base Plate
+            const baseGeo = new THREE.CylinderGeometry(CYLINDER_RADIUS + 0.15, CYLINDER_RADIUS + 0.15, 0.25, 36);
+            const metalMat = new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.7, roughness: 0.3 });
+            const baseMesh = new THREE.Mesh(baseGeo, metalMat);
+            baseMesh.position.y = CYLINDER_BASE_Y - 0.125;
+            rig.add(baseMesh);
+
+            // Movable Piston Head & Rod
+            const pistonGeo = new THREE.CylinderGeometry(CYLINDER_RADIUS - 0.04, CYLINDER_RADIUS - 0.04, 0.3, 36);
+            const pistonMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, metalness: 0.6, roughness: 0.25 });
+            pistonMesh = new THREE.Mesh(pistonGeo, pistonMat);
+            rig.add(pistonMesh);
+
+            const rodGeo = new THREE.CylinderGeometry(0.22, 0.22, 3.6, 16);
+            pistonRodMesh = new THREE.Mesh(rodGeo, metalMat);
+            rig.add(pistonRodMesh);
+
+            // Gas Particles Group
+            particleGroup = new THREE.Group();
+            rig.add(particleGroup);
+            syncParticleCount(particleCount);
+            updateSimulationReadouts();
+
+            // Mouse/Touch Drag Rotation
+            let isDragging = false, prevX = 0, prevY = 0;
+            container.addEventListener('mousedown', (e) => { isDragging = true; prevX = e.clientX; prevY = e.clientY; });
+            window.addEventListener('mouseup', () => { isDragging = false; });
+            window.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                rig.rotation.y += (e.clientX - prevX) * 0.01;
+                rig.rotation.x = Math.max(-0.5, Math.min(0.5, rig.rotation.x + (e.clientY - prevY) * 0.01));
+                prevX = e.clientX; prevY = e.clientY;
+            });
+
+            container.addEventListener('touchstart', (e) => {
+                if (e.touches.length === 1) { isDragging = true; prevX = e.touches[0].clientX; prevY = e.touches[0].clientY; }
+            }, { passive: true });
+            container.addEventListener('touchend', () => { isDragging = false; });
+            container.addEventListener('touchmove', (e) => {
+                if (!isDragging || e.touches.length !== 1) return;
+                rig.rotation.y += (e.touches[0].clientX - prevX) * 0.01;
+                prevX = e.touches[0].clientX;
+            }, { passive: true });
+
+            // Resize Observer
+            window.addEventListener('resize', () => {
+                if (!container.clientWidth) return;
+                camera.aspect = container.clientWidth / container.clientHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(container.clientWidth, container.clientHeight);
+            });
+
+            // Animation Loop
+            const tempColor = new THREE.Color();
+            function animate() {
+                requestAnimationFrame(animate);
+
+                // Speed scales with sqrt(T) per KMT
+                const speed = 0.035 * Math.sqrt(tempK / 300);
+                const topLimit = getPistonYFromVolume(volL) - 0.28;
+                const bottomLimit = CYLINDER_BASE_Y + 0.18;
+                const wallLimit = CYLINDER_RADIUS - 0.22;
+
+                // Particle color shifts from cool cyan (100K) to hot orange-red (600K)
+                const tNorm = (tempK - 100) / 500;
+                tempColor.setHSL(0.55 - tNorm * 0.52, 0.9, 0.55);
+
+                gasParticles.forEach(p => {
+                    p.mesh.material.color.copy(tempColor);
+                    p.mesh.position.addScaledVector(p.dir, speed);
+
+                    // Top & Bottom Piston Bounce
+                    if (p.mesh.position.y > topLimit) {
+                        p.mesh.position.y = topLimit;
+                        p.dir.y = -Math.abs(p.dir.y);
+                    } else if (p.mesh.position.y < bottomLimit) {
+                        p.mesh.position.y = bottomLimit;
+                        p.dir.y = Math.abs(p.dir.y);
+                    }
+
+                    // Cylindrical Wall Radial Bounce
+                    const rDist = Math.hypot(p.mesh.position.x, p.mesh.position.z);
+                    if (rDist > wallLimit) {
+                        const nx = p.mesh.position.x / rDist;
+                        const nz = p.mesh.position.z / rDist;
+                        p.mesh.position.x = nx * wallLimit;
+                        p.mesh.position.z = nz * wallLimit;
+                        const dot = p.dir.x * nx + p.dir.z * nz;
+                        p.dir.x -= 2 * dot * nx;
+                        p.dir.z -= 2 * dot * nz;
+                    }
+                });
+
+                renderer.render(scene, camera);
+            }
+            animate();
+        }
+
+        /* ---------------------------------------------------------
+           2. THREE.JS SIMULATION #2: GRAHAM'S LAW DIFFUSION TUBE
+           --------------------------------------------------------- */
+        let nh3Particles = [], hclParticles = [], whiteRingMesh;
+        let ringFormed = false;
+        const TUBE_HALF_LEN = 5.5;
+        const TUBE_RAD = 0.95;
+        // Reaction meeting point: NH3 travels ~1.47x faster than HCl
+        // Meeting x = -5.5 + (1.47 / (1 + 1.47)) * 11.0 ≈ +1.05 (closer to HCl on right!)
+        const MEETING_X = 1.05;
+
+        window.resetDiffusionRace = function() {
+            ringFormed = false;
+            if (whiteRingMesh) whiteRingMesh.visible = false;
+            nh3Particles.forEach(p => {
+                p.mesh.position.set(-TUBE_HALF_LEN + 0.3 + Math.random() * 0.8, (Math.random() - 0.5) * 1.1, (Math.random() - 0.5) * 1.1);
+            });
+            hclParticles.forEach(p => {
+                p.mesh.position.set(TUBE_HALF_LEN - 0.3 - Math.random() * 0.8, (Math.random() - 0.5) * 1.1, (Math.random() - 0.5) * 1.1);
+            });
+        };
+
+        function initDiffusion3D() {
+            const container = document.getElementById('diffusion-canvas');
+            if (!container || typeof THREE === 'undefined') return;
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(42, container.clientWidth / container.clientHeight, 0.1, 100);
+            camera.position.set(0, 1.2, 9.2);
+            camera.lookAt(0, 0, 0);
+
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            container.appendChild(renderer.domElement);
+
+            scene.add(new THREE.AmbientLight(0xffffff, 0.8));
+            const pLight = new THREE.PointLight(0xffffff, 1, 30);
+            pLight.position.set(0, 5, 5);
+            scene.add(pLight);
+
+            const tubeGroup = new THREE.Group();
+            scene.add(tubeGroup);
+
+            // Horizontal Glass Tube
+            const tubeGeo = new THREE.CylinderGeometry(TUBE_RAD, TUBE_RAD, TUBE_HALF_LEN * 2, 32, 1, true);
+            tubeGeo.rotateZ(Math.PI / 2);
+            const tubeMat = new THREE.MeshPhysicalMaterial({
+                color: 0x94a3b8,
+                transparent: true,
+                opacity: 0.18,
+                side: THREE.DoubleSide
+            });
+            tubeGroup.add(new THREE.Mesh(tubeGeo, tubeMat));
+
+            // Left Cotton Plug (NH3 - Cyan) & Right Cotton Plug (HCl - Amber)
+            const plugGeo = new THREE.CylinderGeometry(TUBE_RAD - 0.03, TUBE_RAD - 0.03, 0.4, 24);
+            plugGeo.rotateZ(Math.PI / 2);
+            const leftPlug = new THREE.Mesh(plugGeo, new THREE.MeshStandardMaterial({ color: 0x06b6d4 }));
+            leftPlug.position.x = -TUBE_HALF_LEN;
+            tubeGroup.add(leftPlug);
+
+            const rightPlug = new THREE.Mesh(plugGeo, new THREE.MeshStandardMaterial({ color: 0xf59e0b }));
+            rightPlug.position.x = TUBE_HALF_LEN;
+            tubeGroup.add(rightPlug);
+
+            // White NH4Cl Smoke Ring at x = MEETING_X
+            const ringGeo = new THREE.TorusGeometry(TUBE_RAD - 0.08, 0.14, 16, 48);
+            ringGeo.rotateY(Math.PI / 2);
+            const ringMat = new THREE.MeshStandardMaterial({
+                color: 0xffffff,
+                emissive: 0xe2e8f0,
+                emissiveIntensity: 0.5,
+                transparent: true,
+                opacity: 0.9
+            });
+            whiteRingMesh = new THREE.Mesh(ringGeo, ringMat);
+            whiteRingMesh.position.x = MEETING_X;
+            whiteRingMesh.visible = false;
+            tubeGroup.add(whiteRingMesh);
+
+            // Create NH3 (small cyan) & HCl (larger amber) spheres
+            const nh3Geo = new THREE.SphereGeometry(0.11, 12, 12);
+            const nh3Mat = new THREE.MeshStandardMaterial({ color: 0x22d3ee });
+            const hclGeo = new THREE.SphereGeometry(0.16, 12, 12);
+            const hclMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24 });
+
+            for (let i = 0; i < 32; i++) {
+                const m1 = new THREE.Mesh(nh3Geo, nh3Mat);
+                tubeGroup.add(m1);
+                nh3Particles.push({
+                    mesh: m1,
+                    vx: 0.022 + Math.random() * 0.012,
+                    vy: (Math.random() - 0.5) * 0.03,
+                    vz: (Math.random() - 0.5) * 0.03
+                });
+
+                const m2 = new THREE.Mesh(hclGeo, hclMat);
+                tubeGroup.add(m2);
+                hclParticles.push({
+                    mesh: m2,
+                    vx: -(0.015 + Math.random() * 0.008),
+                    vy: (Math.random() - 0.5) * 0.02,
+                    vz: (Math.random() - 0.5) * 0.02
+                });
+            }
+
+            resetDiffusionRace();
+
+            window.addEventListener('resize', () => {
+                if (!container.clientWidth) return;
+                camera.aspect = container.clientWidth / container.clientHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(container.clientWidth, container.clientHeight);
+            });
+
+            function animate() {
+                requestAnimationFrame(animate);
+
+                let maxNh3X = -TUBE_HALF_LEN;
+                let minHclX = TUBE_HALF_LEN;
+
+                nh3Particles.forEach(p => {
+                    p.mesh.position.x += p.vx;
+                    p.mesh.position.y += p.vy;
+                    p.mesh.position.z += p.vz;
+
+                    if (p.mesh.position.x > MEETING_X) p.vx = -Math.abs(p.vx) * 0.6;
+                    if (p.mesh.position.x < -TUBE_HALF_LEN + 0.25) p.vx = Math.abs(p.vx);
+                    if (Math.abs(p.mesh.position.y) > TUBE_RAD - 0.2) p.vy *= -1;
+                    if (Math.abs(p.mesh.position.z) > TUBE_RAD - 0.2) p.vz *= -1;
+                    if (p.mesh.position.x > maxNh3X) maxNh3X = p.mesh.position.x;
+                });
+
+                hclParticles.forEach(p => {
+                    p.mesh.position.x += p.vx;
+                    p.mesh.position.y += p.vy;
+                    p.mesh.position.z += p.vz;
+
+                    if (p.mesh.position.x < MEETING_X) p.vx = Math.abs(p.vx) * 0.6;
+                    if (p.mesh.position.x > TUBE_HALF_LEN - 0.25) p.vx = -Math.abs(p.vx);
+                    if (Math.abs(p.mesh.position.y) > TUBE_RAD - 0.25) p.vy *= -1;
+                    if (Math.abs(p.mesh.position.z) > TUBE_RAD - 0.25) p.vz *= -1;
+                    if (p.mesh.position.x < minHclX) minHclX = p.mesh.position.x;
+                });
+
+                if (maxNh3X >= MEETING_X - 0.15 && minHclX <= MEETING_X + 0.15) {
+                    ringFormed = true;
+                    whiteRingMesh.visible = true;
+                }
+
+                renderer.render(scene, camera);
+            }
+            animate();
+        }
+
+        /* ---------------------------------------------------------
+           3. INTERACTIVE CONCEPTUAL QUIZ
+           --------------------------------------------------------- */
+        const quizData = [
+            {
+                q: "1. အပူချိန်ကိန်းသေ (Constant Temperature) တွင် ဓာတ်ငွေ့တစ်ခု၏ ဖိအား (Pressure) ကို ၃ ဆ တိုးမြှင့်လိုက်ပါက ထုထည် (Volume) မည်သို့ ပြောင်းလဲသွားမည်နည်း။",
+                options: [
+                    "၃ ဆ တိုးလာမည် (Triples)",
+                    "မူလထုထည်၏ သုံးပုံတစ်ပုံ (1/3) သို့ လျော့ကျသွားမည်",
+                    "ပြောင်းလဲမှု မရှိပါ"
+                ],
+                correct: 1,
+                explanation: "Boyle's Law (P₁V₁ = P₂V₂) အရ အပူချိန်ကိန်းသေတွင် ဖိအားနှင့် ထုထည်သည် ပြောင်းပြန်အချိုးကျပါသည်။ ထို့ကြောင့် ဖိအား ၃ ဆတိုးလျှင် ထုထည် ၁/၃ သို့ လျော့သွားပါမည်ဗျာ။"
+            },
+            {
+                q: "2. ဓာတ်ငွေ့နိယာမ တွက်ချက်မှုများတွင် အပူချိန် 27°C ကို မည်သည့်တန်ဖိုးဖြင့် ထည့်သွင်းတွက်ချက်ရမည်နည်း။",
+                options: [
+                    "27 K",
+                    "246 K",
+                    "300 K"
+                ],
+                correct: 2,
+                explanation: "အပူချိန်ကို Kelvin (K = °C + 273) သို့ အမြဲပြောင်းရပါမည်။ 27 + 273 = 300 K ဖြစ်ပါသည်။"
+            },
+            {
+                q: "3. Real Gas (လက်တွေ့ဓာတ်ငွေ့) တစ်ခုသည် မည်သည့်အခြေအနေတွင် Ideal Gas ကဲ့သို့ အနီးစပ်ဆုံး ပြုမူနိုင်သနည်း။",
+                options: [
+                    "အပူချိန်မြင့်ပြီး ဖိအားနိမ့်သော အခြေအနေ (High T, Low P)",
+                    "အပူချိန်နိမ့်ပြီး ဖိအားမြင့်သော အခြေအနေ (Low T, High P)",
+                    "အပူချိန်နိမ့်ပြီး ဖိအားနိမ့်သော အခြေအနေ (Low T, Low P)"
+                ],
+                correct: 0,
+                explanation: "အပူချိန်မြင့်ပြီး ဖိအားနိမ့်သည့်အခါ မော်လီကျူးများ တစ်ခုနှင့်တစ်ခု အလွန်ဝေးကွာသွားသဖြင့် ကြားခံဆွဲငင်အား မရှိသလောက်နည်းသွားပြီး Ideal Gas ကဲ့သို့ ပြုမူပါသည်။"
+            },
+            {
+                q: "4. ဟိုက်ဒရိုဂျင် (H₂, M = 2) နှင့် အောက်ဆီဂျင် (O₂, M = 32) ဓာတ်ငွေ့နှစ်မျိုးတွင် မည်သည့်ဓာတ်ငွေ့က မည်မျှပိုမြန်စွာ ပျံ့နှံ့ (Diffuse) နိုင်သနည်း။",
+                options: [
+                    "O₂ က H₂ ထက် ၄ ဆ ပိုမြန်သည်",
+                    "H₂ က O₂ ထက် ၄ ဆ ပိုမြန်သည်",
+                    "H₂ က O₂ ထက် ၁၆ ဆ ပိုမြန်သည်"
+                ],
+                correct: 1,
+                explanation: "Graham's Law အရ r(H₂)/r(O₂) = √(32/2) = √16 = 4 ဖြစ်သောကြောင့် ပေါ့ပါးသော H₂ ဓာတ်ငွေ့က O₂ ထက် ၄ ဆ ပိုမြန်မြန် ပျံ့နှံ့ပါသည်။"
+            }
+        ];
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = quizData.map((item, qIdx) => `
+                <div class="p-4 sm:p-5 rounded-xl bg-slate-900/90 border border-slate-800 space-y-3">
+                    <div class="text-sm sm:text-base font-semibold text-white myanmar-text">${item.q}</div>
+                    <div class="grid grid-cols-1 gap-2">
+                        ${item.options.map((opt, oIdx) => `
+                            <button onclick="checkQuizAnswer(${qIdx}, ${oIdx}, this)" 
+                                class="quiz-opt-${qIdx} text-left px-4 py-2.5 rounded-xl bg-slate-850 hover:bg-slate-800 border border-slate-700/80 text-xs sm:text-sm text-slate-200 myanmar-text transition">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="quiz-exp-${qIdx}" class="hidden p-3 rounded-xl text-xs sm:text-sm myanmar-text"></div>
+                </div>
+            `).join('');
+        }
+
+        window.checkQuizAnswer = function(qIdx, oIdx, btnEl) {
+            const item = quizData[qIdx];
+            const expEl = document.getElementById(`quiz-exp-${qIdx}`);
+            const allBtns = document.querySelectorAll(`.quiz-opt-${qIdx}`);
+
+            allBtns.forEach((b, idx) => {
+                b.classList.remove('border-emerald-500', 'bg-emerald-500/20', 'border-rose-500', 'bg-rose-500/20');
+                if (idx === item.correct) {
+                    b.classList.add('border-emerald-500', 'bg-emerald-500/20', 'text-emerald-200');
+                }
+            });
+
+            if (oIdx === item.correct) {
+                expEl.className = "p-3 rounded-xl bg-emerald-950/70 border border-emerald-500/40 text-emerald-200 text-xs sm:text-sm myanmar-text";
+                expEl.innerHTML = `✅ <strong>မှန်ကန်ပါသည်!</strong> ${item.explanation}`;
+            } else {
+                btnEl.classList.add('border-rose-500', 'bg-rose-500/20', 'text-rose-200');
+                expEl.className = "p-3 rounded-xl bg-rose-950/70 border border-rose-500/40 text-rose-200 text-xs sm:text-sm myanmar-text";
+                expEl.innerHTML = `❌ <strong>ပြန်လည်စဉ်းစားကြည့်ပါဗျာ။</strong> ${item.explanation}`;
+            }
+            expEl.classList.remove('hidden');
+        };
+
+        window.addEventListener('load', () => {
+            initGasPiston3D();
+            initDiffusion3D();
+            renderQuiz();
+        });
+    </script>
+</body>
+</html>
