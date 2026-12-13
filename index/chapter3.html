@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="my" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 3: Oxidation and Reduction — Grade 11 Chemistry 3D Lab</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Three.js r128 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- Google Fonts: Inter, JetBrains Mono & Noto Sans Myanmar -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+Myanmar:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans Myanmar', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                        myanmar: ['Noto Sans Myanmar', 'sans-serif']
+                    },
+                    colors: {
+                        royal: {
+                            850: '#1f183d',
+                            900: '#16112b',
+                            950: '#0d0a1a'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', 'Noto Sans Myanmar', sans-serif;
+            background-color: #0d0a1a;
+            overflow-x: hidden;
+        }
+        .myanmar-text {
+            line-height: 1.9;
+            letter-spacing: 0.01em;
+        }
+        .glass-panel {
+            background: rgba(22, 17, 43, 0.82);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(139, 92, 246, 0.24);
+        }
+        .violet-box {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.16), rgba(236, 72, 153, 0.08));
+            border-left: 4px solid #8b5cf6;
+        }
+        .rose-box {
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.16), rgba(56, 189, 248, 0.08));
+            border-left: 4px solid #ec4899;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0d0a1a; }
+        ::-webkit-scrollbar-thumb { background: #2e2259; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #8b5cf6; }
+    </style>
+</head>
+<body class="bg-royal-950 text-violet-50 min-h-screen flex flex-col">
+
+    <!-- Sticky Top Navigation Bar -->
+    <nav class="sticky top-0 z-50 bg-royal-950/90 backdrop-blur-md border-b border-violet-900/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 gap-2">
+                <!-- Left: Index & Chapter 2 -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <a href="index.html" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-royal-900 hover:bg-violet-900/60 border border-violet-800/80 text-xs sm:text-sm font-medium text-violet-300 transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"></path></svg>
+                        <span>မာတိကာ <span class="hidden md:inline text-violet-400/70">(Index)</span></span>
+                    </a>
+                    <a href="chapter2.html" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-royal-900 hover:bg-violet-900/60 border border-violet-800/60 text-xs font-medium text-pink-300 transition" title="Previous: Chapter 2">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                        <span>Ch 2</span>
+                    </a>
+                </div>
+
+                <!-- Center: Section Jump Pills (Desktop) -->
+                <div class="hidden lg:flex items-center space-x-1.5 bg-royal-900/90 p-1.5 rounded-xl border border-violet-900">
+                    <a href="#sec-3-1" class="px-3 py-1 rounded-lg text-xs font-medium text-violet-200/80 hover:text-pink-300 hover:bg-violet-900/50 transition">3.1 Oxidation Numbers</a>
+                    <a href="#sec-3-2" class="px-3 py-1 rounded-lg text-xs font-medium text-violet-200/80 hover:text-pink-300 hover:bg-violet-900/50 transition">3.2 4 Redox Concepts</a>
+                    <a href="#sec-3-3" class="px-3 py-1 rounded-lg text-xs font-medium text-violet-200/80 hover:text-pink-300 hover:bg-violet-900/50 transition">3.3–3.4 3D Electron Lab</a>
+                    <a href="#sec-3-5" class="px-3 py-1 rounded-lg text-xs font-medium text-violet-200/80 hover:text-pink-300 hover:bg-violet-900/50 transition">3.5 Redox Balancer</a>
+                    <a href="#sec-quiz" class="px-3 py-1 rounded-lg text-xs font-medium text-violet-200/80 hover:text-pink-300 hover:bg-violet-900/50 transition">Concept Quiz</a>
+                </div>
+
+                <!-- Right: Next Chapter -->
+                <a href="chapter4.html" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-gradient-to-r from-violet-600 to-pink-600 hover:from-violet-500 hover:to-pink-500 text-xs sm:text-sm font-semibold text-white shadow-md shadow-violet-600/30 transition shrink-0">
+                    <span>Chapter 4 <span class="hidden sm:inline">: Electrolysis</span></span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                </a>
+            </div>
+
+            <!-- Mobile Section Jump Bar -->
+            <div class="flex lg:hidden overflow-x-auto py-2 space-x-2 border-t border-violet-900/60 text-xs">
+                <a href="#sec-3-1" class="px-3 py-1.5 rounded-lg bg-royal-900 text-pink-300 whitespace-nowrap border border-violet-900">3.1 O.N. Calculator</a>
+                <a href="#sec-3-2" class="px-3 py-1.5 rounded-lg bg-royal-900 text-violet-200 whitespace-nowrap border border-violet-900">3.2 4 Concepts</a>
+                <a href="#sec-3-3" class="px-3 py-1.5 rounded-lg bg-royal-900 text-violet-200 whitespace-nowrap border border-violet-900">3.3–3.4 3D Lab</a>
+                <a href="#sec-3-5" class="px-3 py-1.5 rounded-lg bg-royal-900 text-violet-200 whitespace-nowrap border border-violet-900">3.5 Balancer</a>
+                <a href="#sec-quiz" class="px-3 py-1.5 rounded-lg bg-royal-900 text-violet-200 whitespace-nowrap border border-violet-900">Quiz</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Chapter Header Banner -->
+    <header class="relative overflow-hidden border-b border-violet-900/80 bg-gradient-to-b from-royal-900 via-royal-950 to-royal-950 py-12 sm:py-16">
+        <div class="absolute -top-24 right-10 w-80 h-80 bg-violet-600/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 left-10 w-80 h-80 bg-pink-600/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-wrap items-center gap-3 mb-4">
+                <span class="px-3 py-1 rounded-lg bg-violet-500/20 border border-violet-400/40 text-violet-300 font-mono text-xs font-bold uppercase tracking-wider">
+                    CHAPTER 03 • GRADE 11 CHEMISTRY
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-pink-500/15 border border-pink-400/30 text-pink-300 text-xs font-medium">
+                    Electron Transfer & Redox Lab
+                </span>
+                <span class="text-xs text-violet-300/70">Textbook Reference: Pages 61 – 90</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+                Oxidation and Reduction
+            </h1>
+            <h2 class="text-xl sm:text-2xl font-bold text-pink-400 mt-2 myanmar-text">
+                ဓာတ်တိုးခြင်းနှင့် ဓာတ်လျှော့ခြင်း (Redox Reactions)
+            </h2>
+
+            <p class="mt-5 text-violet-100/90 text-sm sm:text-base myanmar-text max-w-4xl">
+                သံချေးတက်ခြင်း၊ လောင်စာဆီများ လောင်ကျွမ်းခြင်း၊ ဘက်ထရီမှ လျှပ်စစ်စွမ်းအင် ထုတ်လုပ်ခြင်းနှင့် သက်ရှိများ အသက်ရှူခြင်း စသည့် နေ့စဉ်ဖြစ်စဉ်အားလုံးသည် <strong>Oxidation-Reduction (Redox) Reactions</strong> များ ဖြစ်ကြပါသည်။ ဤအခန်းတွင် <strong>ဓာတ်တိုးကိန်း (Oxidation Number)</strong> တွက်ချက်ပုံ၊ <strong>OIL RIG</strong> အီလက်ထရွန် အပေးအယူဖြစ်စဉ်များကို <strong>3D Electron Transfer Lab</strong> နှင့် <strong>Step-by-Step Redox Balancer</strong> တို့ဖြင့် လေ့လာကြပါမည်ဗျာ။
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-16">
+
+        <!-- =========================================================
+             SECTION 3.1: OXIDATION NUMBERS & INTERACTIVE CALCULATOR
+             ========================================================= -->
+        <section id="sec-3-1" class="scroll-mt-24 space-y-6">
+            <div class="flex items-center gap-3 border-b border-violet-900 pb-3">
+                <span class="w-10 h-10 rounded-xl bg-violet-500/20 border border-violet-400/40 text-violet-300 font-mono font-bold flex items-center justify-center">3.1</span>
+                <div>
+                    <h2 class="text-2xl font-bold text-white">Oxidation Numbers (Oxidation States)</h2>
+                    <p class="text-sm text-pink-300 myanmar-text">ဓာတ်တိုးကိန်းများနှင့် သတ်မှတ်ခြင်း စည်းမျဉ်း (၈) ချက်</p>
+                </div>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-6 space-y-5">
+                <p class="text-violet-100 text-sm sm:text-base myanmar-text">
+                    <strong>Oxidation Number (ဓာတ်တိုးကိန်း)</strong> ဆိုသည်မှာ ဒြပ်ပေါင်းတစ်ခု သို့မဟုတ် အိုင်းယွန်းတစ်ခုအတွင်းရှိ အက်တမ်တစ်လုံးသည် အခြားအက်တမ်များနှင့် ပေါင်းစည်းရာတွင် အီလက်ထရွန် ပေးလှူထားသည့် (သို့မဟုတ်) လက်ခံရယူထားသည့် အခြေအနေကို ဖော်ပြသော အပေါင်း/အနုတ် ကိန်းဂဏန်း ဖြစ်ပါသည်။ ၎င်းကို အောက်ပါ <strong>စည်းမျဉ်း (၈) ချက်</strong> ဖြင့် သတ်မှတ်ပါသည်-
+                </p>
+
+                <!-- 8 Standard Rules Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs sm:text-sm">
+                    <div class="p-3.5 rounded-xl bg-royal-900/90 border border-violet-800/70 myanmar-text">
+                        <span class="text-sky-400 font-bold">1. Free Elements = 0:</span> လွတ်လပ်သော ဒြပ်စင်တိုင်း၏ ဓာတ်တိုးကိန်းသည် <strong>0</strong> ဖြစ်သည်။ <br><code class="text-pink-300">Na, Fe, O₂, Cl₂, S₈ → 0</code>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-royal-900/90 border border-violet-800/70 myanmar-text">
+                        <span class="text-sky-400 font-bold">2. Monatomic Ions = Charge:</span> တစ်လုံးတည်းသော အိုင်းယွန်း၏ ဓာတ်တိုးကိန်းသည် ၎င်း၏ လျှပ်စစ်ဓာတ်အားနှင့် တူသည်။ <br><code class="text-pink-300">Na⁺ (+1), Mg²⁺ (+2), Cl⁻ (-1), O²⁻ (-2)</code>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-royal-900/90 border border-violet-800/70 myanmar-text">
+                        <span class="text-sky-400 font-bold">3. Fluorine = -1:</span> အီလက်ထရွန်ဆွဲငင်အား အပြင်းဆုံးဖြစ်သော ဖလိုရင်း ($F$) သည် ဒြပ်ပေါင်းတိုင်းတွင် အမြဲ <strong>-1</strong> ဖြစ်သည်။
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-royal-900/90 border border-violet-800/70 myanmar-text">
+                        <span class="text-sky-400 font-bold">4. Group IA (+1) & Group IIA (+2):</span> ဒြပ်ပေါင်းများတွင် Alkali သတ္တုများ ($\text{Li, Na, K}$) သည် <strong>+1</strong> ဖြစ်ပြီး Alkaline Earth သတ္တုများ ($\text{Mg, Ca, Ba}$) သည် <strong>+2</strong> ဖြစ်သည်။
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-royal-900/90 border border-violet-800/70 myanmar-text">
+                        <span class="text-pink-400 font-bold">5. Hydrogen = +1 (Exception: -1):</span> ဟိုက်ဒရိုဂျင်သည် အများအားဖြင့် <strong>+1</strong> ဖြစ်သော်လည်း သတ္တုဟိုက်ဒရိုက်များ (Metal Hydrides: <code class="text-sky-300">NaH, CaH₂</code>) တွင် <strong>-1</strong> ဖြစ်သည်။
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-royal-900/90 border border-violet-800/70 myanmar-text">
+                        <span class="text-pink-400 font-bold">6. Oxygen = -2 (Exceptions: -1, +2):</span> အောက်ဆီဂျင်သည် အများအားဖြင့် <strong>-2</strong> ဖြစ်သော်လည်း Peroxides (<code class="text-sky-300">H₂O₂, Na₂O₂</code>) တွင် <strong>-1</strong> ဖြစ်ပြီး <code class="text-sky-300">OF₂</code> တွင် <strong>+2</strong> ဖြစ်သည်။
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-royal-900/90 border border-violet-800/70 myanmar-text">
+                        <span class="text-violet-300 font-bold">7. Neutral Compound Sum = 0:</span> ဓာတ်ပြယ်ဒြပ်ပေါင်းတစ်ခုရှိ အက်တမ်အားလုံး၏ ဓာတ်တိုးကိန်း စုစုပေါင်းပေါင်းလဒ်သည် <strong>0</strong> ဖြစ်သည်။
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-royal-900/90 border border-violet-800/70 myanmar-text">
+                        <span class="text-violet-300 font-bold">8. Polyatomic Ion Sum = Ion Charge:</span> အက်တမ်များစွာပါ အိုင်းယွန်းတစ်ခု၏ ဓာတ်တိုးကိန်း ပေါင်းလဒ်သည် ထိုအိုင်းယွန်း၏ <strong>စုစုပေါင်း Charge</strong> နှင့် တူညီသည်။
+                    </div>
+                </div>
+
+                <!-- INTERACTIVE WIDGET: OXIDATION NUMBER CALCULATOR -->
+                <div class="p-5 sm:p-6 rounded-2xl bg-royal-950 border border-pink-500/35 space-y-4 shadow-xl">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <span class="text-xs font-mono font-bold uppercase text-pink-400">Interactive Tool • Section 3.1</span>
+                            <h3 class="text-lg font-bold text-white">Oxidation Number Calculator & Step-by-Step Breakdown</h3>
+                            <p class="text-xs text-violet-300/80 myanmar-text">ဒြပ်ပေါင်း သို့မဟုတ် အိုင်းယွန်းတစ်ခုကို ရွေးချယ်၍ အဆင့်ဆင့် တွက်ချက်ပုံကို ကြည့်ရှုပါ-</p>
+                        </div>
+
+                        <select id="on-select" class="px-4 py-2.5 rounded-xl bg-royal-900 border border-violet-600 font-mono text-sm text-white focus:outline-none focus:border-pink-400">
+                            <option value="KMnO4">KMnO₄ (find Mn)</option>
+                            <option value="K2Cr2O7">K₂Cr₂O₇ (find Cr)</option>
+                            <option value="H2SO4">H₂SO₄ (find S)</option>
+                            <option value="HNO3">HNO₃ (find N)</option>
+                            <option value="NaClO3">NaClO₃ (find Cl)</option>
+                            <option value="NH4NO3">NH₄NO₃ (find both N)</option>
+                            <option value="Fe2O3">Fe₂O₃ (find Fe)</option>
+                            <option value="NaH">NaH — Metal Hydride (find H)</option>
+                            <option value="H2O2">H₂O₂ — Peroxide (find O)</option>
+                            <option value="OF2">OF₂ — Oxygen Difluoride (find O)</option>
+                            <option value="Cr2O7_2-">Cr₂O₇²⁻ (find Cr)</option>
+                            <option value="MnO4_-">MnO₄⁻ (find Mn)</option>
+                            <option value="SO4_2-">SO₄²⁻ (find S)</option>
+                            <option value="S2O3_2-">S₂O₃²⁻ (find S)</option>
+                            <option value="PO4_3-">PO₄³⁻ (find P)</option>
+                        </select>
+                    </div>
+
+                    <!-- Quick Preset Pills -->
+                    <div class="flex flex-wrap gap-1.5 text-xs">
+                        <button onclick="selectONPreset('KMnO4')" class="px-2.5 py-1 rounded-lg bg-royal-900 hover:bg-violet-900 border border-violet-800 font-mono text-violet-200">KMnO₄</button>
+                        <button onclick="selectONPreset('K2Cr2O7')" class="px-2.5 py-1 rounded-lg bg-royal-900 hover:bg-violet-900 border border-violet-800 font-mono text-violet-200">K₂Cr₂O₇</button>
+                        <button onclick="selectONPreset('H2O2')" class="px-2.5 py-1 rounded-lg bg-royal-900 hover:bg-violet-900 border border-violet-800 font-mono text-pink-300">H₂O₂ (Exception)</button>
+                        <button onclick="selectONPreset('NaH')" class="px-2.5 py-1 rounded-lg bg-royal-900 hover:bg-violet-900 border border-violet-800 font-mono text-pink-300">NaH (Exception)</button>
+                        <button onclick="selectONPreset('OF2')" class="px-2.5 py-1 rounded-lg bg-royal-900 hover:bg-violet-900 border border-violet-800 font-mono text-pink-300">OF₂ (Exception)</button>
+                        <button onclick="selectONPreset('S2O3_2-')" class="px-2.5 py-1 rounded-lg bg-royal-900 hover:bg-violet-900 border border-violet-800 font-mono text-sky-300">S₂O₃²⁻</button>
+                    </div>
+
+                    <!-- Output Card -->
+                    <div id="on-breakdown-output" class="p-4 sm:p-5 rounded-xl bg-royal-900/90 border border-violet-800/80 space-y-4">
+                        <!-- Injected dynamically via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 3.2: 4 CONCEPTS OF OXIDATION AND REDUCTION
+             ========================================================= -->
+        <section id="sec-3-2" class="scroll-mt-24 space-y-6">
+            <div class="flex items-center gap-3 border-b border-violet-900 pb-3">
+                <span class="w-10 h-10 rounded-xl bg-pink-500/20 border border-pink-400/40 text-pink-300 font-mono font-bold flex items-center justify-center">3.2</span>
+                <div>
+                    <h2 class="text-2xl font-bold text-white">Concepts of Oxidation and Reduction (4 Perspectives)</h2>
+                    <p class="text-sm text-sky-300 myanmar-text">ဓာတ်တိုးခြင်းနှင့် ဓာတ်လျှော့ခြင်း အဓိပ္ပာယ်ဖွင့်ဆိုချက် ရှုထောင့် (၄) မျိုး</p>
+                </div>
+            </div>
+
+            <!-- 4 Perspectives Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- 1. Oxygen Transfer -->
+                <div class="glass-panel rounded-2xl p-5 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-mono font-bold text-sky-400">01. OXYGEN TRANSFER</span>
+                        <span class="text-xs px-2 py-0.5 rounded bg-violet-900 text-violet-200">Classical View</span>
+                    </div>
+                    <h3 class="text-base font-bold text-white">အောက်ဆီဂျင် ပေါင်းစပ်ခြင်း / ထုတ်ယူခြင်း</h3>
+                    <div class="text-xs sm:text-sm space-y-1.5 myanmar-text">
+                        <div class="text-pink-300">• <strong>Oxidation:</strong> အောက်ဆီဂျင် ရရှိပေါင်းစပ်ခြင်း (Gain of Oxygen) <br><code class="text-violet-200 font-mono text-xs">2Mg + O₂ → 2MgO (Mg is oxidised)</code></div>
+                        <div class="text-sky-300">• <strong>Reduction:</strong> အောက်ဆီဂျင် ဆုံးရှုံးထွက်သွားခြင်း (Loss of Oxygen) <br><code class="text-violet-200 font-mono text-xs">CuO + H₂ → Cu + H₂O (CuO is reduced)</code></div>
+                    </div>
+                </div>
+
+                <!-- 2. Hydrogen Transfer -->
+                <div class="glass-panel rounded-2xl p-5 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-mono font-bold text-sky-400">02. HYDROGEN TRANSFER</span>
+                        <span class="text-xs px-2 py-0.5 rounded bg-violet-900 text-violet-200">Classical View</span>
+                    </div>
+                    <h3 class="text-base font-bold text-white">ဟိုက်ဒရိုဂျင် ထုတ်ယူခြင်း / ပေါင်းစပ်ခြင်း</h3>
+                    <div class="text-xs sm:text-sm space-y-1.5 myanmar-text">
+                        <div class="text-pink-300">• <strong>Oxidation:</strong> ဟိုက်ဒရိုဂျင် ဆုံးရှုံးထွက်သွားခြင်း (Loss of Hydrogen) <br><code class="text-violet-200 font-mono text-xs">H₂S + Cl₂ → S + 2HCl (H₂S is oxidised)</code></div>
+                        <div class="text-sky-300">• <strong>Reduction:</strong> ဟိုက်ဒရိုဂျင် ရရှိပေါင်းစပ်ခြင်း (Gain of Hydrogen) <br><code class="text-violet-200 font-mono text-xs">H₂S + Cl₂ → S + 2HCl (Cl₂ is reduced)</code></div>
+                    </div>
+                </div>
+
+                <!-- 3. Electron Transfer (OIL RIG) -->
+                <div class="glass-panel rounded-2xl p-5 space-y-2.5 border border-pink-500/35">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-mono font-bold text-pink-400">03. ELECTRON TRANSFER (OIL RIG)</span>
+                        <span class="text-xs px-2 py-0.5 rounded bg-pink-500/20 text-pink-300 font-bold">Modern Ionic</span>
+                    </div>
+                    <h3 class="text-base font-bold text-white">အီလက်ထရွန် အပေးအယူ (OIL RIG)</h3>
+                    <div class="text-xs sm:text-sm space-y-1.5 myanmar-text">
+                        <div class="text-pink-300">• <strong>Oxidation Is Loss (OIL):</strong> အီလက်ထရွန် စွန့်လွှတ်ခြင်း <br><code class="text-violet-200 font-mono text-xs">Zn → Zn²⁺ + 2e⁻</code></div>
+                        <div class="text-sky-300">• <strong>Reduction Is Gain (RIG):</strong> အီလက်ထရွန် လက်ခံရယူခြင်း <br><code class="text-violet-200 font-mono text-xs">Cu²⁺ + 2e⁻ → Cu</code></div>
+                    </div>
+                </div>
+
+                <!-- 4. Oxidation Number Change -->
+                <div class="glass-panel rounded-2xl p-5 space-y-2.5 border border-violet-400/35">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-mono font-bold text-violet-300">04. OXIDATION NUMBER CHANGE</span>
+                        <span class="text-xs px-2 py-0.5 rounded bg-violet-500/20 text-violet-200 font-bold">Universal</span>
+                    </div>
+                    <h3 class="text-base font-bold text-white">ဓာတ်တိုးကိန်း တိုးလာခြင်း / လျော့ကျခြင်း</h3>
+                    <div class="text-xs sm:text-sm space-y-1.5 myanmar-text">
+                        <div class="text-pink-300">• <strong>Oxidation:</strong> ဓာတ်တိုးကိန်း တိုးလာခြင်း (Increase in O.N.) <br><code class="text-violet-200 font-mono text-xs">Fe²⁺ (+2) → Fe³⁺ (+3)</code></div>
+                        <div class="text-sky-300">• <strong>Reduction:</strong> ဓာတ်တိုးကိန်း လျော့ကျသွားခြင်း (Decrease in O.N.) <br><code class="text-violet-200 font-mono text-xs">MnO₄⁻ (+7) → Mn²⁺ (+2)</code></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SVG Oxidation Number Ladder (-4 to +7) -->
+            <div class="glass-panel rounded-2xl p-6 overflow-x-auto">
+                <h3 class="text-base font-bold text-white mb-1">Oxidation Number Ladder Diagram (-4 to +7)</h3>
+                <p class="text-xs text-violet-200/80 myanmar-text mb-4">
+                    ဓာတ်တိုးကိန်း အပေါင်းဘက်သို့ တက်သွားလျှင် <strong>Oxidation (အီလက်ထရွန် ဆုံးရှုံး)</strong> ဖြစ်ပြီး၊ အနုတ်ဘက်သို့ ဆင်းသွားလျှင် <strong>Reduction (အီလက်ထရွန် ရရှိ)</strong> ဖြစ်သည်ကို အောက်ပါလှေကားပုံကြမ်းဖြင့် မှတ်သားနိုင်ပါသည်-
+                </p>
+
+                <svg viewBox="0 0 760 155" class="w-full min-w-[640px] h-auto">
+                    <!-- Main Horizontal Number Line -->
+                    <line x1="35" y1="78" x2="725" y2="78" stroke="#6d28d9" stroke-width="3"/>
+                    
+                    <!-- Ticks from -4 to +7 (12 positions, spacing = 60px starting at x=50) -->
+                    <g font-family="JetBrains Mono" font-size="11" font-weight="bold" text-anchor="middle">
+                        <!-- -4 -->
+                        <circle cx="50" cy="78" r="6" fill="#38bdf8"/><text x="50" y="98" fill="#38bdf8">-4</text>
+                        <!-- -3 -->
+                        <circle cx="110" cy="78" r="5" fill="#38bdf8"/><text x="110" y="98" fill="#38bdf8">-3</text>
+                        <!-- -2 -->
+                        <circle cx="170" cy="78" r="5" fill="#38bdf8"/><text x="170" y="98" fill="#38bdf8">-2</text>
+                        <!-- -1 -->
+                        <circle cx="230" cy="78" r="5" fill="#38bdf8"/><text x="230" y="98" fill="#38bdf8">-1</text>
+                        <!-- 0 -->
+                        <circle cx="290" cy="78" r="8" fill="#ffffff" stroke="#8b5cf6" stroke-width="2.5"/><text x="290" y="100" fill="#ffffff">0</text>
+                        <!-- +1 -->
+                        <circle cx="350" cy="78" r="5" fill="#ec4899"/><text x="350" y="98" fill="#ec4899">+1</text>
+                        <!-- +2 -->
+                        <circle cx="410" cy="78" r="5" fill="#ec4899"/><text x="410" y="98" fill="#ec4899">+2</text>
+                        <!-- +3 -->
+                        <circle cx="470" cy="78" r="5" fill="#ec4899"/><text x="470" y="98" fill="#ec4899">+3</text>
+                        <!-- +4 -->
+                        <circle cx="530" cy="78" r="5" fill="#ec4899"/><text x="530" y="98" fill="#ec4899">+4</text>
+                        <!-- +5 -->
+                        <circle cx="590" cy="78" r="5" fill="#ec4899"/><text x="590" y="98" fill="#ec4899">+5</text>
+                        <!-- +6 -->
+                        <circle cx="650" cy="78" r="5" fill="#ec4899"/><text x="650" y="98" fill="#ec4899">+6</text>
+                        <!-- +7 -->
+                        <circle cx="710" cy="78" r="6" fill="#ec4899"/><text x="710" y="98" fill="#ec4899">+7</text>
+                    </g>
+
+                    <!-- Top Arrow: OXIDATION (Left to Right, O.N. Increases) -->
+                    <line x1="140" y1="32" x2="620" y2="32" stroke="#ec4899" stroke-width="3"/>
+                    <polygon points="628,32 615,25 615,39" fill="#ec4899"/>
+                    <rect x="235" y="14" width="290" height="24" rx="8" fill="#831843" stroke="#ec4899" stroke-width="1.2"/>
+                    <text x="380" y="30" fill="#fbcfe8" font-size="11" font-weight="bold" text-anchor="middle">OXIDATION → O.N. Increases (e⁻ Lost)</text>
+
+                    <!-- Bottom Arrow: REDUCTION (Right to Left, O.N. Decreases) -->
+                    <line x1="620" y1="128" x2="140" y2="128" stroke="#38bdf8" stroke-width="3"/>
+                    <polygon points="132,128 145,121 145,135" fill="#38bdf8"/>
+                    <rect x="235" y="114" width="290" height="24" rx="8" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1.2"/>
+                    <text x="380" y="130" fill="#bae6fd" font-size="11" font-weight="bold" text-anchor="middle">← REDUCTION : O.N. Decreases (e⁻ Gained)</text>
+                </svg>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 3.3 & 3.4: REDOX REACTIONS, AGENTS & 3D LAB
+             ========================================================= -->
+        <section id="sec-3-3" class="scroll-mt-24 space-y-6">
+            <div class="flex items-center gap-3 border-b border-violet-900 pb-3">
+                <span class="w-10 h-10 rounded-xl bg-violet-500/20 border border-violet-400/40 text-violet-300 font-mono font-bold flex items-center justify-center">3.3</span>
+                <div>
+                    <h2 class="text-2xl font-bold text-white">Redox Reactions, Oxidising & Reducing Agents (3.3 & 3.4)</h2>
+                    <p class="text-sm text-pink-300 myanmar-text">တစ်ပြိုင်နက် ဓာတ်တိုး-ဓာတ်လျှော့ ဖြစ်ပေါ်ခြင်းနှင့် ဓာတ်တိုးပစ္စည်း / ဓာတ်လျှော့ပစ္စည်း</p>
+                </div>
+            </div>
+
+            <!-- Simultaneous Redox, Non-Redox & Disproportionation -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                <div class="glass-panel rounded-2xl p-5 space-y-2">
+                    <span class="text-xs font-mono font-bold text-pink-400">OXIDISING AGENT (OA)</span>
+                    <h3 class="text-base font-bold text-white">ဓာတ်တိုးပစ္စည်း (Electron Acceptor)</h3>
+                    <p class="text-xs text-violet-100/85 myanmar-text">
+                        အခြားပစ္စည်းတစ်ခုကို ဓာတ်တိုးစေပြီး <strong>မိမိကိုယ်တိုင် ဓာတ်လျှော့သွားသော (Reduced)</strong> ပစ္စည်း ဖြစ်သည်။ ၎င်းသည် အီလက်ထရွန်ကို လက်ခံရယူသည်။ <br>
+                        <span class="text-pink-300">ဥပမာ- $\text{KMnO}_4, \text{K}_2\text{Cr}_2\text{O}_7, \text{O}_2, \text{Cl}_2, \text{HNO}_3$</span>
+                    </p>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-5 space-y-2">
+                    <span class="text-xs font-mono font-bold text-sky-400">REDUCING AGENT (RA)</span>
+                    <h3 class="text-base font-bold text-white">ဓာတ်လျှော့ပစ္စည်း (Electron Donor)</h3>
+                    <p class="text-xs text-violet-100/85 myanmar-text">
+                        အခြားပစ္စည်းတစ်ခုကို ဓာတ်လျှော့စေပြီး <strong>မိမိကိုယ်တိုင် ဓာတ်တိုးသွားသော (Oxidised)</strong> ပစ္စည်း ဖြစ်သည်။ ၎င်းသည် အီလက်ထရွန်ကို ပေးလှူသည်။ <br>
+                        <span class="text-sky-300">ဥပမာ- $\text{Zn, Mg, Fe}^{2+}, \text{H}_2, \text{CO}, \text{KI}$</span>
+                    </p>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-5 space-y-2">
+                    <span class="text-xs font-mono font-bold text-violet-300">SPECIAL REDOX CASES</span>
+                    <h3 class="text-base font-bold text-white">Non-Redox & Disproportionation</h3>
+                    <p class="text-xs text-violet-100/85 myanmar-text">
+                        • <strong>Non-Redox:</strong> Acid-Base Neutralisation (<code class="text-sky-300">HCl + NaOH</code>) နှင့် Precipitation တို့တွင် ဓာတ်တိုးကိန်း လုံးဝမပြောင်းသဖြင့် Redox မဟုတ်ပါ။<br>
+                        • <strong>Disproportionation:</strong> ဒြပ်စင်တစ်မျိုးတည်းက တစ်ပြိုင်နက် ဓာတ်တိုးခြင်းရော ဓာတ်လျှော့ခြင်းပါ ဖြစ်ခြင်း။ <br>
+                        <code class="text-pink-300 font-mono text-[11px]">Cl₂(0) + 2NaOH → NaCl(-1) + NaClO(+1) + H₂O</code>
+                    </p>
+                </div>
+            </div>
+
+            <!-- THREE.JS 3D INTERACTIVE ELECTRON TRANSFER & DISPLACEMENT LAB -->
+            <div class="glass-panel rounded-2xl overflow-hidden border border-pink-500/35 shadow-2xl">
+                <div class="bg-royal-900/95 px-6 py-4 border-b border-violet-900 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-wider text-pink-400 font-bold">Interactive 3D Lab • Section 3.3 & 3.4</span>
+                        <h3 class="text-lg font-bold text-white">3D Electron Transfer & Redox Displacement Lab</h3>
+                    </div>
+
+                    <!-- Reaction Selector Pills -->
+                    <div class="flex flex-wrap gap-1.5">
+                        <button onclick="switch3DRedox('zncu')" id="tab-3d-zncu" class="rxn3d-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-violet-600 to-pink-600 text-white shadow transition">
+                            1. Zn + CuSO₄
+                        </button>
+                        <button onclick="switch3DRedox('mgo')" id="tab-3d-mgo" class="rxn3d-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-royal-950 hover:bg-violet-900/60 text-violet-200 border border-violet-800 transition">
+                            2. 2Mg + O₂
+                        </button>
+                        <button onclick="switch3DRedox('feco')" id="tab-3d-feco" class="rxn3d-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-royal-950 hover:bg-violet-900/60 text-violet-200 border border-violet-800 transition">
+                            3. Fe₂O₃ + 3CO
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    <!-- 3D Viewport -->
+                    <div class="lg:col-span-7 relative bg-royal-950 min-h-[370px] sm:min-h-[430px] flex flex-col">
+                        <div id="redox-3d-canvas" class="w-full h-full flex-grow cursor-grab active:cursor-grabbing"></div>
+
+                        <!-- Top Floating Legend -->
+                        <div id="redox-3d-legend" class="absolute top-3 left-3 right-3 flex flex-wrap gap-2 pointer-events-none text-xs">
+                            <!-- Filled by JS -->
+                        </div>
+
+                        <!-- Bottom Floating Description -->
+                        <div id="redox-3d-caption" class="absolute bottom-3 left-3 right-3 px-4 py-2.5 rounded-xl bg-royal-900/95 border border-violet-700/70 text-xs text-violet-100 backdrop-blur-sm myanmar-text">
+                            <!-- Filled by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Control & Half-Reaction Inspector Panel -->
+                    <div class="lg:col-span-5 p-5 sm:p-6 bg-royal-900/60 border-t lg:border-t-0 lg:border-l border-violet-900 flex flex-col justify-between space-y-4">
+                        <div class="space-y-4">
+                            <div>
+                                <div class="text-xs font-mono uppercase text-violet-300/70 mb-1">Overall Balanced Equation</div>
+                                <div id="redox-3d-eq" class="p-3 rounded-xl bg-royal-950 border border-violet-800 font-mono text-sm font-bold text-white text-center">
+                                    Zn(s) + CuSO₄(aq) → ZnSO₄(aq) + Cu(s)
+                                </div>
+                            </div>
+
+                            <!-- Oxidation Half Card -->
+                            <div class="rose-box p-3.5 rounded-xl space-y-1">
+                                <div class="flex justify-between text-xs font-bold text-pink-300">
+                                    <span>Oxidation Half-Reaction (OIL)</span>
+                                    <span>Reducing Agent</span>
+                                </div>
+                                <div id="redox-3d-oxhalf" class="font-mono text-xs sm:text-sm text-white font-semibold">
+                                    Zn(s) → Zn²⁺(aq) + 2e⁻
+                                </div>
+                                <div id="redox-3d-oxnote" class="text-xs text-pink-200/85 myanmar-text">
+                                    Zn (0) သည် e⁻ ၂ လုံးပေး၍ Zn²⁺ (+2) အဖြစ် ဓာတ်တိုးသွားသည်။
+                                </div>
+                            </div>
+
+                            <!-- Reduction Half Card -->
+                            <div class="violet-box p-3.5 rounded-xl space-y-1">
+                                <div class="flex justify-between text-xs font-bold text-sky-300">
+                                    <span>Reduction Half-Reaction (RIG)</span>
+                                    <span>Oxidising Agent</span>
+                                </div>
+                                <div id="redox-3d-redhalf" class="font-mono text-xs sm:text-sm text-white font-semibold">
+                                    Cu²⁺(aq) + 2e⁻ → Cu(s)
+                                </div>
+                                <div id="redox-3d-rednote" class="text-xs text-sky-200/85 myanmar-text">
+                                    Cu²⁺ (+2) သည် e⁻ ၂ လုံးလက်ခံ၍ Cu (0) သတ္တုအဖြစ် အနည်ကျသည်။
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Playback & Camera Controls -->
+                        <div class="space-y-2.5 pt-2 border-t border-violet-900">
+                            <div class="grid grid-cols-2 gap-2">
+                                <button onclick="toggle3DReaction()" id="btn-3d-trigger" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-violet-600 to-pink-600 hover:from-violet-500 hover:to-pink-500 text-white text-xs font-bold shadow-lg shadow-pink-600/20 transition">
+                                    ⚡ Trigger Electron Transfer
+                                </button>
+                                <button onclick="toggleElectronCloud()" id="btn-3d-ecloud" class="py-2.5 px-3 rounded-xl bg-royal-950 hover:bg-violet-900/60 border border-violet-700 text-sky-300 text-xs font-semibold transition">
+                                    ✨ Electrons: ON
+                                </button>
+                            </div>
+                            <div class="text-[11px] text-center text-violet-300/70">
+                                Drag mouse/finger to rotate • Scroll/pinch to zoom 3D scene
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 3.5: BALANCING OXIDATION-REDUCTION EQUATIONS
+             ========================================================= -->
+        <section id="sec-3-5" class="scroll-mt-24 space-y-6">
+            <div class="flex items-center gap-3 border-b border-violet-900 pb-3">
+                <span class="w-10 h-10 rounded-xl bg-pink-500/20 border border-pink-400/40 text-pink-300 font-mono font-bold flex items-center justify-center">3.5</span>
+                <div>
+                    <h2 class="text-2xl font-bold text-white">Balancing Oxidation-Reduction Equations</h2>
+                    <p class="text-sm text-sky-300 myanmar-text">ဓာတ်တိုး-ဓာတ်လျှော့ ညီမျှခြင်းများ ညှိနည်း (နည်းလမ်း ၂ သွယ်)</p>
+                </div>
+            </div>
+
+            <!-- Comparison of the Two Curriculum Methods -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="glass-panel rounded-2xl p-5 space-y-2.5">
+                    <span class="text-xs font-mono font-bold text-violet-300">METHOD 01</span>
+                    <h3 class="text-lg font-bold text-white">Oxidation Number Method (ဓာတ်တိုးကိန်း နည်းလမ်း)</h3>
+                    <ol class="list-decimal list-inside text-xs sm:text-sm text-violet-100/90 space-y-1.5 myanmar-text">
+                        <li>အက်တမ်တိုင်း၏ ဓာတ်တိုးကိန်း (O.N.) ကို သတ်မှတ်ပါ။</li>
+                        <li>O.N. တိုးသွားသော အက်တမ် (Oxidation) နှင့် လျော့သွားသော အက်တမ် (Reduction) ကို ရှာပါ။</li>
+                        <li>တိုးလာသော O.N. စုစုပေါင်းနှင့် လျော့သွားသော O.N. စုစုပေါင်း တူညီစေရန် သင့်လျော်သော ကိန်းပြည့်များဖြင့် မြှောက်ပါ။</li>
+                        <li>ကျန်ရှိသော အက်တမ်များ ($\text{H}$ နှင့် $\text{O}$) ကို စစ်ဆေးညှိပါ။</li>
+                    </ol>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-5 space-y-2.5">
+                    <span class="text-xs font-mono font-bold text-pink-400">METHOD 02</span>
+                    <h3 class="text-lg font-bold text-white">Half-Equation (Ion-Electron) Method</h3>
+                    <ol class="list-decimal list-inside text-xs sm:text-sm text-violet-100/90 space-y-1.5 myanmar-text">
+                        <li>ညီမျှခြင်းကို Oxidation Half နှင့် Reduction Half နှစ်ပိုင်းခွဲရေးပါ။</li>
+                        <li>$\text{O}$ နှင့် $\text{H}$ မှလွဲ၍ ကျန်အက်တမ်များကို အရင်ညှိပါ။</li>
+                        <li><strong>Acidic Medium:</strong> $\text{O}$ အတွက် $\text{H}_2\text{O}$ ထည့်ပြီး $\text{H}$ အတွက် $\text{H}^+$ ထည့်ပါ။ (<strong>Basic Medium</strong> ဖြစ်ပါက $\text{H}^+$ တိုင်းအတွက် နှစ်ဖက်လုံးသို့ $\text{OH}^-$ ပေါင်းထည့်၍ ရေဖွဲ့ပါ)။</li>
+                        <li>လျှပ်စစ်ဓာတ်အား (Charge) ညီစေရန် $e^-$ ထည့်၍ နှစ်ပိုင်းပြန်ပေါင်းပါ။</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- INTERACTIVE STEP-BY-STEP REDOX EQUATION BALANCER -->
+            <div class="glass-panel rounded-2xl p-6 border border-violet-500/35 space-y-5 shadow-xl">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-violet-900 pb-4">
+                    <div>
+                        <span class="text-xs font-mono font-bold uppercase text-sky-400">Interactive Step-by-Step Walkthrough</span>
+                        <h3 class="text-lg font-bold text-white">Redox Equation Balancer Lab</h3>
+                    </div>
+
+                    <select id="balancer-select" class="px-4 py-2.5 rounded-xl bg-royal-950 border border-violet-600 font-mono text-xs sm:text-sm text-white focus:outline-none focus:border-pink-400">
+                        <option value="acidic_mn">1. Acidic Ion-Electron: MnO₄⁻ + Fe²⁺ → Mn²⁺ + Fe³⁺</option>
+                        <option value="acidic_cr">2. Acidic Ion-Electron: Cr₂O₇²⁻ + C₂O₄²⁻ → Cr³⁺ + CO₂</option>
+                        <option value="basic_mn">3. Basic (Alkaline) Medium: MnO₄⁻ + I⁻ → MnO₂ + I₂</option>
+                        <option value="mol_cu">4. Oxidation Number Method: Cu + HNO₃ → Cu(NO₃)₂ + NO + H₂O</option>
+                    </select>
+                </div>
+
+                <!-- Step Progress Pills -->
+                <div id="balancer-steps-nav" class="flex flex-wrap gap-2">
+                    <!-- Injected by JS -->
+                </div>
+
+                <!-- Step Display Box -->
+                <div id="balancer-step-card" class="p-5 rounded-2xl bg-royal-950 border border-violet-800/90 space-y-4">
+                    <!-- Injected by JS -->
+                </div>
+
+                <!-- Prev / Next Step Buttons -->
+                <div class="flex justify-between items-center">
+                    <button onclick="changeBalancerStep(-1)" id="btn-step-prev" class="px-4 py-2 rounded-xl bg-royal-900 hover:bg-violet-900/60 border border-violet-700 text-xs sm:text-sm font-medium text-violet-200 disabled:opacity-40 transition">
+                        ← Previous Step
+                    </button>
+                    <span id="balancer-step-counter" class="font-mono text-xs text-pink-300 font-bold">Step 1 of 6</span>
+                    <button onclick="changeBalancerStep(1)" id="btn-step-next" class="px-4 py-2 rounded-xl bg-gradient-to-r from-violet-600 to-pink-600 hover:from-violet-500 hover:to-pink-500 text-xs sm:text-sm font-semibold text-white disabled:opacity-40 transition">
+                        Next Step →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             CONCEPT MAP & QUICK CONCEPT CHECK QUIZ
+             ========================================================= -->
+        <section id="sec-quiz" class="scroll-mt-24 space-y-8">
+            <div class="flex items-center gap-3 border-b border-violet-900 pb-3">
+                <span class="w-10 h-10 rounded-xl bg-violet-500/20 border border-violet-400/40 text-violet-300 font-mono font-bold flex items-center justify-center">✓</span>
+                <div>
+                    <h2 class="text-2xl font-bold text-white">Chapter 3 Summary & Quick Concept Check</h2>
+                    <p class="text-sm text-pink-300 myanmar-text">အခန်း (၃) အနှစ်ချုပ် မြေပုံနှင့် နားလည်မှု စစ်ဆေးရန် ဉာဏ်စမ်းမေးခွန်းများ</p>
+                </div>
+            </div>
+
+            <!-- SVG Concept Map -->
+            <div class="glass-panel rounded-2xl p-6 overflow-x-auto">
+                <h3 class="text-base font-bold text-white mb-4">Chapter 3 Summary Concept Map</h3>
+                <svg viewBox="0 0 800 295" class="w-full min-w-[680px] h-auto">
+                    <!-- Central Node -->
+                    <rect x="275" y="14" width="250" height="46" rx="12" fill="#7c3aed" stroke="#f472b6" stroke-width="2"/>
+                    <text x="400" y="35" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle">OXIDATION & REDUCTION</text>
+                    <text x="400" y="51" fill="#fce7f3" font-size="10" text-anchor="middle">Simultaneous Electron Transfer (Redox)</text>
+
+                    <!-- Connectors -->
+                    <path d="M 315 60 L 125 102" stroke="#a78bfa" stroke-width="1.8"/>
+                    <path d="M 400 60 L 400 102" stroke="#f472b6" stroke-width="1.8"/>
+                    <path d="M 485 60 L 675 102" stroke="#38bdf8" stroke-width="1.8"/>
+
+                    <!-- Left: Oxidation (OIL) -->
+                    <rect x="20" y="102" width="210" height="36" rx="10" fill="#1f183d" stroke="#ec4899" stroke-width="1.5"/>
+                    <text x="125" y="124" fill="#f472b6" font-size="12" font-weight="bold" text-anchor="middle">OXIDATION (OIL)</text>
+                    <rect x="20" y="150" width="210" height="125" rx="10" fill="#0d0a1a" stroke="#2e2259"/>
+                    <text x="32" y="172" fill="#fbcfe8" font-size="11">• Loss of electrons (e⁻)</text>
+                    <text x="32" y="193" fill="#fbcfe8" font-size="11">• Oxidation Number increases</text>
+                    <text x="32" y="214" fill="#e2e8f0" font-size="11">• Gain of O / Loss of H</text>
+                    <text x="32" y="238" fill="#38bdf8" font-size="10.5" font-weight="bold">• Acts as Reducing Agent (RA)</text>
+
+                    <!-- Center: Oxidation Numbers & Balancing -->
+                    <rect x="260" y="102" width="280" height="36" rx="10" fill="#1f183d" stroke="#8b5cf6" stroke-width="1.5"/>
+                    <text x="400" y="124" fill="#c4b5fd" font-size="12" font-weight="bold" text-anchor="middle">O.N. Rules & Balancing</text>
+                    <rect x="260" y="150" width="280" height="125" rx="10" fill="#0d0a1a" stroke="#2e2259"/>
+                    <text x="274" y="172" fill="#e2e8f0" font-size="11">• Free Element = 0; F = -1</text>
+                    <text x="274" y="193" fill="#e2e8f0" font-size="11">• H = +1 (-1 in NaH); O = -2 (-1 in H₂O₂)</text>
+                    <text x="274" y="214" fill="#f472b6" font-size="11">• Method 1: Oxidation Number</text>
+                    <text x="274" y="235" fill="#38bdf8" font-size="11">• Method 2: Half-Equation (Acid/Base)</text>
+
+                    <!-- Right: Reduction (RIG) -->
+                    <rect x="570" y="102" width="210" height="36" rx="10" fill="#1f183d" stroke="#38bdf8" stroke-width="1.5"/>
+                    <text x="675" y="124" fill="#38bdf8" font-size="12" font-weight="bold" text-anchor="middle">REDUCTION (RIG)</text>
+                    <rect x="570" y="150" width="210" height="125" rx="10" fill="#0d0a1a" stroke="#2e2259"/>
+                    <text x="582" y="172" fill="#bae6fd" font-size="11">• Gain of electrons (e⁻)</text>
+                    <text x="582" y="193" fill="#bae6fd" font-size="11">• Oxidation Number decreases</text>
+                    <text x="582" y="214" fill="#e2e8f0" font-size="11">• Loss of O / Gain of H</text>
+                    <text x="582" y="238" fill="#f472b6" font-size="10.5" font-weight="bold">• Acts as Oxidising Agent (OA)</text>
+                </svg>
+            </div>
+
+            <!-- 3 Interactive MCQs -->
+            <div class="glass-panel rounded-2xl p-6 space-y-5">
+                <div>
+                    <h3 class="text-lg font-bold text-white">Quick Concept Check (ဉာဏ်စမ်းမေးခွန်း ၃ ပုဒ်)</h3>
+                    <p class="text-xs text-violet-300/75 myanmar-text">အဖြေမှန်ကို နှိပ်၍ ချက်ချင်းစစ်ဆေးပါ။</p>
+                </div>
+
+                <div id="quiz-container" class="space-y-4">
+                    <!-- Injected via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Bottom Navigation -->
+        <div class="pt-6 border-t border-violet-900 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <a href="chapter2.html" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-royal-900 hover:bg-violet-900/60 border border-violet-800 text-sm font-medium text-violet-200 flex items-center justify-center gap-2 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                <span>Previous: Chapter 2 — Stoichiometry</span>
+            </a>
+
+            <a href="chapter4.html" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-violet-600 to-pink-600 hover:from-violet-500 hover:to-pink-500 text-sm font-bold text-white shadow-lg shadow-violet-600/25 flex items-center justify-center gap-2 transition">
+                <span>Next: Chapter 4 — Electrolysis</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+            </a>
+        </div>
+    </main>
+
+    <footer class="border-t border-violet-900/80 py-6 mt-10 text-center text-xs text-violet-400/60">
+        Grade 11 Chemistry Conceptual Notes & 3D Lab • Chapter 3: Oxidation and Reduction
+    </footer>
+
+    <!-- =========================================================
+         JAVASCRIPT: O.N. CALCULATOR, 3D REDOX LAB, BALANCER & QUIZ
+         ========================================================= -->
+    <script>
+        /* ---------------------------------------------------------
+           1. OXIDATION NUMBER CALCULATOR WIDGET (SECTION 3.1)
+           --------------------------------------------------------- */
+        const oxidationDB = {
+            "KMnO4": {
+                formula: "KMnO₄",
+                target: "Mn",
+                result: "+7",
+                atoms: [
+                    { sym: "K", count: 1, on: "+1", rule: "Rule 4: Group IA Alkali metal is +1" },
+                    { sym: "Mn", count: 1, on: "+7", rule: "Target Unknown (x)", isTarget: true },
+                    { sym: "O", count: 4, on: "-2", rule: "Rule 6: Oxygen is -2" }
+                ],
+                equation: "1(+1) + 1(x) + 4(-2) = 0  ⇒  1 + x - 8 = 0  ⇒  x = +7",
+                noteMm: "Potassium Permanganate (KMnO₄) တွင် မန်းဂနိစ် (Mn) ၏ ဓာတ်တိုးကိန်းသည် +7 ဖြစ်သောကြောင့် အလွန်အားကောင်းသော Oxidising Agent ဖြစ်ပါသည်။"
+            },
+            "K2Cr2O7": {
+                formula: "K₂Cr₂O₇",
+                target: "Cr",
+                result: "+6",
+                atoms: [
+                    { sym: "K", count: 2, on: "+1", rule: "Rule 4: Group IA Alkali metal is +1" },
+                    { sym: "Cr", count: 2, on: "+6", rule: "Target Unknown (2x)", isTarget: true },
+                    { sym: "O", count: 7, on: "-2", rule: "Rule 6: Oxygen is -2" }
+                ],
+                equation: "2(+1) + 2(x) + 7(-2) = 0  ⇒  2 + 2x - 14 = 0  ⇒  2x = +12  ⇒  x = +6",
+                noteMm: "Potassium Dichromate (K₂Cr₂O₇) တွင် ခရိုမီယမ် (Cr) ၏ ဓာတ်တိုးကိန်းသည် +6 ဖြစ်ပါသည်။"
+            },
+            "H2SO4": {
+                formula: "H₂SO₄",
+                target: "S",
+                result: "+6",
+                atoms: [
+                    { sym: "H", count: 2, on: "+1", rule: "Rule 5: Hydrogen with non-metals is +1" },
+                    { sym: "S", count: 1, on: "+6", rule: "Target Unknown (x)", isTarget: true },
+                    { sym: "O", count: 4, on: "-2", rule: "Rule 6: Oxygen is -2" }
+                ],
+                equation: "2(+1) + 1(x) + 4(-2) = 0  ⇒  2 + x - 8 = 0  ⇒  x = +6",
+                noteMm: "Sulphuric Acid (H₂SO₄) တွင် ဆာလဖာ (S) ၏ ဓာတ်တိုးကိန်းသည် +6 ဖြစ်ပါသည်။"
+            },
+            "HNO3": {
+                formula: "HNO₃",
+                target: "N",
+                result: "+5",
+                atoms: [
+                    { sym: "H", count: 1, on: "+1", rule: "Rule 5: Hydrogen is +1" },
+                    { sym: "N", count: 1, on: "+5", rule: "Target Unknown (x)", isTarget: true },
+                    { sym: "O", count: 3, on: "-2", rule: "Rule 6: Oxygen is -2" }
+                ],
+                equation: "1(+1) + 1(x) + 3(-2) = 0  ⇒  1 + x - 6 = 0  ⇒  x = +5",
+                noteMm: "Nitric Acid (HNO₃) တွင် နိုက်ထရိုဂျင် (N) ၏ ဓာတ်တိုးကိန်းသည် +5 ဖြစ်ပါသည်။"
+            },
+            "NaClO3": {
+                formula: "NaClO₃",
+                target: "Cl",
+                result: "+5",
+                atoms: [
+                    { sym: "Na", count: 1, on: "+1", rule: "Rule 4: Group IA metal is +1" },
+                    { sym: "Cl", count: 1, on: "+5", rule: "Target Unknown (x)", isTarget: true },
+                    { sym: "O", count: 3, on: "-2", rule: "Rule 6: Oxygen is -2" }
+                ],
+                equation: "1(+1) + 1(x) + 3(-2) = 0  ⇒  1 + x - 6 = 0  ⇒  x = +5",
+                noteMm: "Sodium Chlorate (NaClO₃) တွင် ကလိုရင်း (Cl) ၏ ဓာတ်တိုးကိန်းသည် +5 ဖြစ်ပါသည်။"
+            },
+            "NH4NO3": {
+                formula: "NH₄NO₃",
+                target: "N (in NH₄⁺ & NO₃⁻)",
+                result: "-3 and +5",
+                atoms: [
+                    { sym: "N (in NH₄⁺)", count: 1, on: "-3", rule: "In NH₄⁺: x + 4(+1) = +1 ⇒ x = -3", isTarget: true },
+                    { sym: "H", count: 4, on: "+1", rule: "Rule 5: Hydrogen is +1" },
+                    { sym: "N (in NO₃⁻)", count: 1, on: "+5", rule: "In NO₃⁻: y + 3(-2) = -1 ⇒ y = +5", isTarget: true },
+                    { sym: "O", count: 3, on: "-2", rule: "Rule 6: Oxygen is -2" }
+                ],
+                equation: "Split into ions: NH₄⁺ (N = -3) and NO₃⁻ (N = +5)",
+                noteMm: "Ammonium Nitrate (NH₄NO₃) ကို NH₄⁺ နှင့် NO₃⁻ အိုင်းယွန်းနှစ်ပိုင်း ခွဲတွက်ရပါမည်။ ရှေ့ N သည် -3 ဖြစ်ပြီး နောက် N သည် +5 ဖြစ်ပါသည်။"
+            },
+            "Fe2O3": {
+                formula: "Fe₂O₃",
+                target: "Fe",
+                result: "+3",
+                atoms: [
+                    { sym: "Fe", count: 2, on: "+3", rule: "Target Unknown (2x)", isTarget: true },
+                    { sym: "O", count: 3, on: "-2", rule: "Rule 6: Oxygen is -2" }
+                ],
+                equation: "2(x) + 3(-2) = 0  ⇒  2x - 6 = 0  ⇒  x = +3",
+                noteMm: "Iron(III) Oxide (Fe₂O₃) တွင် သံ (Fe) ၏ ဓာတ်တိုးကိန်းသည် +3 ဖြစ်ပါသည်။"
+            },
+            "NaH": {
+                formula: "NaH",
+                target: "H",
+                result: "-1",
+                atoms: [
+                    { sym: "Na", count: 1, on: "+1", rule: "Rule 4: Group IA metal is always +1" },
+                    { sym: "H", count: 1, on: "-1", rule: "Rule 5 Exception: Metal Hydride = -1", isTarget: true }
+                ],
+                equation: "1(+1) + 1(x) = 0  ⇒  x = -1",
+                noteMm: "ခြွင်းချက် (Exception): သတ္တုနှင့် ပေါင်းစပ်ထားသော Metal Hydride (NaH) တွင် ဟိုက်ဒရိုဂျင် (H) ၏ ဓာတ်တိုးကိန်းသည် -1 ဖြစ်ပါသည်။"
+            },
+            "H2O2": {
+                formula: "H₂O₂",
+                target: "O",
+                result: "-1",
+                atoms: [
+                    { sym: "H", count: 2, on: "+1", rule: "Rule 5: Hydrogen is +1" },
+                    { sym: "O", count: 2, on: "-1", rule: "Rule 6 Exception: Peroxide = -1", isTarget: true }
+                ],
+                equation: "2(+1) + 2(x) = 0  ⇒  2 + 2x = 0  ⇒  x = -1",
+                noteMm: "ခြွင်းချက် (Exception): Hydrogen Peroxide (H₂O₂) တွင် အောက်ဆီဂျင် (O) ၏ ဓာတ်တိုးကိန်းသည် -2 မဟုတ်ဘဲ -1 ဖြစ်ပါသည်။"
+            },
+            "OF2": {
+                formula: "OF₂",
+                target: "O",
+                result: "+2",
+                atoms: [
+                    { sym: "O", count: 1, on: "+2", rule: "Rule 6 Exception: Bonded to Fluorine = +2", isTarget: true },
+                    { sym: "F", count: 2, on: "-1", rule: "Rule 3: Fluorine is ALWAYS -1" }
+                ],
+                equation: "1(x) + 2(-1) = 0  ⇒  x - 2 = 0  ⇒  x = +2",
+                noteMm: "ခြွင်းချက် (Exception): Fluorine သည် အမြဲတမ်း -1 ဖြစ်သောကြောင့် OF₂ တွင် အောက်ဆီဂျင် (O) ၏ ဓာတ်တိုးကိန်းသည် +2 ဖြစ်ပါသည်။"
+            },
+            "Cr2O7_2-": {
+                formula: "Cr₂O₇²⁻",
+                target: "Cr",
+                result: "+6",
+                atoms: [
+                    { sym: "Cr", count: 2, on: "+6", rule: "Target Unknown (2x)", isTarget: true },
+                    { sym: "O", count: 7, on: "-2", rule: "Rule 6: Oxygen is -2" }
+                ],
+                equation: "2(x) + 7(-2) = -2 (Ion Charge)  ⇒  2x - 14 = -2  ⇒  2x = +12  ⇒  x = +6",
+                noteMm: "Rule 8 အရ Polyatomic Ion ၏ ဓာတ်တိုးကိန်းပေါင်းလဒ်သည် အိုင်းယွန်း၏ Charge (-2) နှင့် ညီမျှရပါမည်။"
+            },
+            "MnO4_-": {
+                formula: "MnO₄⁻",
+                target: "Mn",
+                result: "+7",
+                atoms: [
+                    { sym: "Mn", count: 1, on: "+7", rule: "Target Unknown (x)", isTarget: true },
+                    { sym: "O", count: 4, on: "-2", rule: "Rule 6: Oxygen is -2" }
+                ],
+                equation: "1(x) + 4(-2) = -1 (Ion Charge)  ⇒  x - 8 = -1  ⇒  x = +7",
+                noteMm: "Permanganate Ion (MnO₄⁻) တွင် Mn ၏ ဓာတ်တိုးကိန်းသည် +7 ဖြစ်ပါသည်။"
+            },
+            "SO4_2-": {
+                formula: "SO₄²⁻",
+                target: "S",
+                result: "+6",
+                atoms: [
+                    { sym: "S", count: 1, on: "+6", rule: "Target Unknown (x)", isTarget: true },
+                    { sym: "O", count: 4, on: "-2", rule: "Rule 6: Oxygen is -2" }
+                ],
+                equation: "1(x) + 4(-2) = -2  ⇒  x - 8 = -2  ⇒  x = +6",
+                noteMm: "Sulphate Ion (SO₄²⁻) တွင် S ၏ ဓာတ်တိုးကိန်းသည် +6 ဖြစ်ပါသည်။"
+            },
+            "S2O3_2-": {
+                formula: "S₂O₃²⁻",
+                target: "S",
+                result: "+2",
+                atoms: [
+                    { sym: "S", count: 2, on: "+2", rule: "Target Unknown (2x)", isTarget: true },
+                    { sym: "O", count: 3, on: "-2", rule: "Rule 6: Oxygen is -2" }
+                ],
+                equation: "2(x) + 3(-2) = -2  ⇒  2x - 6 = -2  ⇒  2x = +4  ⇒  x = +2",
+                noteMm: "Thiosulphate Ion (S₂O₃²⁻) တွင် ဆာလဖာ (S) တစ်လုံးစီ၏ ပျမ်းမျှဓာတ်တိုးကိန်းသည် +2 ဖြစ်ပါသည်။"
+            },
+            "PO4_3-": {
+                formula: "PO₄³⁻",
+                target: "P",
+                result: "+5",
+                atoms: [
+                    { sym: "P", count: 1, on: "+5", rule: "Target Unknown (x)", isTarget: true },
+                    { sym: "O", count: 4, on: "-2", rule: "Rule 6: Oxygen is -2" }
+                ],
+                equation: "1(x) + 4(-2) = -3  ⇒  x - 8 = -3  ⇒  x = +5",
+                noteMm: "Phosphate Ion (PO₄³⁻) တွင် ဖော့စဖရပ် (P) ၏ ဓာတ်တိုးကိန်းသည် +5 ဖြစ်ပါသည်။"
+            }
+        };
+
+        const onSelect = document.getElementById('on-select');
+        const onBreakdownOutput = document.getElementById('on-breakdown-output');
+
+        function renderONBreakdown(key) {
+            const item = oxidationDB[key];
+            if (!item) return;
+
+            const atomBadges = item.atoms.map(a => `
+                <div class="p-3 rounded-xl ${a.isTarget ? 'bg-pink-500/20 border-pink-400' : 'bg-royal-950 border-violet-800/80'} border flex flex-col justify-between">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono font-bold text-base ${a.isTarget ? 'text-pink-300' : 'text-white'}">${a.sym} <span class="text-xs text-violet-400">×${a.count}</span></span>
+                        <span class="px-2 py-0.5 rounded font-mono text-xs font-bold ${a.isTarget ? 'bg-pink-500 text-white' : 'bg-violet-900 text-sky-300'}">${a.on}</span>
+                    </div>
+                    <div class="text-[11px] text-violet-200/80 mt-1.5">${a.rule}</div>
+                </div>
+            `).join('');
+
+            onBreakdownOutput.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-violet-800/80 pb-3">
+                    <div class="font-mono text-xl sm:text-2xl font-extrabold text-white">${item.formula}</div>
+                    <div class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-violet-600 to-pink-600 font-mono text-xs sm:text-sm font-bold text-white">
+                        O.N. of ${item.target} = ${item.result}
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    ${atomBadges}
+                </div>
+                <div class="violet-box p-3 rounded-xl font-mono text-xs sm:text-sm text-sky-300 overflow-x-auto">
+                    ${item.equation}
+                </div>
+                <p class="text-xs sm:text-sm text-violet-100/90 myanmar-text">${item.noteMm}</p>
+            `;
+        }
+
+        window.selectONPreset = function(key) {
+            onSelect.value = key;
+            renderONBreakdown(key);
+        };
+
+        onSelect.addEventListener('change', (e) => renderONBreakdown(e.target.value));
+        renderONBreakdown('KMnO4');
+
+        /* ---------------------------------------------------------
+           2. THREE.JS 3D ELECTRON TRANSFER & REDOX LAB (SECTION 3.3-3.4)
+           --------------------------------------------------------- */
+        const redox3DData = {
+            zncu: {
+                eq: "Zn(s) + CuSO₄(aq) → ZnSO₄(aq) + Cu(s)",
+                oxHalf: "Zn(s) → Zn²⁺(aq) + 2e⁻",
+                oxNote: "Zn (0) သည် အီလက်ထရွန် ၂ လုံး စွန့်လွှတ်ပြီး Zn²⁺ (+2) အဖြစ် ပျော်ရည်ထဲသို့ ဝင်ရောက်သွားသည် (Oxidation)။",
+                redHalf: "Cu²⁺(aq) + 2e⁻ → Cu(s)",
+                redNote: "အပြာရောင် Cu²⁺ (+2) အိုင်းယွန်းများသည် e⁻ ၂ လုံး လက်ခံရယူပြီး အညိုရောင် Cu (0) သတ္တုအဖြစ် Zn ပြားပေါ်တွင် ကပ်တွယ်အနည်ကျသည်။",
+                legend: `
+                    <span class="px-2.5 py-1 rounded-lg bg-royal-900/90 border border-violet-700 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-slate-300 inline-block"></span> Zn Metal (0)</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-royal-900/90 border border-violet-700 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-400 inline-block"></span> Cu²⁺ Ion (+2)</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-royal-900/90 border border-violet-700 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-600 inline-block"></span> Cu Deposit (0)</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-royal-900/90 border border-violet-700 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-pink-400 inline-block"></span> 2e⁻ Transfer</span>
+                `,
+                caption: "<strong>Displacement Redox:</strong> Zn သည် Cu ထက် ဓာတ်ပြုနိုင်စွမ်း ပိုမြင့်သဖြင့် e⁻ ၂ လုံးပေးလိုက်ပြီး အပြာရောင် CuSO₄ ပျော်ရည်သည် အရောင်မဲ့ ZnSO₄ အဖြစ်သို့ တဖြည်းဖြည်း ဖျော့သွားပါသည်။"
+            },
+            mgo: {
+                eq: "2Mg(s) + O₂(g) → 2MgO(s)",
+                oxHalf: "Mg(s) → Mg²⁺ + 2e⁻",
+                oxNote: "မဂ္ဂနီဆီယမ် (Mg, O.N. = 0) အက်တမ်တစ်လုံးစီသည် အီလက်ထရွန် ၂ လုံး စွန့်လွှတ်ပြီး Mg²⁺ (+2) အိုင်းယွန်း ဖြစ်လာသည်။",
+                redHalf: "O₂(g) + 4e⁻ → 2O²⁻",
+                redNote: "အောက်ဆီဂျင် (O₂, O.N. = 0) အက်တမ်တစ်လုံးစီသည် အီလက်ထရွန် ၂ လုံး လက်ခံပြီး O²⁻ (-2) အိုင်းယွန်း ဖြစ်လာသည်။",
+                legend: `
+                    <span class="px-2.5 py-1 rounded-lg bg-royal-900/90 border border-violet-700 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span> Mg / Mg²⁺ (+2)</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-royal-900/90 border border-violet-700 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span> O / O²⁻ (-2)</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-royal-900/90 border border-violet-700 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-pink-400 inline-block"></span> Transferred e⁻</span>
+                `,
+                caption: "<strong>Synthesis Redox:</strong> Mg မှ O သို့ အီလက်ထရွန်များ ကူးပြောင်းသွားပြီး ဆန့်ကျင်ဘက်လျှပ်စစ်ဓာတ် (Mg²⁺ နှင့် O²⁻) များ ဆွဲငင်ကာ MgO ပုံဆောင်ခဲ (Ionic Lattice) ဖြစ်ပေါ်လာပုံ။"
+            },
+            feco: {
+                eq: "Fe₂O₃(s) + 3CO(g) → 2Fe(l) + 3CO₂(g)",
+                oxHalf: "CO (+2) → CO₂ (+4) + 2e⁻",
+                oxNote: "Carbon Monoxide (CO) ရှိ C သည် +2 မှ +4 သို့ ဓာတ်တိုးသွားပြီး အောက်ဆီဂျင် ရရှိသဖြင့် Reducing Agent ဖြစ်သည်။",
+                redHalf: "Fe₂O₃ (+3) + 6e⁻ → 2Fe (0)",
+                redNote: "Iron(III) Oxide (Fe₂O₃) ရှိ Fe သည် +3 မှ 0 သို့ ဓာတ်လျှော့သွားပြီး သံစင် (Fe) အဖြစ် ထွက်ပေါ်လာသည်။",
+                legend: `
+                    <span class="px-2.5 py-1 rounded-lg bg-royal-900/90 border border-violet-700 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-orange-500 inline-block"></span> Fe (+3 → 0)</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-royal-900/90 border border-violet-700 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-slate-400 inline-block"></span> C (+2 → +4)</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-royal-900/90 border border-violet-700 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span> O Atom Transfer</span>
+                `,
+                caption: "<strong>Blast Furnace Redox:</strong> CO သည် Fe₂O₃ ထံမှ အောက်ဆီဂျင်အက်တမ်များကို ဆွဲယူ၍ CO₂ အဖြစ် ဓာတ်တိုးသွားပြီး သံသတ္တုရိုင်းကို သံစင် (Fe) အဖြစ် ဓာတ်လျှော့ပေးပါသည်။"
+            }
+        };
+
+        let current3DMode = 'zncu';
+        let reactionProgress = 0; // 0 = initial, 1 = reacted
+        let targetProgress = 0;
+        let showElectrons = true;
+        let scene3D, camera3D, renderer3D, worldRig3D;
+        let dynamicObjects = {};
+
+        function build3DSceneForMode(mode) {
+            if (!worldRig3D) return;
+            while (worldRig3D.children.length > 0) {
+                worldRig3D.remove(worldRig3D.children[0]);
+            }
+            dynamicObjects = { electrons: [], ions: [], deposits: [] };
+
+            if (mode === 'zncu') {
+                // Beaker Glass
+                const beakerGeo = new THREE.CylinderGeometry(2.4, 2.4, 4.2, 32, 1, true);
+                const beakerMat = new THREE.MeshPhysicalMaterial({ color: 0xa78bfa, transparent: true, opacity: 0.16, side: THREE.DoubleSide });
+                const beaker = new THREE.Mesh(beakerGeo, beakerMat);
+                beaker.position.y = -0.3;
+                worldRig3D.add(beaker);
+
+                // Liquid Solution (Blue CuSO4 -> Clear ZnSO4)
+                const liqGeo = new THREE.CylinderGeometry(2.32, 2.32, 3.3, 32);
+                const liqMat = new THREE.MeshStandardMaterial({ color: 0x0284c7, transparent: true, opacity: 0.48 });
+                const liquid = new THREE.Mesh(liqGeo, liqMat);
+                liquid.position.y = -0.7;
+                worldRig3D.add(liquid);
+                dynamicObjects.liquidMat = liqMat;
+
+                // Zinc Metal Strip dipped in center-left
+                const stripGeo = new THREE.BoxGeometry(0.95, 3.8, 0.22);
+                const stripMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.75, roughness: 0.25 });
+                const znStrip = new THREE.Mesh(stripGeo, stripMat);
+                znStrip.position.set(-0.75, 0.1, 0);
+                worldRig3D.add(znStrip);
+
+                // Copper Deposits appearing on Zinc Strip
+                const cuGeo = new THREE.SphereGeometry(0.18, 14, 14);
+                const cuMat = new THREE.MeshStandardMaterial({ color: 0xb45309, metalness: 0.6, roughness: 0.35 });
+                for (let i = 0; i < 14; i++) {
+                    const dep = new THREE.Mesh(cuGeo, cuMat);
+                    dep.position.set(
+                        -0.75 + (i % 2 === 0 ? 0.48 : -0.48),
+                        -1.8 + (i * 0.22),
+                        (Math.random() - 0.5) * 0.25
+                    );
+                    dep.scale.setScalar(0.01);
+                    worldRig3D.add(dep);
+                    dynamicObjects.deposits.push(dep);
+                }
+
+                // Floating Cu2+ Ions (Sky Blue) & Glowing Electrons (Pink)
+                const ionGeo = new THREE.SphereGeometry(0.22, 16, 16);
+                const ionMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.35 });
+                const eGeo = new THREE.SphereGeometry(0.09, 10, 10);
+                const eMat = new THREE.MeshBasicMaterial({ color: 0xf472b6 });
+
+                for (let i = 0; i < 8; i++) {
+                    const ion = new THREE.Mesh(ionGeo, ionMat);
+                    const startPos = new THREE.Vector3(0.6 + Math.random() * 1.1, -1.6 + i * 0.35, (Math.random() - 0.5) * 1.4);
+                    ion.position.copy(startPos);
+                    worldRig3D.add(ion);
+                    dynamicObjects.ions.push({ mesh: ion, start: startPos });
+
+                    // 2 electrons per transfer
+                    for (let k = 0; k < 2; k++) {
+                        const eMesh = new THREE.Mesh(eGeo, eMat);
+                        eMesh.position.set(-0.5, startPos.y + (k === 0 ? 0.1 : -0.1), 0);
+                        worldRig3D.add(eMesh);
+                        dynamicObjects.electrons.push({ mesh: eMesh, targetIon: ion, phase: Math.random() * Math.PI * 2 });
+                    }
+                }
+            } else if (mode === 'mgo') {
+                // Mg atoms (left, green) & O2 diatomic molecules (right, red) forming MgO lattice
+                const mgGeo = new THREE.SphereGeometry(0.45, 24, 24);
+                const mgMat = new THREE.MeshStandardMaterial({ color: 0x10b981, metalness: 0.5, roughness: 0.25 });
+                const oGeo = new THREE.SphereGeometry(0.38, 24, 24);
+                const oMat = new THREE.MeshStandardMaterial({ color: 0xf43f5e, roughness: 0.25 });
+                const eGeo = new THREE.SphereGeometry(0.11, 12, 12);
+                const eMat = new THREE.MeshBasicMaterial({ color: 0xf472b6 });
+
+                const mg1 = new THREE.Mesh(mgGeo, mgMat);
+                const mg2 = new THREE.Mesh(mgGeo, mgMat);
+                const o1 = new THREE.Mesh(oGeo, oMat);
+                const o2 = new THREE.Mesh(oGeo, oMat);
+
+                worldRig3D.add(mg1, mg2, o1, o2);
+                dynamicObjects.mgoAtoms = { mg1, mg2, o1, o2 };
+
+                for (let i = 0; i < 4; i++) {
+                    const eMesh = new THREE.Mesh(eGeo, eMat);
+                    worldRig3D.add(eMesh);
+                    dynamicObjects.electrons.push({ mesh: eMesh, idx: i });
+                }
+            } else if (mode === 'feco') {
+                // Fe2O3 cluster (left) + 3 CO molecules (right) -> 2 Fe + 3 CO2
+                const feGeo = new THREE.SphereGeometry(0.42, 20, 20);
+                const feMat = new THREE.MeshStandardMaterial({ color: 0xf97316, metalness: 0.6, roughness: 0.3 });
+                const oGeo = new THREE.SphereGeometry(0.30, 18, 18);
+                const oMat = new THREE.MeshStandardMaterial({ color: 0xf43f5e, roughness: 0.25 });
+                const cGeo = new THREE.SphereGeometry(0.34, 18, 18);
+                const cMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.3 });
+
+                const fe1 = new THREE.Mesh(feGeo, feMat);
+                const fe2 = new THREE.Mesh(feGeo, feMat);
+                worldRig3D.add(fe1, fe2);
+
+                const oxygens = [];
+                const carbons = [];
+                const coOxygens = [];
+                for (let i = 0; i < 3; i++) {
+                    const oAtom = new THREE.Mesh(oGeo, oMat);
+                    const cAtom = new THREE.Mesh(cGeo, cMat);
+                    const coO = new THREE.Mesh(oGeo, oMat);
+                    worldRig3D.add(oAtom, cAtom, coO);
+                    oxygens.push(oAtom);
+                    carbons.push(cAtom);
+                    coOxygens.push(coO);
+                }
+                dynamicObjects.feco = { fe1, fe2, oxygens, carbons, coOxygens };
+            }
+        }
+
+        window.switch3DRedox = function(mode) {
+            current3DMode = mode;
+            reactionProgress = 0;
+            targetProgress = 0;
+
+            document.querySelectorAll('.rxn3d-btn').forEach(btn => {
+                btn.classList.remove('bg-gradient-to-r', 'from-violet-600', 'to-pink-600', 'text-white', 'font-semibold', 'shadow');
+                btn.classList.add('bg-royal-950', 'text-violet-200', 'font-medium');
+            });
+            const activeTab = document.getElementById(`tab-3d-${mode}`);
+            activeTab.classList.add('bg-gradient-to-r', 'from-violet-600', 'to-pink-600', 'text-white', 'font-semibold', 'shadow');
+            activeTab.classList.remove('bg-royal-950', 'text-violet-200', 'font-medium');
+
+            const info = redox3DData[mode];
+            document.getElementById('redox-3d-eq').textContent = info.eq;
+            document.getElementById('redox-3d-oxhalf').textContent = info.oxHalf;
+            document.getElementById('redox-3d-oxnote').textContent = info.oxNote;
+            document.getElementById('redox-3d-redhalf').textContent = info.redHalf;
+            document.getElementById('redox-3d-rednote').textContent = info.redNote;
+            document.getElementById('redox-3d-legend').innerHTML = info.legend;
+            document.getElementById('redox-3d-caption').innerHTML = info.caption;
+            document.getElementById('btn-3d-trigger').textContent = "⚡ Trigger Electron Transfer";
+
+            build3DSceneForMode(mode);
+        };
+
+        window.toggle3DReaction = function() {
+            targetProgress = targetProgress < 0.5 ? 1 : 0;
+            document.getElementById('btn-3d-trigger').textContent =
+                targetProgress > 0.5 ? "↺ Reset to Reactants" : "⚡ Trigger Electron Transfer";
+        };
+
+        window.toggleElectronCloud = function() {
+            showElectrons = !showElectrons;
+            document.getElementById('btn-3d-ecloud').textContent = showElectrons ? "✨ Electrons: ON" : "✨ Electrons: OFF";
+        };
+
+        function initRedox3D() {
+            const container = document.getElementById('redox-3d-canvas');
+            if (!container || typeof THREE === 'undefined') return;
+
+            scene3D = new THREE.Scene();
+            camera3D = new THREE.PerspectiveCamera(44, container.clientWidth / container.clientHeight, 0.1, 100);
+            camera3D.position.set(0, 0.8, 8.6);
+            camera3D.lookAt(0, 0, 0);
+
+            renderer3D = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            renderer3D.setSize(container.clientWidth, container.clientHeight);
+            renderer3D.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            container.appendChild(renderer3D.domElement);
+
+            scene3D.add(new THREE.AmbientLight(0xffffff, 0.75));
+            const dirLight = new THREE.DirectionalLight(0xffffff, 0.95);
+            dirLight.position.set(6, 9, 7);
+            scene3D.add(dirLight);
+
+            worldRig3D = new THREE.Group();
+            scene3D.add(worldRig3D);
+
+            switch3DRedox('zncu');
+
+            // Mouse & Touch Orbit Controls
+            let isDragging = false, prevX = 0, prevY = 0;
+            container.addEventListener('mousedown', (e) => { isDragging = true; prevX = e.clientX; prevY = e.clientY; });
+            window.addEventListener('mouseup', () => { isDragging = false; });
+            window.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                worldRig3D.rotation.y += (e.clientX - prevX) * 0.01;
+                worldRig3D.rotation.x = Math.max(-0.55, Math.min(0.55, worldRig3D.rotation.x + (e.clientY - prevY) * 0.01));
+                prevX = e.clientX; prevY = e.clientY;
+            });
+
+            container.addEventListener('touchstart', (e) => {
+                if (e.touches.length === 1) { isDragging = true; prevX = e.touches[0].clientX; }
+            }, { passive: true });
+            container.addEventListener('touchend', () => { isDragging = false; });
+            container.addEventListener('touchmove', (e) => {
+                if (!isDragging || e.touches.length !== 1) return;
+                worldRig3D.rotation.y += (e.touches[0].clientX - prevX) * 0.01;
+                prevX = e.touches[0].clientX;
+            }, { passive: true });
+
+            // ResizeObserver for smooth responsiveness
+            const resizeObs = new ResizeObserver(() => {
+                if (!container.clientWidth) return;
+                camera3D.aspect = container.clientWidth / container.clientHeight;
+                camera3D.updateProjectionMatrix();
+                renderer3D.setSize(container.clientWidth, container.clientHeight);
+            });
+            resizeObs.observe(container);
+
+            let clockTime = 0;
+            function animate() {
+                requestAnimationFrame(animate);
+                clockTime += 0.03;
+
+                // Smoothly interpolate reaction progress
+                reactionProgress += (targetProgress - reactionProgress) * 0.035;
+
+                if (current3DMode === 'zncu' && dynamicObjects.ions) {
+                    // Fade solution color from deep blue to pale/clear
+                    if (dynamicObjects.liquidMat) {
+                        dynamicObjects.liquidMat.opacity = 0.48 * (1 - reactionProgress * 0.78);
+                    }
+                    // Grow copper deposits on Zn strip
+                    dynamicObjects.deposits.forEach((dep) => {
+                        const s = 0.01 + reactionProgress * 1.15;
+                        dep.scale.setScalar(s);
+                    });
+                    // Move Cu2+ ions toward Zn strip and fade out as they plate
+                    dynamicObjects.ions.forEach((item, idx) => {
+                        const wobble = Math.sin(clockTime + idx) * 0.08;
+                        item.mesh.position.x = item.start.x * (1 - reactionProgress * 0.75) + wobble;
+                        item.mesh.scale.setScalar(Math.max(0.01, 1 - reactionProgress * 0.95));
+                    });
+                    // Animate electrons flying from Zn strip to Cu2+ ions
+                    dynamicObjects.electrons.forEach((el) => {
+                        el.mesh.visible = showElectrons && reactionProgress > 0.05 && reactionProgress < 0.92;
+                        const t = (clockTime * 0.8 + el.phase) % 1;
+                        el.mesh.position.x = -0.35 + t * (el.targetIon.position.x + 0.35);
+                        el.mesh.position.y = el.targetIon.position.y + Math.sin(t * Math.PI) * 0.25;
+                    });
+                } else if (current3DMode === 'mgo' && dynamicObjects.mgoAtoms) {
+                    const { mg1, mg2, o1, o2 } = dynamicObjects.mgoAtoms;
+                    // Reactant positions -> Product MgO ionic crystal positions
+                    mg1.position.set(-2.0 + reactionProgress * 1.45, 0.75 - reactionProgress * 0.2, 0);
+                    mg2.position.set(-2.0 + reactionProgress * 2.55, -0.75 + reactionProgress * 0.2, 0);
+                    o1.position.set(1.8 - reactionProgress * 1.25, 0.42 + reactionProgress * 0.13, 0);
+                    o2.position.set(2.4 - reactionProgress * 2.95, -0.42 - reactionProgress * 0.13, 0);
+
+                    // Shrink Mg slightly (becomes Mg2+) and expand O slightly (becomes O2-)
+                    mg1.scale.setScalar(1 - reactionProgress * 0.22);
+                    mg2.scale.setScalar(1 - reactionProgress * 0.22);
+                    o1.scale.setScalar(1 + reactionProgress * 0.25);
+                    o2.scale.setScalar(1 + reactionProgress * 0.25);
+
+                    dynamicObjects.electrons.forEach((el) => {
+                        el.mesh.visible = showElectrons;
+                        const src = el.idx < 2 ? mg1.position : mg2.position;
+                        const dst = el.idx < 2 ? o1.position : o2.position;
+                        const offset = (el.idx % 2 === 0 ? 0.18 : -0.18);
+                        el.mesh.position.lerpVectors(src, dst, reactionProgress);
+                        el.mesh.position.y += offset + Math.sin(clockTime * 2 + el.idx) * 0.08;
+                    });
+                } else if (current3DMode === 'feco' && dynamicObjects.feco) {
+                    const { fe1, fe2, oxygens, carbons, coOxygens } = dynamicObjects.feco;
+                    fe1.position.set(-1.9 - reactionProgress * 0.3, 0.45, 0);
+                    fe2.position.set(-1.9 - reactionProgress * 0.3, -0.45, 0);
+
+                    oxygens.forEach((oAtom, i) => {
+                        const yPos = (i - 1) * 1.1;
+                        // Start attached to Fe2O3 (-1.3), transfer across to C (+1.6) to form CO2!
+                        oAtom.position.set(-1.35 + reactionProgress * 2.55, yPos, 0);
+                        carbons[i].position.set(1.75, yPos, 0);
+                        coOxygens[i].position.set(2.3, yPos, 0);
+                    });
+                }
+
+                renderer3D.render(scene3D, camera3D);
+            }
+            animate();
+        }
+
+        /* ---------------------------------------------------------
+           3. STEP-BY-STEP REDOX EQUATION BALANCER (SECTION 3.5)
+           --------------------------------------------------------- */
+        const balancerEquations = {
+            acidic_mn: {
+                title: "Permanganate + Iron(II) in Acidic Medium (Ion-Electron Method)",
+                steps: [
+                    {
+                        label: "Step 1: Unbalanced",
+                        eq: "MnO₄⁻ + Fe²⁺  →  Mn²⁺ + Fe³⁺",
+                        descMm: "မူလညီမျှခြင်းတွင် Mn သည် +7 မှ +2 သို့ ဓာတ်လျှော့ပြီး Fe သည် +2 မှ +3 သို့ ဓာတ်တိုးသွားသည်ကို စတင်ခွဲခြားပါ။"
+                    },
+                    {
+                        label: "Step 2: Split Half-Rxns",
+                        eq: "Oxidation: Fe²⁺ → Fe³⁺   |   Reduction: MnO₄⁻ → Mn²⁺",
+                        descMm: "Oxidation Half-reaction နှင့် Reduction Half-reaction နှစ်ပိုင်းခွဲရေးပါ။"
+                    },
+                    {
+                        label: "Step 3: Balance O & H (Acidic)",
+                        eq: "Ox: Fe²⁺ → Fe³⁺   |   Red: MnO₄⁻ + 8H⁺ → Mn²⁺ + 4H₂O",
+                        descMm: "Acidic အခြေအနေဖြစ်သဖြင့် ညာဘက်တွင် O ၄ လုံးညီစေရန် 4H₂O ထည့်ပြီး၊ ဘယ်ဘက်တွင် H ၈ လုံးညီစေရန် 8H⁺ ထည့်ပါ။"
+                    },
+                    {
+                        label: "Step 4: Balance Charges (e⁻)",
+                        eq: "Ox: Fe²⁺ → Fe³⁺ + e⁻   |   Red: MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O",
+                        descMm: "လျှပ်စစ်ဓာတ်အား (Charge) ညီစေရန် Oxidation ဘက်တွင် 1e⁻ နှင့် Reduction ဘက်တွင် 5e⁻ ပေါင်းထည့်ပါ။"
+                    },
+                    {
+                        label: "Step 5: Equalize Electrons",
+                        eq: "5 × (Fe²⁺ → Fe³⁺ + e⁻)   ⇒   5Fe²⁺ → 5Fe³⁺ + 5e⁻",
+                        descMm: "ပေးသော e⁻ နှင့် ယူသော e⁻ အရေအတွက် တူညီစေရန် Oxidation Half ကို ၅ ဖြင့် မြှောက်ပါ။"
+                    },
+                    {
+                        label: "Step 6: Final Balanced",
+                        eq: "MnO₄⁻ + 5Fe²⁺ + 8H⁺  →  Mn²⁺ + 5Fe³⁺ + 4H₂O",
+                        descMm: "✅ နှစ်ပိုင်းပြန်ပေါင်းပြီး 5e⁻ ချေဖျက်လိုက်သောအခါ အက်တမ်နှင့် Charge (+17 = +17) နှစ်ဖက်လုံး တိကျစွာ ညီမျှသွားပါပြီ။"
+                    }
+                ]
+            },
+            acidic_cr: {
+                title: "Dichromate + Oxalate Ion in Acidic Medium (Ion-Electron Method)",
+                steps: [
+                    {
+                        label: "Step 1: Unbalanced",
+                        eq: "Cr₂O₇²⁻ + C₂O₄²⁻  →  Cr³⁺ + CO₂",
+                        descMm: "Cr သည် +6 မှ +3 သို့ ဓာတ်လျှော့ပြီး C သည် +3 မှ +4 သို့ ဓာတ်တိုးသွားပါသည်။"
+                    },
+                    {
+                        label: "Step 2: Balance Main Atoms",
+                        eq: "Ox: C₂O₄²⁻ → 2CO₂   |   Red: Cr₂O₇²⁻ → 2Cr³⁺",
+                        descMm: "O နှင့် H မှလွဲ၍ Cr ၂ လုံးနှင့် C ၂ လုံးစီ ညီစေရန် ရှေ့ကိန်း ၂ ထည့်ပါ။"
+                    },
+                    {
+                        label: "Step 3: Balance O & H (Acidic)",
+                        eq: "Ox: C₂O₄²⁻ → 2CO₂   |   Red: Cr₂O₇²⁻ + 14H⁺ → 2Cr³⁺ + 7H₂O",
+                        descMm: "Reduction ဘက်တွင် O ၇ လုံးအတွက် 7H₂O နှင့် H ၁၄ လုံးအတွက် 14H⁺ ထည့်ပါ။"
+                    },
+                    {
+                        label: "Step 4: Balance Charges (e⁻)",
+                        eq: "Ox: C₂O₄²⁻ → 2CO₂ + 2e⁻   |   Red: Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O",
+                        descMm: "Oxidation ဘက်တွင် 2e⁻ ထွက်ပြီး Reduction ဘက်တွင် 6e⁻ လိုအပ်ပါသည်။"
+                    },
+                    {
+                        label: "Step 5: Equalize Electrons (×3)",
+                        eq: "3 × (C₂O₄²⁻ → 2CO₂ + 2e⁻)   ⇒   3C₂O₄²⁻ → 6CO₂ + 6e⁻",
+                        descMm: "အီလက်ထရွန် 6e⁻ စီ တူညီစေရန် Oxidation Half ကို ၃ ဖြင့် မြှောက်ပါ။"
+                    },
+                    {
+                        label: "Step 6: Final Balanced",
+                        eq: "Cr₂O₇²⁻ + 3C₂O₄²⁻ + 14H⁺  →  2Cr³⁺ + 6CO₂ + 7H₂O",
+                        descMm: "✅ အက်တမ်အားလုံးနှင့် စုစုပေါင်း Charge (+6 = +6) တိကျစွာ ညီမျှသွားပါပြီ။"
+                    }
+                ]
+            },
+            basic_mn: {
+                title: "Permanganate + Iodide in Basic (Alkaline) Medium",
+                steps: [
+                    {
+                        label: "Step 1: Unbalanced",
+                        eq: "MnO₄⁻ + I⁻  →  MnO₂ + I₂",
+                        descMm: "Alkaline (Basic) ပျော်ရည်တွင် MnO₄⁻ (+7) သည် MnO₂ (+4) သို့ ဓာတ်လျှော့ပြီး I⁻ (-1) သည် I₂ (0) သို့ ဓာတ်တိုးသည်။"
+                    },
+                    {
+                        label: "Step 2: Balance O & H as Acidic First",
+                        eq: "Ox: 2I⁻ → I₂ + 2e⁻   |   Red: MnO₄⁻ + 4H⁺ + 3e⁻ → MnO₂ + 2H₂O",
+                        descMm: "ဦးစွာ Acidic နည်းအတိုင်း H₂O, H⁺ နှင့် e⁻ များကို ညှိလိုက်ပါ။"
+                    },
+                    {
+                        label: "Step 3: Neutralize H⁺ with OH⁻ (Basic Step!)",
+                        eq: "Red: MnO₄⁻ + 4H⁺ + 4OH⁻ + 3e⁻ → MnO₂ + 2H₂O + 4OH⁻",
+                        descMm: "Basic Medium ဖြစ်သဖြင့် 4H⁺ ကို ချေဖျက်ရန် ညီမျှခြင်းနှစ်ဖက်လုံးသို့ 4OH⁻ ပေါင်းထည့်ပါ (4H⁺ + 4OH⁻ = 4H₂O)။"
+                    },
+                    {
+                        label: "Step 4: Simplify Water Molecules",
+                        eq: "Red: MnO₄⁻ + 2H₂O + 3e⁻ → MnO₂ + 4OH⁻",
+                        descMm: "ဘယ်ဘက်ရှိ 4H₂O နှင့် ညာဘက်ရှိ 2H₂O ကို ချေလိုက်လျှင် ဘယ်ဘက်တွင် 2H₂O ကျန်ပါမည်။"
+                    },
+                    {
+                        label: "Step 5: Equalize Electrons (×3 & ×2)",
+                        eq: "3(2I⁻ → I₂ + 2e⁻)   +   2(MnO₄⁻ + 2H₂O + 3e⁻ → MnO₂ + 4OH⁻)",
+                        descMm: "အီလက်ထရွန် 6e⁻ စီ ညီစေရန် Oxidation ကို ၃ ဖြင့်မြှောက်ပြီး Reduction ကို ၂ ဖြင့် မြှောက်ပါ။"
+                    },
+                    {
+                        label: "Step 6: Final Balanced (Basic)",
+                        eq: "2MnO₄⁻ + 6I⁻ + 4H₂O  →  2MnO₂ + 3I₂ + 8OH⁻",
+                        descMm: "✅ Basic Medium အတွက် အက်တမ်နှင့် Charge (-8 = -8) အပြည့်အဝ ညီမျှသွားပါပြီ။"
+                    }
+                ]
+            },
+            mol_cu: {
+                title: "Copper + Nitric Acid (Oxidation Number Method)",
+                steps: [
+                    {
+                        label: "Step 1: Skeleton Equation",
+                        eq: "Cu + HNO₃  →  Cu(NO₃)₂ + NO + H₂O",
+                        descMm: "မူလ ဓာတ်ပြုညီမျှခြင်းကို ရေးချပါ။"
+                    },
+                    {
+                        label: "Step 2: Assign Oxidation Numbers",
+                        eq: "Cu(0) + H(+1)N(+5)O₃(-2)  →  Cu(+2)(NO₃)₂ + N(+2)O + H₂O",
+                        descMm: "Cu သည် 0 မှ +2 သို့ ပြောင်းလဲပြီး NO ဖြစ်သွားသော N သည် +5 မှ +2 သို့ ပြောင်းလဲသွားသည်ကို တွေ့ရမည်။"
+                    },
+                    {
+                        label: "Step 3: Find O.N. Change",
+                        eq: "Cu: 0 → +2 (Increase = +2)   |   N: +5 → +2 (Decrease = -3)",
+                        descMm: "Cu တစ်လုံးလျှင် +2 တိုးပြီး N တစ်လုံးလျှင် -3 လျော့ကျသွားပါသည်။"
+                    },
+                    {
+                        label: "Step 4: Cross-Multiply (×3 & ×2)",
+                        eq: "3Cu + 2HNO₃ (red.)  →  3Cu(NO₃)₂ + 2NO",
+                        descMm: "တိုးနှုန်းနှင့် လျော့နှုန်း (+6 နှင့် -6) ညီစေရန် Cu ကို ၃ ဖြင့်မြှောက်ပြီး NO ကို ၂ ဖြင့် မြှောက်ပါ။"
+                    },
+                    {
+                        label: "Step 5: Count Total Nitrogen Atoms",
+                        eq: "3Cu + 8HNO₃  →  3Cu(NO₃)₂ + 2NO + H₂O",
+                        descMm: "ညာဘက်တွင် 3Cu(NO₃)₂ ၌ N ၆ လုံးနှင့် 2NO ၌ N ၂ လုံး (စုစုပေါင်း N ၈ လုံး) ရှိသဖြင့် ဘယ်ဘက်တွင် 8HNO₃ ဖြစ်ရမည်။"
+                    },
+                    {
+                        label: "Step 6: Balance H and O with H₂O",
+                        eq: "3Cu + 8HNO₃  →  3Cu(NO₃)₂ + 2NO + 4H₂O",
+                        descMm: "✅ ဘယ်ဘက်ရှိ H ၈ လုံးညီစေရန် ညာဘက်တွင် 4H₂O ထည့်လိုက်ပါက O ၂၄ လုံးစီ ညီမျှသွားပါပြီ။"
+                    }
+                ]
+            }
+        };
+
+        let currentBalancerKey = 'acidic_mn';
+        let currentStepIdx = 0;
+
+        const balancerSelect = document.getElementById('balancer-select');
+        const balancerStepsNav = document.getElementById('balancer-steps-nav');
+        const balancerStepCard = document.getElementById('balancer-step-card');
+        const balancerStepCounter = document.getElementById('balancer-step-counter');
+        const btnStepPrev = document.getElementById('btn-step-prev');
+        const btnStepNext = document.getElementById('btn-step-next');
+
+        function renderBalancer() {
+            const data = balancerEquations[currentBalancerKey];
+            const steps = data.steps;
+            const step = steps[currentStepIdx];
+
+            balancerStepsNav.innerHTML = steps.map((s, idx) => `
+                <button onclick="goToBalancerStep(${idx})" class="px-3 py-1.5 rounded-xl text-xs font-mono transition ${
+                    idx === currentStepIdx 
+                    ? 'bg-gradient-to-r from-violet-600 to-pink-600 text-white font-bold shadow' 
+                    : (idx < currentStepIdx ? 'bg-violet-900/60 text-sky-300 border border-violet-700' : 'bg-royal-950 text-violet-300/60 border border-violet-900')
+                }">
+                    ${idx + 1}. ${s.label.split(': ')[1] || s.label}
+                </button>
+            `).join('');
+
+            balancerStepCard.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs font-mono font-bold uppercase text-pink-400">${step.label}</span>
+                    <span class="text-xs text-violet-300/80">${data.title}</span>
+                </div>
+                <div class="p-4 rounded-xl bg-royal-900 border border-violet-700/80 font-mono text-sm sm:text-base font-bold text-sky-300 text-center overflow-x-auto">
+                    ${step.eq}
+                </div>
+                <p class="text-xs sm:text-sm text-violet-100 myanmar-text">
+                    ${step.descMm}
+                </p>
+            `;
+
+            balancerStepCounter.textContent = `Step ${currentStepIdx + 1} of ${steps.length}`;
+            btnStepPrev.disabled = currentStepIdx === 0;
+            btnStepNext.disabled = currentStepIdx === steps.length - 1;
+        }
+
+        window.goToBalancerStep = function(idx) {
+            currentStepIdx = idx;
+            renderBalancer();
+        };
+
+        window.changeBalancerStep = function(delta) {
+            const max = balancerEquations[currentBalancerKey].steps.length - 1;
+            currentStepIdx = Math.max(0, Math.min(max, currentStepIdx + delta));
+            renderBalancer();
+        };
+
+        balancerSelect.addEventListener('change', (e) => {
+            currentBalancerKey = e.target.value;
+            currentStepIdx = 0;
+            renderBalancer();
+        });
+
+        renderBalancer();
+
+        /* ---------------------------------------------------------
+           4. INTERACTIVE CONCEPT CHECK QUIZ (3 MCQs)
+           --------------------------------------------------------- */
+        const quizData = [
+            {
+                q: "1. Potassium Dichromate (K₂Cr₂O₇) ဒြပ်ပေါင်းတွင် Chromium (Cr) ၏ ဓာတ်တိုးကိန်း (Oxidation Number) မှာ မည်မျှနည်း။",
+                options: [
+                    "+3",
+                    "+6",
+                    "+7"
+                ],
+                correct: 1,
+                explanation: "2(+1) + 2(x) + 7(-2) = 0 ⇒ 2 + 2x - 14 = 0 ⇒ 2x = +12 ⇒ x = +6 ဖြစ်ပါသည်။"
+            },
+            {
+                q: "2. Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s) ဓာတ်ပြုမှုတွင် မည်သည့်အရာသည် Oxidising Agent (ဓာတ်တိုးပစ္စည်း) ဖြစ်သနည်း။",
+                options: [
+                    "Zn(s) — အီလက်ထရွန် စွန့်လွှတ်သောကြောင့်",
+                    "Cu²⁺(aq) — အီလက်ထရွန် လက်ခံရယူပြီး ဓာတ်လျှော့သွားသောကြောင့်",
+                    "Zn²⁺(aq) — ထွက်ကုန်ပစ္စည်း ဖြစ်သောကြောင့်"
+                ],
+                correct: 1,
+                explanation: "Oxidising Agent သည် အီလက်ထရွန်ကို လက်ခံရယူပြီး မိမိကိုယ်တိုင် ဓာတ်လျှော့သွားသော (Reduced) ပစ္စည်းဖြစ်သဖြင့် Cu²⁺(aq) ဖြစ်ပါသည်။"
+            },
+            {
+                q: "3. Cl₂ + 2NaOH → NaCl + NaClO + H₂O ကဲ့သို့ ဒြပ်စင်တစ်မျိုးတည်းက တစ်ပြိုင်နက် ဓာတ်တိုးခြင်းရော ဓာတ်လျှော့ခြင်းပါ ဖြစ်ပေါ်သော ဓာတ်ပြုမှုကို မည်သို့ခေါ်သနည်း။",
+                options: [
+                    "Neutralisation Reaction (ဓာတ်ပြယ်ခြင်း)",
+                    "Disproportionation Reaction",
+                    "Precipitation Reaction (အနည်ကျခြင်း)"
+                ],
+                correct: 1,
+                explanation: "Cl₂ (0) သည် NaCl (-1) အဖြစ် ဓာတ်လျှော့သွားသလို NaClO (+1) အဖြစ်လည်း တစ်ပြိုင်နက် ဓာတ်တိုးသွားသဖြင့် Disproportionation Reaction ဟု ခေါ်ပါသည်။"
+            }
+        ];
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = quizData.map((item, qIdx) => `
+                <div class="p-4 sm:p-5 rounded-xl bg-royal-900/90 border border-violet-900 space-y-3">
+                    <div class="text-sm sm:text-base font-semibold text-white myanmar-text">${item.q}</div>
+                    <div class="grid grid-cols-1 gap-2">
+                        ${item.options.map((opt, oIdx) => `
+                            <button onclick="checkQuizAnswer(${qIdx}, ${oIdx}, this)" 
+                                class="quiz-opt-${qIdx} text-left px-4 py-2.5 rounded-xl bg-royal-950 hover:bg-violet-950 border border-violet-800/80 text-xs sm:text-sm text-violet-100 myanmar-text transition">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="quiz-exp-${qIdx}" class="hidden p-3 rounded-xl text-xs sm:text-sm myanmar-text"></div>
+                </div>
+            `).join('');
+        }
+
+        window.checkQuizAnswer = function(qIdx, oIdx, btnEl) {
+            const item = quizData[qIdx];
+            const expEl = document.getElementById(`quiz-exp-${qIdx}`);
+            const allBtns = document.querySelectorAll(`.quiz-opt-${qIdx}`);
+
+            allBtns.forEach((b, idx) => {
+                b.classList.remove('border-emerald-400', 'bg-emerald-500/20', 'border-rose-500', 'bg-rose-500/20');
+                if (idx === item.correct) {
+                    b.classList.add('border-emerald-400', 'bg-emerald-500/20', 'text-emerald-200');
+                }
+            });
+
+            if (oIdx === item.correct) {
+                expEl.className = "p-3 rounded-xl bg-emerald-950/80 border border-emerald-500/50 text-emerald-200 text-xs sm:text-sm myanmar-text";
+                expEl.innerHTML = `✅ <strong>မှန်ကန်ပါသည်!</strong> ${item.explanation}`;
+            } else {
+                btnEl.classList.add('border-rose-500', 'bg-rose-500/20', 'text-rose-200');
+                expEl.className = "p-3 rounded-xl bg-rose-950/80 border border-rose-500/50 text-rose-200 text-xs sm:text-sm myanmar-text";
+                expEl.innerHTML = `❌ <strong>ပြန်လည်စဉ်းစားကြည့်ပါဗျာ။</strong> ${item.explanation}`;
+            }
+            expEl.classList.remove('hidden');
+        };
+
+        window.addEventListener('load', () => {
+            initRedox3D();
+            renderQuiz();
+        });
+    </script>
+</body>
+</html>
