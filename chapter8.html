@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="my" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 8: Organic Chemistry — Grade 11 Chemistry 3D Lab</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Three.js r128 & OrbitControls -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+    <!-- Google Fonts: Plus Jakarta Sans, JetBrains Mono & Noto Sans Myanmar -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Noto+Sans+Myanmar:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Noto Sans Myanmar', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                        myanmar: ['Noto Sans Myanmar', 'sans-serif']
+                    },
+                    colors: {
+                        org: {
+                            800: '#162420',
+                            900: '#101917',
+                            950: '#080d0c'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans Myanmar', sans-serif;
+            background-color: #080d0c;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+        .myanmar-text {
+            font-family: 'Noto Sans Myanmar', 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.88;
+            letter-spacing: 0.01em;
+        }
+        .glass-panel {
+            background: rgba(16, 25, 23, 0.90);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+        }
+        .emerald-box {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(5, 150, 105, 0.05));
+            border-left: 4px solid #10b981;
+        }
+        .magenta-box {
+            background: linear-gradient(135deg, rgba(232, 121, 249, 0.16), rgba(192, 38, 211, 0.05));
+            border-left: 4px solid #e879f9;
+        }
+        .amber-box {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(217, 119, 6, 0.05));
+            border-left: 4px solid #f59e0b;
+        }
+        .teal-box {
+            background: linear-gradient(135deg, rgba(20, 184, 166, 0.16), rgba(13, 148, 136, 0.05));
+            border-left: 4px solid #14b8a6;
+        }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #080d0c; }
+        ::-webkit-scrollbar-thumb { background: #162420; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #10b981; }
+    </style>
+</head>
+<body class="bg-org-950 text-slate-200 min-h-screen flex flex-col">
+
+    <!-- =========================================================
+         TOP STICKY NAVIGATION BAR
+         ========================================================= -->
+    <nav class="sticky top-0 z-50 bg-org-950/92 backdrop-blur-md border-b border-emerald-500/25">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 gap-2">
+                <!-- Left: All Chapters & Chapter 7 -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <a href="index.html" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-org-900 hover:bg-emerald-950/70 border border-emerald-500/35 text-xs sm:text-sm font-semibold text-emerald-300 transition">
+                        <span>← All Chapters <span class="hidden sm:inline text-slate-400">(index.html)</span></span>
+                    </a>
+                    <a href="chapter7.html" class="hidden md:inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-org-900 hover:bg-sky-950/70 border border-sky-500/35 text-xs font-medium text-sky-300 transition">
+                        <span>← Ch 7: Atmosphere</span>
+                    </a>
+                </div>
+
+                <!-- Center: Chapter 8 Title Badge -->
+                <div class="hidden lg:flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-org-900 border border-emerald-500/30 text-xs font-mono text-emerald-300">
+                    <span class="w-2 h-2 rounded-full bg-fuchsia-400 animate-pulse"></span>
+                    <span>Chapter 8 • Organic Chemistry: Hydrocarbons &amp; Alcohols (အော်ဂဲနစ် ဓာတုဗေဒ)</span>
+                </div>
+
+                <!-- Right: Course Complete Portal Link -->
+                <a href="index.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-500 via-teal-500 to-amber-500 hover:brightness-110 text-xs sm:text-sm font-extrabold text-slate-950 shadow-md shadow-emerald-500/25 transition shrink-0">
+                    <span>🎓 Course Complete • Portal →</span>
+                </a>
+            </div>
+
+            <!-- Mobile Section Jump Strip -->
+            <div class="flex lg:hidden overflow-x-auto py-2 space-x-2 border-t border-slate-800 text-xs">
+                <a href="#sec-8-1" class="px-3 py-1.5 rounded-lg bg-org-900 text-emerald-300 whitespace-nowrap border border-slate-800">8.1 Homologous &amp; IUPAC</a>
+                <a href="#sec-8-2" class="px-3 py-1.5 rounded-lg bg-org-900 text-amber-300 whitespace-nowrap border border-slate-800">8.2 Alkanes</a>
+                <a href="#sec-8-3" class="px-3 py-1.5 rounded-lg bg-org-900 text-fuchsia-300 whitespace-nowrap border border-slate-800">8.3 Alkenes (3D Lab)</a>
+                <a href="#sec-8-4" class="px-3 py-1.5 rounded-lg bg-org-900 text-sky-300 whitespace-nowrap border border-slate-800">8.4 Alkynes</a>
+                <a href="#sec-8-5" class="px-3 py-1.5 rounded-lg bg-org-900 text-teal-300 whitespace-nowrap border border-slate-800">8.5 Alcohols (3D Lab)</a>
+                <a href="#sec-quiz" class="px-3 py-1.5 rounded-lg bg-org-900 text-purple-300 whitespace-nowrap border border-slate-800">Quiz</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- =========================================================
+         HERO HEADER BANNER
+         ========================================================= -->
+    <header class="relative overflow-hidden border-b border-emerald-500/20 bg-gradient-to-b from-org-900 via-org-950 to-org-950 py-10 sm:py-14">
+        <div class="absolute -top-24 right-10 w-80 h-80 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 left-10 w-80 h-80 bg-fuchsia-500/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute top-12 left-1/2 w-72 h-72 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-wrap items-center gap-2.5 mb-4">
+                <span class="px-3 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-mono text-xs font-bold uppercase tracking-wider">
+                    CHAPTER 08 / 08 • FINAL CHAPTER • GRADE 11 CHEMISTRY
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-fuchsia-500/15 border border-fuchsia-400/35 text-fuchsia-300 text-xs font-medium">
+                    🧬 Emerald-Jade, Electric Magenta-Violet &amp; Amber-Gold 3D Lab
+                </span>
+                <span class="text-xs text-slate-400">Myanmar New Curriculum</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+                Chapter 8: Organic Chemistry — Hydrocarbons and Alcohols
+            </h1>
+            <h2 class="text-xl sm:text-2xl font-bold text-amber-400 mt-2 myanmar-text">
+                အော်ဂဲနစ် ဓာတုဗေဒ — ဟိုက်ဒရိုကာဗွန်များနှင့် အယ်လ်ကိုဟောများ
+            </h2>
+
+            <p class="mt-4 text-slate-300 text-sm sm:text-base myanmar-text max-w-4xl">
+                ကာဗွန်အက်တမ်၏ <strong>Catenation</strong> နှင့် <strong>Tetravalency</strong> ဂုဏ်သတ္တိများ၊ Homologous Series နှင့် IUPAC အမည်ပေးစနစ်၊ Structural Isomerism၊ ပြည့်ဝဟိုက်ဒရိုကာဗွန် <strong>Alkanes (CₙH₂ₙ₊₂)</strong>၊ မပြည့်ဝဟိုက်ဒရိုကာဗွန် <strong>Alkenes (CₙH₂ₙ)</strong> နှင့် <strong>Alkynes (CₙH₂ₙ₋₂)</strong> တို့၏ 3D မော်လီကျူးပုံသဏ္ဌာန်နှင့် ဓာတ်ပြုမှုများ၊ ထို့အပြင် <strong>Alcohols (CₙH₂ₙ₊₁OH)</strong> ၏ ဖော်စပ်ပုံ (Fermentation &amp; Hydration)၊ Oxidation နှင့် Esterification တို့ကို 3D မော်ဒယ်များဖြင့် အပြည့်အစုံ လေ့လာကြပါမည်။
+            </p>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         MAIN CONTENT: STICKY LEFT SIDEBAR + RIGHT CONTENT STREAM
+         ========================================================= -->
+    <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-grow">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+            <!-- LEFT STICKY SIDEBAR (Desktop) -->
+            <aside class="hidden lg:block lg:col-span-3 sticky top-20 space-y-5">
+                <!-- Table of Contents -->
+                <div class="glass-panel rounded-2xl p-4 space-y-2">
+                    <div class="text-xs font-mono font-bold uppercase tracking-wider text-emerald-400 px-2 pb-1.5 border-b border-slate-800">
+                        Chapter 8 Contents
+                    </div>
+                    <nav id="toc-nav" class="flex flex-col space-y-1 text-xs">
+                        <a href="#sec-8-1" data-target="sec-8-1" class="toc-link px-3 py-2 rounded-xl text-slate-300 hover:bg-emerald-500/15 hover:text-emerald-300 transition">
+                            8.1 Families, IUPAC &amp; Isomers
+                        </a>
+                        <a href="#sec-8-2" data-target="sec-8-2" class="toc-link px-3 py-2 rounded-xl text-slate-300 hover:bg-amber-500/15 hover:text-amber-300 transition">
+                            8.2 The Alkanes (Saturated)
+                        </a>
+                        <a href="#sec-8-3" data-target="sec-8-3" class="toc-link px-3 py-2 rounded-xl text-slate-300 hover:bg-fuchsia-500/15 hover:text-fuchsia-300 transition">
+                            8.3 The Alkenes &amp; 3D Geometry Lab
+                        </a>
+                        <a href="#sec-8-4" data-target="sec-8-4" class="toc-link px-3 py-2 rounded-xl text-slate-300 hover:bg-sky-500/15 hover:text-sky-300 transition">
+                            8.4 The Alkynes (Triple Bond)
+                        </a>
+                        <a href="#sec-8-5" data-target="sec-8-5" class="toc-link px-3 py-2 rounded-xl text-slate-300 hover:bg-teal-500/15 hover:text-teal-300 transition">
+                            8.5 The Alcohols &amp; 3D Reactions Lab
+                        </a>
+                        <a href="#sec-quiz" data-target="sec-quiz" class="toc-link px-3 py-2 rounded-xl text-slate-300 hover:bg-purple-500/15 hover:text-purple-300 transition">
+                            ✓ Concept Check Quiz
+                        </a>
+                    </nav>
+                </div>
+
+                <!-- Quick-Reference Homologous Series Card -->
+                <div class="glass-panel rounded-2xl p-4 border border-emerald-500/30 space-y-3">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                        <span class="text-xs font-mono font-bold uppercase text-amber-400">🧬 Homologous Series</span>
+                        <span class="text-[10px] font-mono text-emerald-300">Ch 08</span>
+                    </div>
+
+                    <div class="space-y-2 font-mono text-[11px]">
+                        <div class="p-2.5 rounded-xl bg-org-950 border border-amber-500/35">
+                            <div class="flex justify-between font-bold text-amber-300">
+                                <span>1. ALKANES (-ane)</span>
+                                <span>CₙH₂ₙ₊₂</span>
+                            </div>
+                            <div class="text-slate-300 mt-0.5">C–C single σ • 109.5° Tetrahedral</div>
+                            <div class="text-[10px] text-slate-400">Br₂(aq): Stays orange-brown</div>
+                        </div>
+
+                        <div class="p-2.5 rounded-xl bg-org-950 border border-fuchsia-500/35">
+                            <div class="flex justify-between font-bold text-fuchsia-300">
+                                <span>2. ALKENES (-ene)</span>
+                                <span>CₙH₂ₙ</span>
+                            </div>
+                            <div class="text-slate-300 mt-0.5">C=C double (σ+π) • 120° Planar</div>
+                            <div class="text-[10px] text-emerald-300">Br₂(aq): Decolorises immediately!</div>
+                        </div>
+
+                        <div class="p-2.5 rounded-xl bg-org-950 border border-sky-500/35">
+                            <div class="flex justify-between font-bold text-sky-300">
+                                <span>3. ALKYNES (-yne)</span>
+                                <span>CₙH₂ₙ₋₂</span>
+                            </div>
+                            <div class="text-slate-300 mt-0.5">C≡C triple (σ+2π) • 180° Linear</div>
+                            <div class="text-[10px] text-emerald-300">Br₂(aq): Decolorises (2 mol Br₂)</div>
+                        </div>
+
+                        <div class="p-2.5 rounded-xl bg-org-950 border border-emerald-500/35">
+                            <div class="flex justify-between font-bold text-emerald-300">
+                                <span>4. ALCOHOLS (-ol)</span>
+                                <span>CₙH₂ₙ₊₁OH</span>
+                            </div>
+                            <div class="text-slate-300 mt-0.5">–OH Hydroxyl • H-bonding</div>
+                            <div class="text-[10px] text-amber-300">K₂Cr₂O₇/H⁺: Orange → Green</div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- RIGHT MAIN CONTENT COLUMN -->
+            <main class="lg:col-span-9 space-y-16">
+
+                <!-- =========================================================
+                     SECTION 8.1: FAMILIES OF ORGANIC COMPOUNDS, IUPAC & ISOMERS
+                     ========================================================= -->
+                <section id="sec-8-1" class="scroll-mt-24 space-y-6">
+                    <div class="flex items-center gap-3 border-b border-slate-800 pb-3">
+                        <span class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-mono font-bold flex items-center justify-center">8.1</span>
+                        <div>
+                            <h2 class="text-2xl font-bold text-white">Families of Organic Compounds, IUPAC Naming &amp; Isomerism</h2>
+                            <p class="text-sm text-emerald-300 myanmar-text">အော်ဂဲနစ်ဒြပ်ပေါင်းမိသားစုများ၊ Homologous Series၊ IUPAC အမည်ပေးစနစ်နှင့် Structural Isomerism</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel rounded-2xl p-6 space-y-6">
+                        <!-- Carbon's Special Bonding & Homologous Series -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm myanmar-text">
+                            <div class="emerald-box p-4 rounded-xl space-y-1.5">
+                                <span class="font-mono text-xs font-bold text-emerald-400">WHY MILLIONS OF ORGANIC COMPOUNDS?</span>
+                                <h3 class="text-base font-bold text-white">Catenation &amp; Tetravalency of Carbon</h3>
+                                <p class="text-slate-200">
+                                    • <strong>Tetravalency (Valency = 4):</strong> ကာဗွန်အက်တမ် (Z = 6, 2.4) သည် ခိုင်မာသော Covalent bond <strong>၄ ချောင်း</strong> ဖွဲ့စည်းနိုင်သည်။<br>
+                                    • <strong>Catenation:</strong> ကာဗွန်အက်တမ်အချင်းချင်း ဆက်သွယ်၍ ရှည်လျားသော ကွင်းဆက်ဖြောင့် (Straight chains)၊ အကိုင်းအခက် (Branched chains) နှင့် အဝိုင်းကွင်း (Rings) များ တည်ဆောက်နိုင်စွမ်းရှိသည်။
+                                </p>
+                            </div>
+
+                            <div class="magenta-box p-4 rounded-xl space-y-1.5">
+                                <span class="font-mono text-xs font-bold text-fuchsia-400">HOMOLOGOUS SERIES (မျိုးတူစုတန်း)</span>
+                                <h3 class="text-base font-bold text-white">အဓိက ဝိသေသလက္ခဏာ ၅ ချက်</h3>
+                                <p class="text-slate-200">
+                                    1. တူညီသော <strong>General Formula</strong> ရှိခြင်း (ဥပမာ- CₙH₂ₙ₊₂)။<br>
+                                    2. တူညီသော <strong>Functional Group</strong> (ဓာတ်ပြုအုပ်စု) ပါဝင်ခြင်း။<br>
+                                    3. တစ်ခုနှင့်တစ်ခုကြား <strong>–CH₂–</strong> (Methylene group, Mr = 14) ကွာခြားခြင်း။<br>
+                                    4. <strong>Chemical properties</strong> တူညီပြီး၊ <strong>Physical properties</strong> (Boiling point, Density) သည် C အရေအတွက်များလာသည်နှင့်အမျှ အစဉ်လိုက် မြင့်တက်လာခြင်း။
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- IUPAC Prefix Table (n = 1 to 6) -->
+                        <div class="space-y-2">
+                            <h3 class="text-sm sm:text-base font-bold text-white">IUPAC Root Prefixes (Carbon Chain Length n = 1 to 6)</h3>
+                            <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 font-mono text-xs text-center">
+                                <div class="p-2.5 rounded-xl bg-org-950 border border-slate-800"><div class="text-emerald-400 font-bold">C₁</div><div class="text-white font-bold mt-0.5">Meth-</div></div>
+                                <div class="p-2.5 rounded-xl bg-org-950 border border-slate-800"><div class="text-emerald-400 font-bold">C₂</div><div class="text-white font-bold mt-0.5">Eth-</div></div>
+                                <div class="p-2.5 rounded-xl bg-org-950 border border-slate-800"><div class="text-emerald-400 font-bold">C₃</div><div class="text-white font-bold mt-0.5">Prop-</div></div>
+                                <div class="p-2.5 rounded-xl bg-org-950 border border-slate-800"><div class="text-emerald-400 font-bold">C₄</div><div class="text-white font-bold mt-0.5">But-</div></div>
+                                <div class="p-2.5 rounded-xl bg-org-950 border border-slate-800"><div class="text-emerald-400 font-bold">C₅</div><div class="text-white font-bold mt-0.5">Pent-</div></div>
+                                <div class="p-2.5 rounded-xl bg-org-950 border border-slate-800"><div class="text-emerald-400 font-bold">C₆</div><div class="text-white font-bold mt-0.5">Hex-</div></div>
+                            </div>
+                        </div>
+
+                        <!-- INTERACTIVE HOMOLOGOUS SERIES & IUPAC BUILDER -->
+                        <div class="p-5 rounded-2xl bg-org-950 border border-emerald-500/40 space-y-4">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
+                                <div>
+                                    <span class="text-xs font-mono font-bold uppercase text-emerald-400">Interactive Organic Builder • Section 8.1</span>
+                                    <h3 class="text-base sm:text-lg font-bold text-white">Homologous Series &amp; IUPAC Formula Generator</h3>
+                                </div>
+                                <span class="text-xs font-mono text-amber-300">Select Family + Carbon Atoms (n)</span>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <!-- Family Selector -->
+                                <div class="space-y-2">
+                                    <label class="text-xs font-mono text-slate-400">1. SELECT HOMOLOGOUS SERIES:</label>
+                                    <div class="grid grid-cols-2 gap-2 font-mono text-xs">
+                                        <button onclick="setHomologousFamily('alkane')" id="fam-btn-alkane" class="p-2.5 rounded-xl font-bold bg-amber-500/20 border-2 border-amber-400 text-amber-200 transition">Alkane (CₙH₂ₙ₊₂)</button>
+                                        <button onclick="setHomologousFamily('alkene')" id="fam-btn-alkene" class="p-2.5 rounded-xl bg-org-900 border border-slate-700 text-slate-300 transition">Alkene (CₙH₂ₙ)</button>
+                                        <button onclick="setHomologousFamily('alkyne')" id="fam-btn-alkyne" class="p-2.5 rounded-xl bg-org-900 border border-slate-700 text-slate-300 transition">Alkyne (CₙH₂ₙ₋₂)</button>
+                                        <button onclick="setHomologousFamily('alcohol')" id="fam-btn-alcohol" class="p-2.5 rounded-xl bg-org-900 border border-slate-700 text-slate-300 transition">Alcohol (CₙH₂ₙ₊₁OH)</button>
+                                    </div>
+                                </div>
+
+                                <!-- Carbon Number Selector -->
+                                <div class="space-y-2">
+                                    <label class="text-xs font-mono text-slate-400">2. SELECT NUMBER OF CARBONS (n = 1 to 6):</label>
+                                    <div class="grid grid-cols-6 gap-1.5 font-mono text-xs">
+                                        <button onclick="setCarbonCount(1)" id="cnum-btn-1" class="py-3 rounded-xl font-bold bg-emerald-500/25 border-2 border-emerald-400 text-emerald-200">n=1</button>
+                                        <button onclick="setCarbonCount(2)" id="cnum-btn-2" class="py-3 rounded-xl bg-org-900 border border-slate-700 text-slate-300">n=2</button>
+                                        <button onclick="setCarbonCount(3)" id="cnum-btn-3" class="py-3 rounded-xl bg-org-900 border border-slate-700 text-slate-300">n=3</button>
+                                        <button onclick="setCarbonCount(4)" id="cnum-btn-4" class="py-3 rounded-xl bg-org-900 border border-slate-700 text-slate-300">n=4</button>
+                                        <button onclick="setCarbonCount(5)" id="cnum-btn-5" class="py-3 rounded-xl bg-org-900 border border-slate-700 text-slate-300">n=5</button>
+                                        <button onclick="setCarbonCount(6)" id="cnum-btn-6" class="py-3 rounded-xl bg-org-900 border border-slate-700 text-slate-300">n=6</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Live Output Card -->
+                            <div id="homologous-output-card" class="p-4 rounded-xl bg-org-900 border border-slate-800 space-y-2.5">
+                                <!-- Filled by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Structural Isomerism Note -->
+                        <div class="amber-box p-4 rounded-xl text-xs sm:text-sm myanmar-text space-y-1.5">
+                            <span class="font-mono text-xs font-bold text-amber-400">STRUCTURAL ISOMERISM (ဖွဲ့စည်းပုံ အိုင်ဆိုမာဖြစ်ခြင်း)</span>
+                            <p class="text-slate-200">
+                                တူညီသော <strong>Molecular Formula</strong> ရှိသော်လည်း <strong>Structural Formula (အက်တမ်များ ဆက်သွယ်ပုံ)</strong> မတူညီသော ဒြပ်ပေါင်းများကို Structural Isomers ဟုခေါ်သည်-<br>
+                                • <strong>Chain Isomerism ($\text{C}_4\text{H}_{10}$):</strong> <code class="text-amber-300 font-mono">CH₃–CH₂–CH₂–CH₃</code> (<strong>Butane</strong>, b.p. -0.5°C) နှင့် <code class="text-fuchsia-300 font-mono">CH₃–CH(CH₃)–CH₃</code> (<strong>2-methylpropane</strong>, b.p. -11.7°C)။<br>
+                                • <strong>Position Isomerism ($\text{C}_3\text{H}_7\text{OH}$):</strong> <code class="text-emerald-300 font-mono">CH₃–CH₂–CH₂–OH</code> (<strong>Propan-1-ol</strong>) နှင့် <code class="text-sky-300 font-mono">CH₃–CH(OH)–CH₃</code> (<strong>Propan-2-ol</strong>)။
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =========================================================
+                     SECTION 8.2: THE ALKANES (SATURATED HYDROCARBONS)
+                     ========================================================= -->
+                <section id="sec-8-2" class="scroll-mt-24 space-y-6">
+                    <div class="flex items-center gap-3 border-b border-slate-800 pb-3">
+                        <span class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-300 font-mono font-bold flex items-center justify-center">8.2</span>
+                        <div>
+                            <h2 class="text-2xl font-bold text-white">The Alkanes — Saturated Hydrocarbons (CₙH₂ₙ₊₂)</h2>
+                            <p class="text-sm text-amber-300 myanmar-text">ပြည့်ဝဟိုက်ဒရိုကာဗွန် အယ်လ်ကိန်းများ — မီသိန်းဓာတ်ခွဲခန်းဖော်စပ်ပုံနှင့် ဓာတ်ပြုမှုများ</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel rounded-2xl p-6 space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs sm:text-sm myanmar-text">
+                            <div class="amber-box p-4 rounded-xl space-y-2">
+                                <span class="font-mono text-xs font-bold text-amber-400">LABORATORY PREPARATION OF METHANE (CH₄)</span>
+                                <h3 class="text-base font-bold text-white">Soda-Lime Decarboxylation Reaction</h3>
+                                <p class="text-slate-200">
+                                    ရေမဲ့ ဆိုဒီယမ်အက်စီတိတ် (<strong>Anhydrous Sodium Ethanoate, $\text{CH}_3\text{COONa}$</strong>) နှင့် ဆိုဒါလိုင်း (<strong>Soda-lime: $\text{NaOH} + \text{CaO}$</strong>) အရောကို အပူပေးခြင်းဖြင့် မီသိန်းဓာတ်ငွေ့ကို ဖော်စပ်နိုင်သည် ($\text{CaO}$ သည် $\text{NaOH}$ အစိုဓာတ်စုပ်ယူခြင်းနှင့် ဖန်ပြွန်မတိုက်စားစေရန် ကူညီသည်)-
+                                </p>
+                                <div class="p-2.5 rounded-lg bg-org-950 font-mono text-xs text-amber-300 border border-amber-500/30">
+                                    CH₃COONa(s) + NaOH(s) ──(CaO, Δ)──▶ CH₄(g) + Na₂CO₃(s)
+                                </div>
+                            </div>
+
+                            <div class="emerald-box p-4 rounded-xl space-y-2">
+                                <span class="font-mono text-xs font-bold text-emerald-400">CHEMICAL REACTIONS OF ALKANES</span>
+                                <h3 class="text-base font-bold text-white">Combustion, UV Substitution &amp; Cracking</h3>
+                                <p class="text-slate-200">
+                                    1. <strong>Complete Combustion:</strong> <code class="text-emerald-300 font-mono">CH₄ + 2O₂ → CO₂ + 2H₂O</code> (အပြာရောင်မီးတောက်ဖြင့် အပူအများအပြား ထွက်သည်)။<br>
+                                    2. <strong>UV Free-Radical Substitution:</strong> နေရောင်ခြည် (UV) အောက်တွင် $\text{Cl}_2$ နှင့် အဆင့်ဆင့် အစားထိုးဓာတ်ပြုသည်-<br>
+                                    &nbsp;&nbsp;<code class="text-amber-300 font-mono">CH₄ + Cl₂ ──(UV)──▶ CH₃Cl + HCl</code> (→ $\text{CH}_2\text{Cl}_2 \rightarrow \text{CHCl}_3 \rightarrow \text{CCl}_4$)။<br>
+                                    3. <strong>Thermal Cracking:</strong> ရှည်လျားသော Alkane များကို အပူနှင့် ဓာတ်ကူပစ္စည်း ($\text{Al}_2\text{O}_3/\text{SiO}_2$) ဖြင့် ဖြိုခွဲ၍ Alkene + ပိုတိုသော Alkane ထုတ်လုပ်ခြင်း (ဥပမာ- <code class="text-fuchsia-300 font-mono">C₁₀H₂₂ → C₈H₁₈ + C₂H₄</code>)။
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- CUSTOM SVG DIAGRAM: LABORATORY PREPARATION OF METHANE -->
+                        <div class="p-4 sm:p-5 rounded-2xl bg-org-950 border border-amber-500/35 space-y-2 overflow-x-auto">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                                <h3 class="text-sm sm:text-base font-bold text-white">Laboratory Preparation of Methane (CH₄) via Soda-Lime</h3>
+                                <span class="text-xs font-mono text-amber-400">Collected by Downward Displacement of Water (Insoluble Gas)</span>
+                            </div>
+
+                            <svg viewBox="0 0 780 215" class="w-full min-w-[640px] h-auto">
+                                <!-- Hard Glass Test Tube (Tilted slightly downward to prevent water backflow) -->
+                                <g transform="translate(65, 55) rotate(8)">
+                                    <rect x="0" y="0" width="210" height="36" rx="16" fill="#1e293b" stroke="#94a3b8" stroke-width="2.2"/>
+                                    <!-- Solid Mixture Inside -->
+                                    <path d="M 15 24 Q 70 16 140 24 L 140 33 L 15 33 Z" fill="#f59e0b" opacity="0.75"/>
+                                    <text x="78" y="29" fill="#080d0c" font-family="JetBrains Mono" font-size="9" font-weight="bold" text-anchor="middle">CH₃COONa + Soda-lime</text>
+                                    <!-- Rubber Bung -->
+                                    <rect x="202" y="3" width="16" height="30" rx="3" fill="#e879f9"/>
+                                </g>
+
+                                <!-- Bunsen Burner Flame -->
+                                <path d="M 135 125 Q 145 96 155 125 Q 145 118 135 125 Z" fill="#38bdf8"/>
+                                <rect x="139" y="125" width="12" height="45" fill="#64748b"/>
+                                <rect x="125" y="170" width="40" height="10" rx="3" fill="#475569"/>
+                                <text x="145" y="196" fill="#fcd34d" font-family="JetBrains Mono" font-size="10.5" font-weight="bold" text-anchor="middle">Strong Heat (Δ)</text>
+
+                                <!-- Delivery Tube -->
+                                <path d="M 278 88 L 365 88 L 365 168 L 495 168 L 495 142" fill="none" stroke="#94a3b8" stroke-width="3.5"/>
+
+                                <!-- Water Trough -->
+                                <rect x="415" y="110" width="210" height="75" rx="6" fill="#0284c7" opacity="0.25" stroke="#38bdf8" stroke-width="2"/>
+                                <line x1="415" y1="128" x2="625" y2="128" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="5 3"/>
+
+                                <!-- Inverted Gas Jar -->
+                                <rect x="462" y="35" width="76" height="112" rx="6" fill="#0f172a" stroke="#e2e8f0" stroke-width="2"/>
+                                <!-- Collected Methane Gas at Top -->
+                                <rect x="464" y="37" width="72" height="58" rx="4" fill="#10b981" opacity="0.35"/>
+                                <text x="500" y="65" fill="#6ee7b7" font-family="JetBrains Mono" font-size="11" font-weight="bold" text-anchor="middle">CH₄(g)</text>
+                                <text x="500" y="81" fill="#a7f3d0" font-size="9.5" text-anchor="middle">Methane Gas</text>
+
+                                <!-- Rising Bubbles -->
+                                <circle cx="496" cy="126" r="4" fill="#6ee7b7"/>
+                                <circle cx="504" cy="112" r="4.5" fill="#6ee7b7"/>
+                                <circle cx="498" cy="100" r="3.5" fill="#6ee7b7"/>
+
+                                <!-- Labels -->
+                                <text x="695" y="75" fill="#6ee7b7" font-family="JetBrains Mono" font-size="10.5" font-weight="bold" text-anchor="middle">Insoluble in Water</text>
+                                <text x="695" y="93" fill="#cbd5e1" font-size="10" text-anchor="middle">Lighter than air</text>
+                                <text x="695" y="111" fill="#cbd5e1" font-size="10" text-anchor="middle">Colorless, odorless</text>
+                            </svg>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =========================================================
+                     SECTION 8.3: THE ALKENES & 3D MOLECULAR GEOMETRY LAB #1
+                     ========================================================= -->
+                <section id="sec-8-3" class="scroll-mt-24 space-y-6">
+                    <div class="flex items-center gap-3 border-b border-slate-800 pb-3">
+                        <span class="w-10 h-10 rounded-xl bg-fuchsia-500/20 border border-fuchsia-400/40 text-fuchsia-300 font-mono font-bold flex items-center justify-center">8.3</span>
+                        <div>
+                            <h2 class="text-2xl font-bold text-white">The Alkenes (CₙH₂ₙ) &amp; 3D Molecular Geometry Lab</h2>
+                            <p class="text-sm text-fuchsia-300 myanmar-text">မပြည့်ဝဟိုက်ဒရိုကာဗွန် အယ်လ်ကီးန်များ၊ ထပ်ပေါင်းဓာတ်ပြုခြင်းနှင့် 3D မော်လီကျူးပုံသဏ္ဌာန်</p>
+                        </div>
+                    </div>
+
+                    <!-- THREE.JS 3D MOLECULAR GEOMETRY & HYBRIDIZATION LAB #1 -->
+                    <div class="glass-panel rounded-2xl overflow-hidden border border-fuchsia-500/40 shadow-2xl">
+                        <div class="bg-org-900/95 px-6 py-4 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <span class="text-xs font-mono uppercase tracking-wider text-fuchsia-400 font-bold">Interactive 3D Lab 01 • Section 8.1 – 8.5</span>
+                                <h3 class="text-lg font-bold text-white">3D Organic Molecular Geometry, σ/π Bonds &amp; Isomer Explorer</h3>
+                            </div>
+
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="togglePiLobes()" id="btn-pi-lobes" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-fuchsia-500 to-purple-600 text-white shadow transition">
+                                    🔮 π-Bond Orbitals: ON
+                                </button>
+                                <button onclick="resetMolCamera()" class="px-3 py-2 rounded-xl text-xs font-mono bg-org-950 hover:bg-slate-800 text-emerald-300 border border-emerald-500/40 transition">
+                                    ↺ Reset View
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12">
+                            <!-- Left 3D Viewport -->
+                            <div class="lg:col-span-7 relative bg-org-950 min-h-[420px] sm:min-h-[470px] flex flex-col">
+                                <div id="mol-3d-canvas" class="w-full h-full flex-grow cursor-grab active:cursor-grabbing"></div>
+
+                                <div class="absolute top-3 left-3 right-3 flex flex-wrap gap-2 pointer-events-none text-xs">
+                                    <span class="px-2.5 py-1 rounded-lg bg-org-900/90 border border-slate-600 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-slate-500"></span> Carbon (C)</span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-org-900/90 border border-slate-400 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-white"></span> Hydrogen (H)</span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-org-900/90 border border-rose-400/50 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> Oxygen (O)</span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-org-900/90 border border-fuchsia-400/50 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-fuchsia-400"></span> π-Cloud</span>
+                                </div>
+
+                                <div id="mol-bottom-caption" class="absolute bottom-3 left-3 right-3 px-4 py-2.5 rounded-xl bg-org-900/95 border border-fuchsia-500/45 text-xs text-slate-200 backdrop-blur-sm myanmar-text"></div>
+                            </div>
+
+                            <!-- Right Molecule Selector & Telemetry Panel -->
+                            <div class="lg:col-span-5 p-5 sm:p-6 bg-org-900/70 border-t lg:border-t-0 lg:border-l border-slate-800 flex flex-col justify-between space-y-4">
+                                <div class="space-y-4">
+                                    <div class="space-y-2">
+                                        <span class="text-xs font-mono text-slate-400 font-bold">SELECT 3D ORGANIC MOLECULE:</span>
+                                        <div class="grid grid-cols-2 gap-2 font-mono text-xs">
+                                            <button onclick="select3DMolecule('methane')" id="mol-btn-methane" class="p-2.5 rounded-xl font-bold bg-emerald-500/20 border-2 border-emerald-400 text-emerald-200 text-left transition">
+                                                1. Methane (CH₄)
+                                            </button>
+                                            <button onclick="select3DMolecule('ethane')" id="mol-btn-ethane" class="p-2.5 rounded-xl bg-org-950 border border-slate-800 text-slate-300 text-left transition">
+                                                2. Ethane (C₂H₆)
+                                            </button>
+                                            <button onclick="select3DMolecule('ethene')" id="mol-btn-ethene" class="p-2.5 rounded-xl bg-org-950 border border-slate-800 text-slate-300 text-left transition">
+                                                3. Ethene (C₂H₄)
+                                            </button>
+                                            <button onclick="select3DMolecule('ethyne')" id="mol-btn-ethyne" class="p-2.5 rounded-xl bg-org-950 border border-slate-800 text-slate-300 text-left transition">
+                                                4. Ethyne (C₂H₂)
+                                            </button>
+                                            <button onclick="select3DMolecule('ethanol')" id="mol-btn-ethanol" class="p-2.5 rounded-xl bg-org-950 border border-slate-800 text-slate-300 text-left transition">
+                                                5. Ethanol (C₂H₅OH)
+                                            </button>
+                                            <button onclick="select3DMolecule('isomer')" id="mol-btn-isomer" class="p-2.5 rounded-xl bg-org-950 border border-slate-800 text-slate-300 text-left transition">
+                                                6. 2-Methylpropane
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div id="mol-details-panel" class="space-y-3">
+                                        <!-- Dynamically populated -->
+                                    </div>
+                                </div>
+
+                                <div class="text-[11px] text-center text-slate-400 pt-2 border-t border-slate-800">
+                                    Drag 3D molecule to inspect bond angles (109.5°, 120°, 180°) &amp; π-orbitals
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Alkenes Preparation & Addition Reactions -->
+                    <div class="glass-panel rounded-2xl p-6 space-y-5">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs sm:text-sm myanmar-text">
+                            <div class="magenta-box p-4 rounded-xl space-y-2">
+                                <span class="font-mono text-xs font-bold text-fuchsia-400">PREPARATION OF ETHENE (C₂H₄)</span>
+                                <h3 class="text-base font-bold text-white">Dehydration of Ethanol (ရေထုတ်ဓာတ်ပြုခြင်း)</h3>
+                                <p class="text-slate-200">
+                                    • <strong>Method 1 (Conc. $\text{H}_2\text{SO}_4$):</strong> အီသနောကို အားပြင်းဆာလဖျူရစ်အက်ဆစ် (Excess conc. $\text{H}_2\text{SO}_4$) နှင့် <strong>170°C</strong> တွင် အပူပေးခြင်း-<br>
+                                    &nbsp;&nbsp;<code class="text-fuchsia-300 font-mono">C₂H₅OH ──(conc. H₂SO₄, 170°C)──▶ C₂H₄ + H₂O</code><br>
+                                    • <strong>Method 2 (Catalytic Dehydration):</strong> အီသနောအငွေ့ကို ပူပြင်းသော <strong>Aluminium Oxide ($\text{Al}_2\text{O}_3$, 350°C)</strong> ပေါ်ဖြတ်သန်းစေခြင်း။
+                                </p>
+                            </div>
+
+                            <div class="emerald-box p-4 rounded-xl space-y-2">
+                                <span class="font-mono text-xs font-bold text-emerald-400">ADDITION REACTIONS OF ETHENE</span>
+                                <h3 class="text-base font-bold text-white">π-Bond Breaks to Add Two Atoms/Groups</h3>
+                                <p class="text-slate-200">
+                                    1. <strong>Hydrogenation:</strong> <code class="text-emerald-300 font-mono">C₂H₄ + H₂ ──(Ni, 150°C)──▶ C₂H₆</code> (Margarine ထုတ်လုပ်ရာတွင် သုံးသည်)။<br>
+                                    2. <strong>Bromine Water Test:</strong> <code class="text-amber-300 font-mono">C₂H₄ + Br₂(aq) → CH₂Br–CH₂Br</code> (နီညိုရောင် ဘရိုမင်းရေ ချက်ချင်း အရောင်ပျောက်သွားသည် — <strong>Test for Unsaturation</strong>)။<br>
+                                    3. <strong>Hydration:</strong> <code class="text-sky-300 font-mono">C₂H₄ + H₂O(g) ──(H₃PO₄, 300°C, 60 atm)──▶ C₂H₅OH</code>။<br>
+                                    4. <strong>Polymerisation:</strong> <code class="text-fuchsia-300 font-mono">n(CH₂=CH₂) → –[CH₂–CH₂]ₙ–</code> (Polyethene ပလတ်စတစ်)။
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =========================================================
+                     SECTION 8.4: THE ALKYNES (TRIPLE BOND HYDROCARBONS)
+                     ========================================================= -->
+                <section id="sec-8-4" class="scroll-mt-24 space-y-6">
+                    <div class="flex items-center gap-3 border-b border-slate-800 pb-3">
+                        <span class="w-10 h-10 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-300 font-mono font-bold flex items-center justify-center">8.4</span>
+                        <div>
+                            <h2 class="text-2xl font-bold text-white">The Alkynes — Triple-Bond Hydrocarbons (CₙH₂ₙ₋₂)</h2>
+                            <p class="text-sm text-sky-300 myanmar-text">သုံးထပ်နှောင်ကြိုး (C≡C) ပါဝင်သော အယ်လ်ကိုင်းများနှင့် Ethyne (Acetylene) ဖော်စပ်ပုံ</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel rounded-2xl p-6 space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs sm:text-sm myanmar-text">
+                            <div class="teal-box p-4 rounded-xl space-y-2">
+                                <span class="font-mono text-xs font-bold text-teal-400">PREPARATION OF ETHYNE / ACETYLENE (C₂H₂)</span>
+                                <h3 class="text-base font-bold text-white">Action of Water on Calcium Carbide</h3>
+                                <p class="text-slate-200">
+                                    အခန်းအပူချိန်တွင် ကယ်လ်စီယမ်ကာဗိုက် (<strong>Calcium Carbide, $\text{CaC}_2$</strong>) အပေါ်သို့ ရေတစ်စက်ချင်း ချပေးခြင်းဖြင့် အီသိုင်းဓာတ်ငွေ့ (<strong>Ethyne / Acetylene</strong>) ကို အလွယ်တကူ ထုတ်လုပ်နိုင်သည်-
+                                </p>
+                                <div class="p-2.5 rounded-lg bg-org-950 font-mono text-xs text-teal-300 border border-teal-500/30">
+                                    CaC₂(s) + 2H₂O(l) ──▶ HC≡CH(g) + Ca(OH)₂(aq)
+                                </div>
+                            </div>
+
+                            <div class="amber-box p-4 rounded-xl space-y-2">
+                                <span class="font-mono text-xs font-bold text-amber-400">REACTIONS &amp; OXY-ACETYLENE WELDING</span>
+                                <h3 class="text-base font-bold text-white">Two-Stage Addition &amp; 3000°C Welding Torch</h3>
+                                <p class="text-slate-200">
+                                    • <strong>Two-Step Addition:</strong> $\text{C}\equiv\text{C}$ တွင် $\pi$-bond ၂ ခု ပါဝင်သဖြင့် ၂ ဆင့် ထပ်ပေါင်းနိုင်သည်-<br>
+                                    &nbsp;&nbsp;<code class="text-sky-300 font-mono">HC≡CH + HCl → CH₂=CHCl</code> (Vinyl chloride → <strong>PVC</strong>)<br>
+                                    &nbsp;&nbsp;<code class="text-amber-300 font-mono">HC≡CH + 2Br₂ → CHBr₂–CHBr₂</code><br>
+                                    • <strong>Combustion:</strong> လေထဲတွင် ကျပ်ခိုးမည်းများသော တောက်ပသည့်မီးတောက်ဖြင့် လောင်ကျွမ်းပြီး အောက်ဆီဂျင်စစ်စစ်နှင့် ရောစပ်လောင်ကျွမ်းပါက <strong>3000°C+</strong> အထိ အပူချိန်မြင့်မားသဖြင့် သံဂဟေဆက်ခြင်း (<strong>Oxy-acetylene welding</strong>) တွင် သုံးသည်။
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Qualitative Comparison Table: Alkane vs Alkene vs Alkyne -->
+                        <div class="overflow-x-auto rounded-xl border border-slate-800">
+                            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                                <thead>
+                                    <tr class="bg-org-950 text-emerald-300 font-mono border-b border-slate-800">
+                                        <th class="p-3">Test / Property</th>
+                                        <th class="p-3 text-amber-300">Alkane (e.g., C₂H₆)</th>
+                                        <th class="p-3 text-fuchsia-300">Alkene (e.g., C₂H₄)</th>
+                                        <th class="p-3 text-sky-300">Alkyne (e.g., C₂H₂)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-800/80 myanmar-text">
+                                    <tr class="bg-org-900/40">
+                                        <td class="p-3 font-bold text-white">Bonding &amp; Angle</td>
+                                        <td class="p-3 font-mono">C–C single (109.5°)</td>
+                                        <td class="p-3 font-mono">C=C double (120°)</td>
+                                        <td class="p-3 font-mono">C≡C triple (180°)</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-bold text-white">Bromine Water Test<br><span class="text-xs text-slate-400">Br₂(aq) — Reddish-brown</span></td>
+                                        <td class="p-3 text-amber-300">No reaction (အရောင်မပြောင်းပါ)</td>
+                                        <td class="p-3 text-emerald-300 font-bold">Decolorises rapidly (1 mol Br₂)</td>
+                                        <td class="p-3 text-emerald-300 font-bold">Decolorises rapidly (2 mol Br₂)</td>
+                                    </tr>
+                                    <tr class="bg-org-900/40">
+                                        <td class="p-3 font-bold text-white">Baeyer's Test<br><span class="text-xs text-slate-400">Cold dil. KMnO₄ (Purple)</span></td>
+                                        <td class="p-3 text-amber-300">No reaction (ခရမ်းရောင် မပြောင်းပါ)</td>
+                                        <td class="p-3 text-emerald-300 font-bold">Purple turns colourless / brown MnO₂</td>
+                                        <td class="p-3 text-emerald-300 font-bold">Purple turns colourless / brown MnO₂</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-bold text-white">Flame in Air</td>
+                                        <td class="p-3">Clean blue flame (ကျပ်ခိုးနည်း)</td>
+                                        <td class="p-3">Yellow luminous flame</td>
+                                        <td class="p-3">Very luminous, smoky/sooty flame</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =========================================================
+                     SECTION 8.5: THE ALCOHOLS & 3D REACTION TEST BENCH LAB #2
+                     ========================================================= -->
+                <section id="sec-8-5" class="scroll-mt-24 space-y-6">
+                    <div class="flex items-center gap-3 border-b border-slate-800 pb-3">
+                        <span class="w-10 h-10 rounded-xl bg-teal-500/20 border border-teal-400/40 text-teal-300 font-mono font-bold flex items-center justify-center">8.5</span>
+                        <div>
+                            <h2 class="text-2xl font-bold text-white">The Alcohols (CₙH₂ₙ₊₁OH) &amp; 3D Reaction Test Bench</h2>
+                            <p class="text-sm text-teal-300 myanmar-text">အယ်လ်ကိုဟောများ — Ethanol ဖော်စပ်နည်း ၂ သွယ်၊ Oxidation၊ Esterification နှင့် 3D ဓာတ်ပြုမှုခန်း</p>
+                        </div>
+                    </div>
+
+                    <!-- THREE.JS 3D ORGANIC REACTION & UNSATURATION TEST BENCH #2 -->
+                    <div class="glass-panel rounded-2xl overflow-hidden border border-emerald-500/40 shadow-2xl">
+                        <div class="bg-org-900/95 px-6 py-4 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <span class="text-xs font-mono uppercase tracking-wider text-emerald-400 font-bold">Interactive 3D Lab 02 • Section 8.3 &amp; 8.5</span>
+                                <h3 class="text-lg font-bold text-white">3D Organic Reaction &amp; Chemical Test Simulator</h3>
+                            </div>
+
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="triggerOrganicReaction()" id="btn-run-rxn" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-emerald-500 to-amber-500 hover:brightness-110 text-slate-950 shadow transition">
+                                    ▶ Run Reaction / Reset
+                                </button>
+                                <button onclick="resetRxnCamera()" class="px-3 py-2 rounded-xl text-xs font-mono bg-org-950 hover:bg-slate-800 text-emerald-300 border border-emerald-500/40 transition">
+                                    ↺ Reset View
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12">
+                            <!-- Left 3D Viewport -->
+                            <div class="lg:col-span-7 relative bg-org-950 min-h-[420px] sm:min-h-[470px] flex flex-col">
+                                <div id="rxn-3d-canvas" class="w-full h-full flex-grow cursor-grab active:cursor-grabbing"></div>
+
+                                <div id="rxn-status-pill" class="absolute top-3 left-3 px-3 py-1.5 rounded-xl bg-org-900/90 border border-amber-400/50 font-mono text-xs font-bold text-amber-300 pointer-events-none">
+                                    STAGE: REACTANTS READY
+                                </div>
+
+                                <div id="rxn-bottom-caption" class="absolute bottom-3 left-3 right-3 px-4 py-2.5 rounded-xl bg-org-900/95 border border-emerald-500/45 text-xs text-slate-200 backdrop-blur-sm myanmar-text"></div>
+                            </div>
+
+                            <!-- Right Reaction Selector & Explanation Panel -->
+                            <div class="lg:col-span-5 p-5 sm:p-6 bg-org-900/70 border-t lg:border-t-0 lg:border-l border-slate-800 flex flex-col justify-between space-y-4">
+                                <div class="space-y-4">
+                                    <div class="space-y-2">
+                                        <span class="text-xs font-mono text-slate-400 font-bold">CHOOSE ORGANIC REACTION:</span>
+                                        <div class="grid grid-cols-1 gap-2 font-mono text-xs">
+                                            <button onclick="selectRxnMode('bromine')" id="rxn-btn-bromine" class="p-2.5 rounded-xl font-bold bg-fuchsia-500/20 border-2 border-fuchsia-400 text-fuchsia-200 text-left transition">
+                                                1. Bromine Water Addition (C₂H₄ + Br₂ → C₂H₄Br₂)
+                                            </button>
+                                            <button onclick="selectRxnMode('polymer')" id="rxn-btn-polymer" class="p-2.5 rounded-xl bg-org-950 border border-slate-800 text-slate-300 text-left transition">
+                                                2. Addition Polymerisation (n C₂H₄ → Polyethene)
+                                            </button>
+                                            <button onclick="selectRxnMode('oxidation')" id="rxn-btn-oxidation" class="p-2.5 rounded-xl bg-org-950 border border-slate-800 text-slate-300 text-left transition">
+                                                3. Ethanol Oxidation (C₂H₅OH + 2[O] → CH₃COOH)
+                                            </button>
+                                            <button onclick="selectRxnMode('ester')" id="rxn-btn-ester" class="p-2.5 rounded-xl bg-org-950 border border-slate-800 text-slate-300 text-left transition">
+                                                4. Esterification (Ethanol + Ethanoic Acid → Ester)
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div id="rxn-details-panel" class="space-y-3">
+                                        <!-- Dynamically populated -->
+                                    </div>
+                                </div>
+
+                                <div class="text-[11px] text-center text-slate-400 pt-2 border-t border-slate-800">
+                                    Click "▶ Run Reaction" to watch 3D bonds break/form &amp; reagent colors change
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ethanol Preparation & Reactions Cards -->
+                    <div class="glass-panel rounded-2xl p-6 space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs sm:text-sm myanmar-text">
+                            <div class="emerald-box p-4 rounded-xl space-y-2">
+                                <span class="font-mono text-xs font-bold text-emerald-400">METHOD 1: FERMENTATION OF GLUCOSE (ကဇော်ဖောက်ခြင်း)</span>
+                                <h3 class="text-base font-bold text-white">Renewable Batch Process (Yeast Enzymes)</h3>
+                                <p class="text-slate-200">
+                                    • <strong>Conditions:</strong> သကြားရည် ($\text{C}_6\text{H}_{12}\text{O}_6$) ကို တဆေး (<strong>Yeast — Zymase enzyme</strong>) ဖြင့် <strong>25–37°C</strong> တွင် <strong>လေမဲ့အခြေအနေ (Anaerobic)</strong> ၌ ထားရှိရမည် (လေဝင်ပါက Ethanol သည် Ethanoic acid/ဗနီဂါ အဖြစ် ဓာတ်တိုးသွားမည်)။<br>
+                                    • <strong>Equation:</strong> <code class="text-emerald-300 font-mono">C₆H₁₂O₆(aq) ──(yeast, 30°C)──▶ 2C₂H₅OH(aq) + 2CO₂(g)</code><br>
+                                    • <strong>Purification:</strong> အရက်ပြန်ပါဝင်မှု <strong>~15%</strong> ရောက်လျှင် Yeast သေဆုံးသွားသဖြင့် <strong>Fractional Distillation</strong> ဖြင့် အီသနောသန့်သန့် ခွဲထုတ်ယူရသည်။
+                                </p>
+                            </div>
+
+                            <div class="teal-box p-4 rounded-xl space-y-2">
+                                <span class="font-mono text-xs font-bold text-teal-400">METHOD 2: CATALYTIC HYDRATION OF ETHENE</span>
+                                <h3 class="text-base font-bold text-white">Continuous Industrial Process (100% Atom Economy)</h3>
+                                <p class="text-slate-200">
+                                    • <strong>Conditions:</strong> Ethene နှင့် ရေနွေးငွေ့ (Steam) ကို <strong>Phosphoric(V) acid ($\text{H}_3\text{PO}_4$)</strong> ဓာတ်ကူပစ္စည်းပေါ်တွင် <strong>300°C</strong> နှင့် <strong>60 atm</strong> ဖိအားအောက်၌ ဓာတ်ပြုစေခြင်း-<br>
+                                    • <strong>Equation:</strong> <code class="text-teal-300 font-mono">C₂H₄(g) + H₂O(g) ⇌ C₂H₅OH(g)</code><br>
+                                    • <strong>Advantage:</strong> လျင်မြန်စွာ စဉ်ဆက်မပြတ် ထုတ်လုပ်နိုင်ပြီး ဘေးထွက်ပစ္စည်း လုံးဝမရှိဘဲ အီသနောသန့်သန့် ရရှိသည်။
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- CUSTOM SVG DIAGRAM: FERMENTATION WITH LIMEWATER AIRLOCK -->
+                        <div class="p-4 sm:p-5 rounded-2xl bg-org-950 border border-emerald-500/35 space-y-2 overflow-x-auto">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                                <h3 class="text-sm sm:text-base font-bold text-white">Fermentation of Glucose Apparatus with Limewater Airlock</h3>
+                                <span class="text-xs font-mono text-emerald-400">Prevents O₂ Entry While Testing Evolved CO₂ Gas</span>
+                            </div>
+
+                            <svg viewBox="0 0 780 205" class="w-full min-w-[640px] h-auto">
+                                <!-- Conical Flask -->
+                                <path d="M 145 45 L 175 45 L 225 165 Q 230 178 215 178 L 105 178 Q 90 178 95 165 Z" fill="#101917" stroke="#94a3b8" stroke-width="2.2"/>
+                                <!-- Glucose + Yeast Mixture -->
+                                <path d="M 112 125 L 208 125 L 222 168 Q 225 175 215 175 L 105 175 Q 95 175 98 168 Z" fill="#f59e0b" opacity="0.45"/>
+                                <text x="160" y="150" fill="#fde68a" font-family="JetBrains Mono" font-size="10" font-weight="bold" text-anchor="middle">Glucose + Yeast</text>
+                                <text x="160" y="165" fill="#e2e8f0" font-size="9.5" text-anchor="middle">(30°C, Warm)</text>
+
+                                <!-- CO2 Bubbles rising in flask -->
+                                <circle cx="145" cy="112" r="3.5" fill="#6ee7b7"/>
+                                <circle cx="165" cy="95" r="4" fill="#6ee7b7"/>
+                                <circle cx="155" cy="75" r="3.5" fill="#6ee7b7"/>
+
+                                <!-- Rubber Bung & Delivery Tube -->
+                                <rect x="148" y="34" width="24" height="14" rx="3" fill="#e879f9"/>
+                                <path d="M 160 34 L 160 18 L 365 18 L 365 142" fill="none" stroke="#94a3b8" stroke-width="3"/>
+                                <text x="262" y="13" fill="#6ee7b7" font-family="JetBrains Mono" font-size="10.5" font-weight="bold" text-anchor="middle">CO₂(g) Gas Evolved →</text>
+
+                                <!-- Test Tube with Limewater Airlock -->
+                                <rect x="335" y="65" width="60" height="113" rx="22" fill="#101917" stroke="#94a3b8" stroke-width="2.2"/>
+                                <rect x="337" y="112" width="56" height="64" rx="18" fill="#e2e8f0" opacity="0.45"/>
+                                <text x="365" y="162" fill="#ffffff" font-family="JetBrains Mono" font-size="9.5" font-weight="bold" text-anchor="middle">Limewater</text>
+                                <circle cx="365" cy="136" r="4" fill="#ffffff"/>
+
+                                <!-- Summary Notes on Right -->
+                                <rect x="435" y="35" width="320" height="140" rx="12" fill="#101917" stroke="#10b981" stroke-width="1.8"/>
+                                <text x="452" y="60" fill="#6ee7b7" font-family="JetBrains Mono" font-size="11" font-weight="bold">WHY LIMEWATER AIRLOCK?</text>
+                                <text x="452" y="83" fill="#e2e8f0" font-size="10.5">1. Turns Milky: Ca(OH)₂ + CO₂ → CaCO₃↓ + H₂O</text>
+                                <text x="452" y="106" fill="#e2e8f0" font-size="10.5">2. Blocks Air (O₂): Prevents aerobic bacteria</text>
+                                <text x="466" y="123" fill="#fda4af" font-size="10">from oxidising Ethanol → Ethanoic Acid!</text>
+                                <text x="452" y="148" fill="#fcd34d" font-size="10.5">3. Above 45°C: Yeast enzymes denature!</text>
+                            </svg>
+                        </div>
+
+                        <!-- Key Chemical Reactions of Ethanol Summary -->
+                        <div class="magenta-box p-4 rounded-xl text-xs sm:text-sm myanmar-text space-y-1.5">
+                            <span class="font-mono text-xs font-bold text-fuchsia-400">KEY CHEMICAL REACTIONS OF ETHANOL (C₂H₅OH)</span>
+                            <p class="text-slate-200">
+                                1. <strong>Reaction with Sodium:</strong> <code class="text-amber-300 font-mono">2C₂H₅OH + 2Na → 2C₂H₅ONa + H₂↑</code> (ဆိုဒီယမ်အီသောက်ဆိုက်နှင့် ဟိုက်ဒရိုဂျင် ဓာတ်ငွေ့ထွက်သည်)။<br>
+                                2. <strong>Oxidation to Ethanoic Acid:</strong> Acidified $\text{K}_2\text{Cr}_2\text{O}_7$ (လိမ္မော်ရောင်မှ အစိမ်းရောင်သို့ ပြောင်းသည်) ဖြင့် အပူပေးပါက-<br>
+                                &nbsp;&nbsp;<code class="text-emerald-300 font-mono">C₂H₅OH + 2[O] ──(K₂Cr₂O₇ / H⁺, reflux)──▶ CH₃COOH + H₂O</code><br>
+                                3. <strong>Esterification (အက်စတာဖြစ်ပေါ်ခြင်း):</strong> Conc. $\text{H}_2\text{SO}_4$ ဓာတ်ကူပစ္စည်းဖြင့် Carboxylic acid နှင့် အပူပေးပါက သစ်သီးရနံ့မွှေးသော <strong>Ester (Ethyl ethanoate)</strong> ရရှိသည်-<br>
+                                &nbsp;&nbsp;<code class="text-fuchsia-300 font-mono">CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O</code>
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =========================================================
+                     SECTION 8.6: INTERACTIVE CONCEPT CHECK QUIZ
+                     ========================================================= -->
+                <section id="sec-quiz" class="scroll-mt-24 space-y-6">
+                    <div class="flex items-center gap-3 border-b border-slate-800 pb-3">
+                        <span class="w-10 h-10 rounded-xl bg-purple-500/20 border border-purple-400/40 text-purple-300 font-mono font-bold flex items-center justify-center">✓</span>
+                        <div>
+                            <h2 class="text-2xl font-bold text-white">Chapter 8 Concept Check Quiz</h2>
+                            <p class="text-sm text-amber-300 myanmar-text">အခန်း (၈) နားလည်မှု စစ်ဆေးရန် ဉာဏ်စမ်းမေးခွန်း (၄) ပုဒ်</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel rounded-2xl p-6 space-y-4">
+                        <div class="flex items-center justify-between bg-org-950 px-4 py-2.5 rounded-xl border border-slate-800">
+                            <span class="text-xs font-mono text-slate-400">SCORE TRACKER</span>
+                            <span id="ch8-score-badge" class="font-mono text-sm font-bold text-amber-400">Answered: 0 / 4 • Score: 0</span>
+                        </div>
+                        <div id="ch8-quiz-container" class="space-y-4">
+                            <!-- Filled by JS -->
+                        </div>
+                    </div>
+
+                    <!-- COURSE COMPLETION CELEBRATION CARD -->
+                    <div class="p-6 rounded-2xl bg-gradient-to-r from-emerald-950/90 via-teal-950/90 to-amber-950/80 border border-emerald-400/45 text-center space-y-3 shadow-xl">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-xs font-mono font-bold text-emerald-300">
+                            🎉 CONGRATULATIONS • ALL 8 CHAPTERS COMPLETED!
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-white">
+                            Grade 11 Chemistry Interactive 3D Curriculum Complete!
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-300 myanmar-text max-w-2xl mx-auto">
+                            သင်သည် Grade 11 ဓာတုဗေဒ သင်ရိုးသစ် အခန်း (၁) မှ အခန်း (၈) အထိ 3D မော်ဒယ်များနှင့် ဓာတုသဘောတရားများကို အောင်မြင်စွာ လေ့လာပြီးမြောက်ခဲ့ပါပြီ။ မည်သည့်အခန်းကိုမဆို ပြန်လည်လေ့လာရန် Master Portal သို့ သွားရောက်နိုင်ပါသည်။
+                        </p>
+                        <div class="pt-2">
+                            <a href="index.html" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-amber-500 hover:brightness-110 text-sm font-extrabold text-slate-950 shadow-lg transition">
+                                <span>🏛️ Return to Grade 11 Chemistry Master Portal (index.html)</span>
+                            </a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =========================================================
+                     FOOTER CHAPTER NAVIGATION
+                     ========================================================= -->
+                <div class="pt-6 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <a href="chapter7.html" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-org-900 hover:bg-sky-950/60 border border-sky-500/35 text-sm font-medium text-sky-300 flex items-center justify-center gap-2 transition">
+                        <span>← Previous: Chapter 7 — Atmospheric Chemistry</span>
+                    </a>
+
+                    <a href="index.html" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-sm font-bold text-slate-950 shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2 transition">
+                        <span>All Chapters Portal (index.html) →</span>
+                    </a>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <footer class="border-t border-slate-800/80 py-6 mt-10 text-center text-xs text-slate-500">
+        Grade 11 Chemistry Conceptual Notes &amp; 3D Lab • Chapter 8: Organic Chemistry — Hydrocarbons &amp; Alcohols (အော်ဂဲနစ် ဓာတုဗေဒ)
+    </footer>
+
+    <!-- =========================================================
+         JAVASCRIPT: HOMOLOGOUS BUILDER, DUAL 3D LABS & QUIZ
+         ========================================================= -->
+    <script>
+        /* ---------------------------------------------------------
+           0. STICKY SIDEBAR SCROLL-SPY HIGHLIGHTING
+           --------------------------------------------------------- */
+        const ch8Sections = document.querySelectorAll('section[id]');
+        const ch8TocLinks = document.querySelectorAll('.toc-link');
+
+        window.addEventListener('scroll', () => {
+            let activeId = '';
+            ch8Sections.forEach(sec => {
+                if (window.scrollY >= sec.offsetTop - 135) {
+                    activeId = sec.getAttribute('id');
+                }
+            });
+            ch8TocLinks.forEach(link => {
+                link.classList.remove('bg-emerald-500/20', 'text-emerald-300', 'font-bold', 'border-l-2', 'border-emerald-400');
+                if (link.dataset.target === activeId) {
+                    link.classList.add('bg-emerald-500/20', 'text-emerald-300', 'font-bold', 'border-l-2', 'border-emerald-400');
+                }
+            });
+        });
+
+        /* ---------------------------------------------------------
+           1. INTERACTIVE HOMOLOGOUS SERIES & IUPAC BUILDER (SEC 8.1)
+           --------------------------------------------------------- */
+        let selectedFamily = 'alkane';
+        let selectedC = 1;
+        const prefixes = ['', 'Meth', 'Eth', 'Prop', 'But', 'Pent', 'Hex'];
+
+        function renderHomologousOutput() {
+            const out = document.getElementById('homologous-output-card');
+            if ((selectedFamily === 'alkene' || selectedFamily === 'alkyne') && selectedC === 1) {
+                out.innerHTML = `
+                    <div class="amber-box p-3.5 rounded-xl text-xs sm:text-sm myanmar-text">
+                        <strong class="text-amber-300 font-mono">NOTE (n = 1 Does Not Exist):</strong>
+                        ကာဗွန်-ကာဗွန် နှစ်ထပ်နှောင်ကြိုး (C=C) သို့မဟုတ် သုံးထပ်နှောင်ကြိုး (C≡C) ဖွဲ့စည်းရန် ကာဗွန်အက်တမ် အနည်းဆုံး <strong>၂ လုံး (n ≥ 2)</strong> လိုအပ်ပါသည်။ ထို့ကြောင့် အငယ်ဆုံး Alkene မှာ <strong>Ethene (C₂H₄)</strong> ဖြစ်ပြီး အငယ်ဆုံး Alkyne မှာ <strong>Ethyne (C₂H₂)</strong> ဖြစ်ပါသည်။
+                    </div>
+                `;
+                return;
+            }
+
+            const pref = prefixes[selectedC];
+            let name = '', formula = '', condensed = '', fgroup = '', bp = '';
+
+            if (selectedFamily === 'alkane') {
+                name = `${pref.toLowerCase()}ane`;
+                name = name.charAt(0).toUpperCase() + name.slice(1);
+                formula = `C${selectedC === 1 ? '' : selectedC}H${2 * selectedC + 2}`;
+                condensed = selectedC === 1 ? 'CH₄' : 'CH₃–' + 'CH₂–'.repeat(selectedC - 2) + 'CH₃';
+                fgroup = 'C–C Single Bond (Saturated, σ-bonds only)';
+                bp = [-162, -89, -42, -0.5, 36, 69][selectedC - 1] + ' °C';
+            } else if (selectedFamily === 'alkene') {
+                name = selectedC >= 4 ? `${pref}-1-ene` : `${pref}ene`;
+                formula = `C${selectedC}H${2 * selectedC}`;
+                condensed = selectedC === 2 ? 'CH₂=CH₂' : 'CH₂=CH–' + 'CH₂–'.repeat(selectedC - 3) + 'CH₃';
+                fgroup = 'C=C Carbon–Carbon Double Bond (Unsaturated)';
+                bp = [null, -104, -48, -6, 30, 63][selectedC - 1] + ' °C';
+            } else if (selectedFamily === 'alkyne') {
+                name = selectedC >= 4 ? `${pref}-1-yne` : `${pref}yne`;
+                formula = `C${selectedC}H${2 * selectedC - 2}`;
+                condensed = selectedC === 2 ? 'HC≡CH' : 'HC≡C–' + 'CH₂–'.repeat(selectedC - 3) + 'CH₃';
+                fgroup = 'C≡C Carbon–Carbon Triple Bond (Unsaturated)';
+                bp = [null, -84, -23, 8, 40, 71][selectedC - 1] + ' °C';
+            } else {
+                name = selectedC >= 3 ? `${pref}an-1-ol` : `${pref}anol`;
+                formula = `C${selectedC === 1 ? '' : selectedC}H${2 * selectedC + 1}OH`;
+                condensed = selectedC === 1 ? 'CH₃OH' : 'CH₃–' + 'CH₂–'.repeat(selectedC - 2) + 'CH₂OH';
+                fgroup = '–OH Hydroxyl Group (Hydrogen Bonding)';
+                bp = [65, 78, 97, 118, 138, 157][selectedC - 1] + ' °C';
+            }
+
+            out.innerHTML = `
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 font-mono text-xs">
+                    <div class="p-2.5 rounded-xl bg-org-950 border border-emerald-500/35">
+                        <div class="text-[10px] text-slate-400">IUPAC NAME</div>
+                        <div class="text-sm font-extrabold text-emerald-300 mt-0.5">${name}</div>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-org-950 border border-amber-500/35">
+                        <div class="text-[10px] text-slate-400">MOLECULAR FORMULA</div>
+                        <div class="text-sm font-extrabold text-amber-300 mt-0.5">${formula}</div>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-org-950 border border-fuchsia-500/35">
+                        <div class="text-[10px] text-slate-400">APPROX. BOILING PT.</div>
+                        <div class="text-sm font-extrabold text-fuchsia-300 mt-0.5">${bp}</div>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-org-950 border border-sky-500/35">
+                        <div class="text-[10px] text-slate-400">CARBON ATOMS</div>
+                        <div class="text-sm font-extrabold text-sky-300 mt-0.5">n = ${selectedC} (${pref}-)</div>
+                    </div>
+                </div>
+                <div class="p-3 rounded-xl bg-org-950 border border-slate-800 font-mono text-xs flex flex-col sm:flex-row sm:justify-between gap-1">
+                    <span><strong class="text-slate-400">Condensed Structure:</strong> <span class="text-white font-bold">${condensed}</span></span>
+                    <span class="text-emerald-300">${fgroup}</span>
+                </div>
+            `;
+        }
+
+        window.setHomologousFamily = function(fam) {
+            selectedFamily = fam;
+            ['alkane', 'alkene', 'alkyne', 'alcohol'].forEach(f => {
+                const b = document.getElementById(`fam-btn-${f}`);
+                b.className = (f === fam)
+                    ? "p-2.5 rounded-xl font-bold bg-amber-500/20 border-2 border-amber-400 text-amber-200 transition"
+                    : "p-2.5 rounded-xl bg-org-900 border border-slate-700 text-slate-300 transition";
+            });
+            if ((fam === 'alkene' || fam === 'alkyne') && selectedC === 1) {
+                setCarbonCount(2);
+            } else {
+                renderHomologousOutput();
+            }
+        };
+
+        window.setCarbonCount = function(n) {
+            selectedC = n;
+            for (let i = 1; i <= 6; i++) {
+                const b = document.getElementById(`cnum-btn-${i}`);
+                b.className = (i === n)
+                    ? "py-3 rounded-xl font-bold bg-emerald-500/25 border-2 border-emerald-400 text-emerald-200"
+                    : "py-3 rounded-xl bg-org-900 border border-slate-700 text-slate-300";
+            }
+            renderHomologousOutput();
+        };
+        renderHomologousOutput();
+
+        /* ---------------------------------------------------------
+           2. THREE.JS 3D MOLECULAR GEOMETRY & HYBRIDIZATION LAB #1
+           --------------------------------------------------------- */
+        let molScene, molCamera, molRenderer, molControls, molRig;
+        let currentMolKey = 'methane';
+        let showPiLobes = true;
+
+        function addAtom(parent, pos, colorHex, radius) {
+            const mesh = new THREE.Mesh(
+                new THREE.SphereGeometry(radius, 22, 22),
+                new THREE.MeshStandardMaterial({ color: colorHex, roughness: 0.3, metalness: 0.15 })
+            );
+            mesh.position.set(pos[0], pos[1], pos[2]);
+            parent.add(mesh);
+            return mesh;
+        }
+
+        function addBond(parent, p1, p2, order = 1, colorHex = 0x94a3b8) {
+            const v1 = new THREE.Vector3(...p1);
+            const v2 = new THREE.Vector3(...p2);
+            const dir = new THREE.Vector3().subVectors(v2, v1);
+            const len = dir.length();
+            const mid = new THREE.Vector3().addVectors(v1, v2).multiplyScalar(0.5);
+            const quat = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
+
+            const offsets = order === 1 ? [0] : (order === 2 ? [-0.09, 0.09] : [-0.12, 0, 0.12]);
+            offsets.forEach((off, idx) => {
+                const cyl = new THREE.Mesh(
+                    new THREE.CylinderGeometry(order === 1 ? 0.075 : 0.055, order === 1 ? 0.075 : 0.055, len, 12),
+                    new THREE.MeshStandardMaterial({ color: (order > 1 && idx > 0) ? 0xe879f9 : colorHex })
+                );
+                cyl.position.copy(mid);
+                cyl.position.z += off;
+                cyl.quaternion.copy(quat);
+                parent.add(cyl);
+            });
+        }
+
+        function addPiCloud(parent, xPos, rotX = 0) {
+            if (!showPiLobes) return;
+            const lobeGeo = new THREE.SphereGeometry(0.45, 18, 18);
+            lobeGeo.scale(1.6, 0.55, 0.55);
+            const lobeMat = new THREE.MeshStandardMaterial({
+                color: 0xe879f9,
+                transparent: true,
+                opacity: 0.32,
+                depthWrite: false
+            });
+            const topLobe = new THREE.Mesh(lobeGeo, lobeMat);
+            const botLobe = new THREE.Mesh(lobeGeo, lobeMat);
+            topLobe.position.set(xPos, Math.cos(rotX) * 0.62, Math.sin(rotX) * 0.62);
+            botLobe.position.set(xPos, -Math.cos(rotX) * 0.62, -Math.sin(rotX) * 0.62);
+            parent.add(topLobe, botLobe);
+        }
+
+        const molMetadata = {
+            methane: {
+                title: "Methane (CH₄) — Tetrahedral Geometry",
+                angle: "109.5° (sp³ Hybridised • 4 σ-bonds)",
+                caption: "<strong>Methane (CH₄):</strong> ကာဗွန်အက်တမ်ကို ဗဟိုပြု၍ ဟိုက်ဒရိုဂျင် ၄ လုံးသည် 109.5° ထောင့်ဖြင့် Tetrahedral ပုံသဏ္ဌာန် တည်ရှိသည်။",
+                descMm: "ပြည့်ဝဟိုက်ဒရိုကာဗွန် အငယ်ဆုံးမော်လီကျူး ဖြစ်ပြီး C–H Single σ-bond ၄ ချောင်းလုံး အားကောင်းသဖြင့် အခန်းအပူချိန်တွင် ဓာတ်ပြုမှု နည်းပါးသည်။"
+            },
+            ethane: {
+                title: "Ethane (C₂H₆) — Double Tetrahedral",
+                angle: "109.5° (sp³–sp³ σ-bond • Free Rotation)",
+                caption: "<strong>Ethane (C₂H₆):</strong> ကာဗွန် ၂ လုံးကြား C–C single σ-bond ရှိသဖြင့် မီသိုင်းအုပ်စုများ လွတ်လပ်စွာ လည်ပတ်နိုင်သည်။",
+                descMm: "ကာဗွန်အက်တမ် တစ်လုံးစီတွင် 109.5° Tetrahedral ထောင့်ရှိပြီး အရောင်အနံ့မရှိသော သဘာဝဓာတ်ငွေ့ အစိတ်အပိုင်း ဖြစ်သည်။"
+            },
+            ethene: {
+                title: "Ethene (C₂H₄) — Trigonal Planar (C=C)",
+                angle: "120° (sp² Hybridised • 1 σ + 1 π bond)",
+                caption: "<strong>Ethene (C₂H₄):</strong> ခရမ်းရောင် π-electron cloud ပါဝင်သော C=C နှစ်ထပ်နှောင်ကြိုးကြောင့် မော်လီကျူးတစ်ခုလုံး တစ်ပြင်ညီ (Planar, 120°) ဖြစ်သည်။",
+                descMm: "C=C ရှိ π-bond သည် အားပျော့သဖြင့် Bromine water (Br₂) နှင့် H₂ တို့ အလွယ်တကူ ထပ်ပေါင်း (Addition reaction) ဝင်ရောက်နိုင်သည်။"
+            },
+            ethyne: {
+                title: "Ethyne / Acetylene (C₂H₂) — Linear (C≡C)",
+                angle: "180° (sp Hybridised • 1 σ + 2 π bonds)",
+                caption: "<strong>Ethyne (C₂H₂):</strong> ကာဗွန် ၂ လုံးကြား သုံးထပ်နှောင်ကြိုး (1 σ + 2 perpendicular π bonds) ရှိပြီး 180° မျဉ်းဖြောင့် (Linear) ပုံသဏ္ဌာန် ရှိသည်။",
+                descMm: "π-bond ၂ ခု ပါဝင်သောကြောင့် ဟိုက်ဒရိုဂျင် သို့မဟုတ် ဘရိုမင်း ၂ မော်လီကျူးအထိ ၂ ဆင့် ထပ်ပေါင်းနိုင်သည်။"
+            },
+            ethanol: {
+                title: "Ethanol (C₂H₅OH) — Hydroxyl Functional Group",
+                angle: "109.5° (Carbons) & 104.5° (Bent C–O–H)",
+                caption: "<strong>Ethanol (C₂H₅OH):</strong> အနီရောင် အောက်ဆီဂျင် (–OH) ပါဝင်သဖြင့် Hydrogen bonding ဖြစ်ပေါ်ကာ ရေတွင် အပြည့်အဝ ပျော်ဝင်နိုင်သည်။",
+                descMm: "–OH အုပ်စုကြောင့် Ethane (b.p. -89°C) ထက် ဆူမှတ်များစွာ ပိုမြင့်သည် (b.p. 78°C)။"
+            },
+            isomer: {
+                title: "2-Methylpropane (C₄H₁₀) — Branched Chain Isomer",
+                angle: "109.5° Tetrahedral (Isomer of Butane)",
+                caption: "<strong>2-Methylpropane (Isobutane):</strong> Butane နှင့် တူညီသော C₄H₁₀ ဖော်မြူလာ ရှိသော်လည်း အလယ်ကာဗွန်တွင် အကိုင်းအခက် ထွက်နေသော Structural Isomer ဖြစ်သည်။",
+                descMm: "အကိုင်းအခက်ထွက်သဖြင့် မော်လီကျူးအချင်းချင်း ထိတွေ့ဧရိယာ နည်းသွားကာ Butane (-0.5°C) ထက် ဆူမှတ်နိမ့်သည် (-11.7°C)။"
+            }
+        };
+
+        function build3DMolecule(key) {
+            if (!molRig) return;
+            while (molRig.children.length > 0) molRig.remove(molRig.children[0]);
+
+            const C_COL = 0x334155, H_COL = 0xf8fafc, O_COL = 0xf43f5e;
+            const C_RAD = 0.36, H_RAD = 0.21, O_RAD = 0.32;
+
+            if (key === 'methane') {
+                addAtom(molRig, [0, 0, 0], C_COL, C_RAD);
+                const hPos = [[1, 1, 1], [-1, -1, 1], [-1, 1, -1], [1, -1, -1]].map(v => v.map(x => x * 0.78));
+                hPos.forEach(p => {
+                    addAtom(molRig, p, H_COL, H_RAD);
+                    addBond(molRig, [0, 0, 0], p, 1);
+                });
+            } else if (key === 'ethane') {
+                const c1 = [-0.75, 0, 0], c2 = [0.75, 0, 0];
+                addAtom(molRig, c1, C_COL, C_RAD);
+                addAtom(molRig, c2, C_COL, C_RAD);
+                addBond(molRig, c1, c2, 1);
+                [[-1.25, 0.85, 0], [-1.25, -0.45, 0.75], [-1.25, -0.45, -0.75]].forEach(p => {
+                    addAtom(molRig, p, H_COL, H_RAD); addBond(molRig, c1, p, 1);
+                });
+                [[1.25, -0.85, 0], [1.25, 0.45, 0.75], [1.25, 0.45, -0.75]].forEach(p => {
+                    addAtom(molRig, p, H_COL, H_RAD); addBond(molRig, c2, p, 1);
+                });
+            } else if (key === 'ethene') {
+                const c1 = [-0.68, 0, 0], c2 = [0.68, 0, 0];
+                addAtom(molRig, c1, C_COL, C_RAD);
+                addAtom(molRig, c2, C_COL, C_RAD);
+                addBond(molRig, c1, c2, 2);
+                addPiCloud(molRig, 0, 0);
+                [[-1.35, 0.88, 0], [-1.35, -0.88, 0]].forEach(p => {
+                    addAtom(molRig, p, H_COL, H_RAD); addBond(molRig, c1, p, 1);
+                });
+                [[1.35, 0.88, 0], [1.35, -0.88, 0]].forEach(p => {
+                    addAtom(molRig, p, H_COL, H_RAD); addBond(molRig, c2, p, 1);
+                });
+            } else if (key === 'ethyne') {
+                const c1 = [-0.62, 0, 0], c2 = [0.62, 0, 0];
+                addAtom(molRig, c1, C_COL, C_RAD);
+                addAtom(molRig, c2, C_COL, C_RAD);
+                addBond(molRig, c1, c2, 3);
+                addPiCloud(molRig, 0, 0);
+                addPiCloud(molRig, 0, Math.PI / 2);
+                addAtom(molRig, [-1.68, 0, 0], H_COL, H_RAD); addBond(molRig, c1, [-1.68, 0, 0], 1);
+                addAtom(molRig, [1.68, 0, 0], H_COL, H_RAD); addBond(molRig, c2, [1.68, 0, 0], 1);
+            } else if (key === 'ethanol') {
+                const c1 = [-1.05, -0.1, 0], c2 = [0.25, 0.25, 0], ox = [1.35, -0.45, 0], ohH = [2.1, 0.05, 0];
+                addAtom(molRig, c1, C_COL, C_RAD);
+                addAtom(molRig, c2, C_COL, C_RAD);
+                addAtom(molRig, ox, O_COL, O_RAD);
+                addAtom(molRig, ohH, H_COL, H_RAD);
+                addBond(molRig, c1, c2, 1);
+                addBond(molRig, c2, ox, 1);
+                addBond(molRig, ox, ohH, 1);
+                [[-1.65, 0.72, 0], [-1.52, -0.65, 0.72], [-1.52, -0.65, -0.72]].forEach(p => {
+                    addAtom(molRig, p, H_COL, H_RAD); addBond(molRig, c1, p, 1);
+                });
+                [[0.35, 0.95, 0.75], [0.35, 0.95, -0.75]].forEach(p => {
+                    addAtom(molRig, p, H_COL, H_RAD); addBond(molRig, c2, p, 1);
+                });
+            } else if (key === 'isomer') {
+                const centerC = [0, 0.25, 0];
+                const arms = [[0, 1.45, 0], [-1.15, -0.45, 0.65], [1.15, -0.45, 0.65], [0, -0.45, -1.25]];
+                addAtom(molRig, centerC, C_COL, C_RAD);
+                arms.forEach((p, i) => {
+                    if (i === 0) {
+                        addAtom(molRig, p, H_COL, H_RAD);
+                        addBond(molRig, centerC, p, 1);
+                    } else {
+                        addAtom(molRig, p, C_COL, C_RAD);
+                        addBond(molRig, centerC, p, 1);
+                    }
+                });
+            }
+        }
+
+        window.select3DMolecule = function(key) {
+            currentMolKey = key;
+            Object.keys(molMetadata).forEach(k => {
+                const b = document.getElementById(`mol-btn-${k}`);
+                if (!b) return;
+                b.className = (k === key)
+                    ? "p-2.5 rounded-xl font-bold bg-emerald-500/20 border-2 border-emerald-400 text-emerald-200 text-left transition"
+                    : "p-2.5 rounded-xl bg-org-950 border border-slate-800 text-slate-300 text-left transition";
+            });
+
+            const m = molMetadata[key];
+            document.getElementById('mol-bottom-caption').innerHTML = m.caption;
+            document.getElementById('mol-details-panel').innerHTML = `
+                <div class="emerald-box p-3.5 rounded-xl space-y-1">
+                    <div class="font-bold text-white text-sm">${m.title}</div>
+                    <div class="font-mono text-xs text-fuchsia-300 font-bold">${m.angle}</div>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-200 myanmar-text">${m.descMm}</p>
+            `;
+            build3DMolecule(key);
+        };
+
+        window.togglePiLobes = function() {
+            showPiLobes = !showPiLobes;
+            document.getElementById('btn-pi-lobes').textContent = showPiLobes ? "🔮 π-Bond Orbitals: ON" : "🔮 π-Bond Orbitals: OFF";
+            build3DMolecule(currentMolKey);
+        };
+
+        window.resetMolCamera = function() {
+            if (!molCamera || !molControls) return;
+            molCamera.position.set(0, 1.2, 5.2);
+            molControls.target.set(0, 0, 0);
+            molControls.update();
+        };
+
+        function initMol3D() {
+            const container = document.getElementById('mol-3d-canvas');
+            if (!container || typeof THREE === 'undefined') return;
+
+            molScene = new THREE.Scene();
+            molCamera = new THREE.PerspectiveCamera(44, container.clientWidth / container.clientHeight, 0.1, 100);
+            molCamera.position.set(0, 1.2, 5.2);
+
+            molRenderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            molRenderer.setSize(container.clientWidth, container.clientHeight);
+            molRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            container.appendChild(molRenderer.domElement);
+
+            if (typeof THREE.OrbitControls !== 'undefined') {
+                molControls = new THREE.OrbitControls(molCamera, molRenderer.domElement);
+                molControls.enableDamping = true;
+                molControls.dampingFactor = 0.06;
+            }
+
+            molScene.add(new THREE.AmbientLight(0xffffff, 0.85));
+            const dirLight = new THREE.DirectionalLight(0xffffff, 1.0);
+            dirLight.position.set(5, 7, 6);
+            molScene.add(molLight = dirLight);
+
+            molRig = new THREE.Group();
+            molScene.add(molRig);
+
+            select3DMolecule('methane');
+
+            new ResizeObserver(() => {
+                if (!container.clientWidth) return;
+                molCamera.aspect = container.clientWidth / container.clientHeight;
+                molCamera.updateProjectionMatrix();
+                molRenderer.setSize(container.clientWidth, container.clientHeight);
+            }).observe(container);
+
+            function animateMol() {
+                requestAnimationFrame(animateMol);
+                if (molRig) molRig.rotation.y += 0.006;
+                if (molControls) molControls.update();
+                molRenderer.render(molScene, molCamera);
+            }
+            animateMol();
+        }
+
+        /* ---------------------------------------------------------
+           3. THREE.JS 3D ORGANIC REACTION & TEST BENCH LAB #2
+           --------------------------------------------------------- */
+        let rxnScene, rxnCamera, rxnRenderer, rxnControls, rxnRig;
+        let rxnMode = 'bromine';
+        let rxnProgress = 0; // 0 = Reactants, 1 = Products
+        let rxnTarget = 0;
+        let reagentLiquidMat;
+        let animParts = {};
+
+        const rxnData = {
+            bromine: {
+                eq: "CH₂=CH₂ + Br₂(aq) ──▶ CH₂Br–CH₂Br (1,2-dibromoethane)",
+                colorShift: "Reddish-Brown Br₂(aq) → Colourless Solution",
+                caption: "<strong>Bromine Water Unsaturation Test:</strong> Ethene ၏ π-bond ပြတ်တောက်ပြီး ဘရိုမင်းအက်တမ် ၂ လုံး ပေါင်းဝင်သွားသဖြင့် နီညိုရောင် ဘရိုမင်းရေ အရောင်ပျောက်သွားသည်။",
+                descMm: "မပြည့်ဝဟိုက်ဒရိုကာဗွန် (Alkene / Alkyne) များကို Alkane များနှင့် ခွဲခြားစမ်းသပ်သော အဓိက ဓာတ်ခွဲခန်းစမ်းသပ်ချက် ဖြစ်သည်။"
+            },
+            polymer: {
+                eq: "n (CH₂=CH₂) ──(High P, Cat.)──▶ –[CH₂–CH₂]ₙ– (Polyethene)",
+                colorShift: "3 Ethene Monomers → Linked Polymer Chain",
+                caption: "<strong>Addition Polymerisation:</strong> Ethene မိုနိုမာ မော်လီကျူးများ၏ နှစ်ထပ်နှောင်ကြိုးများ ပွင့်ထွက်ကာ ရှည်လျားသော Polyethene ပလတ်စတစ်ကွင်းဆက် ဖြစ်ပေါ်လာပုံ။",
+                descMm: "Monomer များ ပေါင်းစည်းရာတွင် ဘေးထွက်ပစ္စည်း လုံးဝမထွက်ဘဲ (100% Atom Economy) ပိုလီမာကွင်းဆက် ဖြစ်ပေါ်သည်။"
+            },
+            oxidation: {
+                eq: "C₂H₅OH + 2[O] ──(K₂Cr₂O₇ / H⁺, Δ)──▶ CH₃COOH + H₂O",
+                colorShift: "Orange Cr₂O₇²⁻ → Emerald Green Cr³⁺ Ion",
+                caption: "<strong>Oxidation of Ethanol:</strong> Acidified Potassium Dichromate(VI) ဖြင့် အပူပေးဓာတ်တိုးစေသောအခါ လိမ္မော်ရောင်မှ အစိမ်းရောင်သို့ ပြောင်းလဲပြီး Ethanoic acid ရရှိသည်။",
+                descMm: "ဤအရောင်ပြောင်းလဲမှုကို Breathalyser (ယာဉ်မောင်း အရက်သောက်သုံးမှု စစ်ဆေးကိရိယာ) များတွင် အသုံးပြုခဲ့သည်။"
+            },
+            ester: {
+                eq: "CH₃COOH + C₂H₅OH ──(conc. H₂SO₄, Δ)──▶ CH₃COOC₂H₅ + H₂O",
+                colorShift: "Condensation Reaction → Sweet Fruity Ester Aroma",
+                caption: "<strong>Esterification:</strong> Ethanoic acid နှင့် Ethanol တို့မှ ရေမော်လီကျူး (H₂O) တစ်လုံး ထွက်ခွာပေါင်းစည်းပြီး မွှေးကြိုင်သော Ethyl ethanoate အက်စတာ ဖြစ်ပေါ်ပုံ။",
+                descMm: "အက်စတာများကို ရေမွှေးလုပ်ငန်းနှင့် အစားအသောက် အနံ့အရသာတု (Artificial fruit flavourings) များတွင် အသုံးပြုသည်။"
+            }
+        };
+
+        function buildRxn3DScene() {
+            if (!rxnRig) return;
+            while (rxnRig.children.length > 0) rxnRig.remove(rxnRig.children[0]);
+            animParts = {};
+
+            // Translucent Beaker Base at Bottom
+            const beakerWall = new THREE.Mesh(
+                new THREE.CylinderGeometry(2.1, 2.1, 1.1, 32, 1, true),
+                new THREE.MeshStandardMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.22, side: THREE.DoubleSide })
+            );
+            beakerWall.position.y = -1.45;
+            rxnRig.add(beakerWall);
+
+            reagentLiquidMat = new THREE.MeshStandardMaterial({
+                color: rxnMode === 'oxidation' ? 0xf97316 : (rxnMode === 'bromine' ? 0xb45309 : 0x10b981),
+                transparent: true,
+                opacity: 0.55
+            });
+            const liquid = new THREE.Mesh(new THREE.CylinderGeometry(2.02, 2.02, 0.85, 32), reagentLiquidMat);
+            liquid.position.y = -1.55;
+            rxnRig.add(liquid);
+
+            const C_COL = 0x334155, BR_COL = 0xd97706, O_COL = 0xf43f5e, H_COL = 0xf8fafc;
+
+            if (rxnMode === 'bromine') {
+                // Ethene carbons
+                addAtom(rxnRig, [-0.65, 0.55, 0], C_COL, 0.36);
+                addAtom(rxnRig, [0.65, 0.55, 0], C_COL, 0.36);
+                addBond(rxnRig, [-0.65, 0.55, 0], [0.65, 0.55, 0], 1);
+                animParts.piBond = new THREE.Mesh(
+                    new THREE.CylinderGeometry(0.06, 0.06, 1.3, 12),
+                    new THREE.MeshStandardMaterial({ color: 0xe879f9 })
+                );
+                animParts.piBond.position.set(0, 0.72, 0);
+                animParts.piBond.rotation.z = Math.PI / 2;
+                rxnRig.add(animParts.piBond);
+
+                // Br2 atoms that move from top onto the two carbons
+                animParts.br1 = addAtom(rxnRig, [-0.35, 1.85, 0], BR_COL, 0.32);
+                animParts.br2 = addAtom(rxnRig, [0.35, 1.85, 0], BR_COL, 0.32);
+            } else if (rxnMode === 'polymer') {
+                animParts.monomers = [];
+                [-1.7, 0, 1.7].forEach((xCenter, idx) => {
+                    const g = new THREE.Group();
+                    addAtom(g, [-0.45, 0.5, 0], C_COL, 0.32);
+                    addAtom(g, [0.45, 0.5, 0], C_COL, 0.32);
+                    addBond(g, [-0.45, 0.5, 0], [0.45, 0.5, 0], 1);
+                    g.position.x = xCenter;
+                    rxnRig.add(g);
+                    animParts.monomers.push(g);
+                });
+            } else if (rxnMode === 'oxidation') {
+                // Ethanol backbone + new oxygen atom attaching
+                addAtom(rxnRig, [-0.95, 0.5, 0], C_COL, 0.36);
+                addAtom(rxnRig, [0.25, 0.5, 0], C_COL, 0.36);
+                addBond(rxnRig, [-0.95, 0.5, 0], [0.25, 0.5, 0], 1);
+                addAtom(rxnRig, [1.25, 0.1, 0], O_COL, 0.32);
+                addBond(rxnRig, [0.25, 0.5, 0], [1.25, 0.1, 0], 1);
+
+                animParts.carbonylO = addAtom(rxnRig, [0.25, 1.95, 0], O_COL, 0.32);
+            } else {
+                // Esterification: Acetic acid + Ethanol -> Ester + H2O
+                animParts.acidGroup = new THREE.Group();
+                addAtom(animParts.acidGroup, [-1.4, 0.55, 0], C_COL, 0.34);
+                addAtom(animParts.acidGroup, [-0.45, 0.55, 0], C_COL, 0.34);
+                addAtom(animParts.acidGroup, [-0.45, 1.35, 0], O_COL, 0.28);
+                addBond(animParts.acidGroup, [-1.4, 0.55, 0], [-0.45, 0.55, 0], 1);
+                addBond(animParts.acidGroup, [-0.45, 0.55, 0], [-0.45, 1.35, 0], 2);
+                rxnRig.add(animParts.acidGroup);
+
+                animParts.alcGroup = new THREE.Group();
+                addAtom(animParts.alcGroup, [0.55, 0.55, 0], O_COL, 0.30);
+                addAtom(animParts.alcGroup, [1.45, 0.55, 0], C_COL, 0.34);
+                addBond(animParts.alcGroup, [0.55, 0.55, 0], [1.45, 0.55, 0], 1);
+                rxnRig.add(animParts.alcGroup);
+
+                animParts.waterBye = addAtom(rxnRig, [0.05, 0.45, 0.5], 0x38bdf8, 0.26);
+            }
+        }
+
+        window.selectRxnMode = function(mode) {
+            rxnMode = mode;
+            rxnProgress = 0;
+            rxnTarget = 0;
+            Object.keys(rxnData).forEach(k => {
+                const b = document.getElementById(`rxn-btn-${k}`);
+                if (!b) return;
+                b.className = (k === mode)
+                    ? "p-2.5 rounded-xl font-bold bg-fuchsia-500/20 border-2 border-fuchsia-400 text-fuchsia-200 text-left transition"
+                    : "p-2.5 rounded-xl bg-org-950 border border-slate-800 text-slate-300 text-left transition";
+            });
+
+            const d = rxnData[mode];
+            document.getElementById('rxn-status-pill').textContent = "STAGE: REACTANTS READY";
+            document.getElementById('rxn-bottom-caption').innerHTML = d.caption;
+            document.getElementById('rxn-details-panel').innerHTML = `
+                <div class="emerald-box p-3.5 rounded-xl space-y-1 font-mono text-xs">
+                    <div class="text-emerald-300 font-bold">${d.eq}</div>
+                    <div class="text-amber-300">${d.colorShift}</div>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-200 myanmar-text">${d.descMm}</p>
+            `;
+            buildRxn3DScene();
+        };
+
+        window.triggerOrganicReaction = function() {
+            rxnTarget = rxnTarget === 0 ? 1 : 0;
+            document.getElementById('rxn-status-pill').textContent =
+                rxnTarget === 1 ? "STAGE: PRODUCTS FORMED ✓" : "STAGE: REACTANTS RESET";
+        };
+
+        window.resetRxnCamera = function() {
+            if (!rxnCamera || !rxnControls) return;
+            rxnCamera.position.set(0, 1.3, 5.6);
+            rxnControls.target.set(0, 0, 0);
+            rxnControls.update();
+        };
+
+        function initRxn3D() {
+            const container = document.getElementById('rxn-3d-canvas');
+            if (!container || typeof THREE === 'undefined') return;
+
+            rxnScene = new THREE.Scene();
+            rxnCamera = new THREE.PerspectiveCamera(44, container.clientWidth / container.clientHeight, 0.1, 100);
+            rxnCamera.position.set(0, 1.3, 5.6);
+
+            rxnRenderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            rxnRenderer.setSize(container.clientWidth, container.clientHeight);
+            rxnRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            container.appendChild(rxnRenderer.domElement);
+
+            if (typeof THREE.OrbitControls !== 'undefined') {
+                rxnControls = new THREE.OrbitControls(rxnCamera, rxnRenderer.domElement);
+                rxnControls.enableDamping = true;
+                rxnControls.dampingFactor = 0.06;
+            }
+
+            rxnScene.add(new THREE.AmbientLight(0xffffff, 0.85));
+            const dirLight = new THREE.DirectionalLight(0xffffff, 1.0);
+            dirLight.position.set(4, 7, 6);
+            rxnScene.add(dirLight);
+
+            rxnRig = new THREE.Group();
+            rxnScene.add(rxnRig);
+
+            selectRxnMode('bromine');
+
+            new ResizeObserver(() => {
+                if (!container.clientWidth) return;
+                rxnCamera.aspect = container.clientWidth / container.clientHeight;
+                rxnCamera.updateProjectionMatrix();
+                rxnRenderer.setSize(container.clientWidth, container.clientHeight);
+            }).observe(container);
+
+            function animateRxn() {
+                requestAnimationFrame(animateRxn);
+                rxnProgress += (rxnTarget - rxnProgress) * 0.06;
+
+                if (rxnMode === 'bromine' && animParts.br1) {
+                    animParts.br1.position.set(-0.65, 1.85 - rxnProgress * 0.65, 0);
+                    animParts.br2.position.set(0.65, 1.85 - rxnProgress * 1.95, 0);
+                    if (animParts.piBond) animParts.piBond.visible = rxnProgress < 0.55;
+                    if (reagentLiquidMat) {
+                        reagentLiquidMat.color.setRGB(
+                            0.71 * (1 - rxnProgress) + 0.85 * rxnProgress,
+                            0.33 * (1 - rxnProgress) + 0.92 * rxnProgress,
+                            0.04 * (1 - rxnProgress) + 0.95 * rxnProgress
+                        );
+                        reagentLiquidMat.opacity = 0.6 - rxnProgress * 0.42;
+                    }
+                } else if (rxnMode === 'polymer' && animParts.monomers) {
+                    const spread = 1.7 - rxnProgress * 0.48;
+                    animParts.monomers[0].position.x = -spread;
+                    animParts.monomers[2].position.x = spread;
+                } else if (rxnMode === 'oxidation' && animParts.carbonylO) {
+                    animParts.carbonylO.position.y = 1.95 - rxnProgress * 0.65;
+                    if (reagentLiquidMat) {
+                        // Orange -> Emerald Green
+                        reagentLiquidMat.color.setRGB(
+                            0.98 * (1 - rxnProgress) + 0.06 * rxnProgress,
+                            0.45 * (1 - rxnProgress) + 0.72 * rxnProgress,
+                            0.09 * (1 - rxnProgress) + 0.50 * rxnProgress
+                        );
+                    }
+                } else if (rxnMode === 'ester' && animParts.waterBye) {
+                    animParts.waterBye.position.y = 0.45 + rxnProgress * 1.45;
+                    animParts.alcGroup.position.x = -rxnProgress * 0.25;
+                }
+
+                if (rxnControls) rxnControls.update();
+                rxnRenderer.render(rxnScene, rxnCamera);
+            }
+            animateRxn();
+        }
+
+        /* ---------------------------------------------------------
+           4. END-OF-CHAPTER CONCEPT CHECK QUIZ (4 MCQs + SCORE)
+           --------------------------------------------------------- */
+        const ch8QuizData = [
+            {
+                q: "1. Homologous Series (မျိုးတူစုတန်း) တစ်ခုတည်းရှိ ကပ်လျက်တည်ရှိသော အဖွဲ့ဝင်ဒြပ်ပေါင်း ၂ ခုကြားတွင် မည်သည့်အုပ်စု ကွာခြားသနည်း။",
+                options: [
+                    "–CH₃ အုပ်စု (Molar mass 15 g/mol)",
+                    "–CH₂– (Methylene group, Molar mass 14 g/mol)",
+                    "–OH အုပ်စု (Molar mass 17 g/mol)"
+                ],
+                correct: 1,
+                explanation: "Homologous series တစ်ခုရှိ ကပ်လျက်ဒြပ်ပေါင်း ၂ ခု (ဥပမာ- Methane CH₄ နှင့် Ethane C₂H₆) သည် –CH₂– အုပ်စုတစ်ခုစီ ကွာခြားပါသည်။"
+            },
+            {
+                q: "2. ဓာတ်ခွဲခန်းတွင် Ethene (C₂H₄) နှင့် Ethane (C₂H₆) ဓာတ်ငွေ့ ၂ မျိုးကို မည်သည့်ဓာတ်စမ်းပစ္စည်းဖြင့် ခွဲခြားစမ်းသပ်နိုင်သနည်း။",
+                options: [
+                    "နီညိုရောင် ဘရိုမင်းရေ — Bromine water, Br₂(aq) (Ethene သည် ချက်ချင်း အရောင်ပျောက်စေပြီး Ethane သည် အရောင်မပြောင်းပါ)",
+                    "Litmus paper အနီရောင်",
+                    "Calcium carbonate (ထုံးကျောက်မှုန့်)"
+                ],
+                correct: 0,
+                explanation: "Ethene သည် C=C နှစ်ထပ်နှောင်ကြိုးပါဝင်သော Unsaturated hydrocarbon ဖြစ်၍ Br₂(aq) နှင့် ထပ်ပေါင်းဓာတ်ပြုကာ နီညိုရောင်ကို ချက်ချင်း အရောင်ပျောက်စေပါသည်။"
+            },
+            {
+                q: "3. ဂလူးကို့စ် (Glucose) ကို Yeast (တဆေး) ဖြင့် ကဇော်ဖောက်၍ Ethanol ထုတ်လုပ်ရာတွင် အဘယ်ကြောင့် လေမဲ့အခြေအနေ (Anaerobic condition) လိုအပ်သနည်း။",
+                options: [
+                    "လေထဲရှိ နိုက်ထရိုဂျင်နှင့် ဓာတ်ပြုမည်စိုးသောကြောင့်",
+                    "လေထဲရှိ အောက်ဆီဂျင် (O₂) ဝင်ရောက်ပါက Ethanol သည် Ethanoic acid (ဗနီဂါ) အဖြစ် ဓာတ်တိုးသွားမည်ဖြစ်သောကြောင့်",
+                    "CO₂ ဓာတ်ငွေ့ မထွက်စေရန် ဖြစ်သောကြောင့်"
+                ],
+                correct: 1,
+                explanation: "လေ (O₂) ဝင်ရောက်ပါက အေရိုးဗစ်ဘက်တီးရီးယားများကြောင့် Ethanol သည် Ethanoic acid (CH₃COOH) အဖြစ် ဓာတ်တိုးပျက်စီးသွားပါမည်။"
+            },
+            {
+                q: "4. Ethanol (C₂H₅OH) နှင့် Ethanoic acid (CH₃COOH) တို့ကို Conc. H₂SO₄ ဓာတ်ကူပစ္စည်းဖြင့် အပူပေးပါက မည်သည့် သစ်သီးရနံ့မွှေးသော ဒြပ်ပေါင်း ဖြစ်ပေါ်သနည်း။",
+                options: [
+                    "Ethyl ethanoate (CH₃COOC₂H₅ — Ester) နှင့် ရေ (H₂O)",
+                    "Sodium ethoxide (C₂H₅ONa)",
+                    "1,2-dibromoethane (C₂H₄Br₂)"
+                ],
+                correct: 0,
+                explanation: "Carboxylic acid နှင့် Alcohol တို့ ပေါင်းစည်းဓာတ်ပြုခြင်း (Esterification) မှ သစ်သီးရနံ့မွှေးသော Ethyl ethanoate (CH₃COOC₂H₅) အက်စတာ ဖြစ်ပေါ်ပါသည်။"
+            }
+        ];
+
+        const ch8AnsweredState = {};
+
+        function renderCh8Quiz() {
+            const box = document.getElementById('ch8-quiz-container');
+            box.innerHTML = ch8QuizData.map((item, qIdx) => `
+                <div class="p-4 sm:p-5 rounded-xl bg-org-900/95 border border-slate-800 space-y-3">
+                    <div class="text-sm sm:text-base font-semibold text-white myanmar-text">${item.q}</div>
+                    <div class="grid grid-cols-1 gap-2">
+                        ${item.options.map((opt, oIdx) => `
+                            <button onclick="checkCh8Answer(${qIdx}, ${oIdx}, this)"
+                                class="ch8-opt-${qIdx} text-left px-4 py-2.5 rounded-xl bg-org-950 hover:bg-slate-900 border border-slate-800 text-xs sm:text-sm text-slate-200 myanmar-text transition">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="ch8-exp-${qIdx}" class="hidden p-3 rounded-xl text-xs sm:text-sm myanmar-text"></div>
+                </div>
+            `).join('');
+        }
+
+        window.checkCh8Answer = function(qIdx, oIdx, btnEl) {
+            const item = ch8QuizData[qIdx];
+            const expEl = document.getElementById(`ch8-exp-${qIdx}`);
+            const allBtns = document.querySelectorAll(`.ch8-opt-${qIdx}`);
+
+            allBtns.forEach((b, idx) => {
+                b.classList.remove('border-emerald-400', 'bg-emerald-500/20', 'border-rose-500', 'bg-rose-500/20');
+                if (idx === item.correct) {
+                    b.classList.add('border-emerald-400', 'bg-emerald-500/20', 'text-emerald-200');
+                }
+            });
+
+            if (oIdx === item.correct) {
+                ch8AnsweredState[qIdx] = 1;
+                expEl.className = "p-3 rounded-xl bg-emerald-950/80 border border-emerald-500/50 text-emerald-200 text-xs sm:text-sm myanmar-text";
+                expEl.innerHTML = `✅ <strong>မှန်ကန်ပါသည်!</strong> ${item.explanation}`;
+            } else {
+                if (ch8AnsweredState[qIdx] === undefined) ch8AnsweredState[qIdx] = 0;
+                btnEl.classList.add('border-rose-500', 'bg-rose-500/20', 'text-rose-200');
+                expEl.className = "p-3 rounded-xl bg-rose-950/80 border border-rose-500/50 text-rose-200 text-xs sm:text-sm myanmar-text";
+                expEl.innerHTML = `❌ <strong>ပြန်လည်စဉ်းစားကြည့်ပါဗျာ။</strong> ${item.explanation}`;
+            }
+            expEl.classList.remove('hidden');
+
+            const answeredCount = Object.keys(ch8AnsweredState).length;
+            const totalScore = Object.values(ch8AnsweredState).reduce((a, b) => a + b, 0);
+            document.getElementById('ch8-score-badge').textContent = `Answered: ${answeredCount} / 4 • Score: ${totalScore}`;
+        };
+
+        window.addEventListener('load', () => {
+            initMol3D();
+            initRxn3D();
+            renderCh8Quiz();
+        });
+    </script>
+</body>
+</html>
