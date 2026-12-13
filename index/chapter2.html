@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="my" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 2: Stoichiometry — Grade 11 Chemistry 3D Lab</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Three.js for Interactive 3D Simulations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- Google Fonts: Inter, JetBrains Mono & Noto Sans Myanmar / Padauk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+Myanmar:wght@300;400;500;600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans Myanmar', 'Padauk', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                        myanmar: ['Noto Sans Myanmar', 'Padauk', 'sans-serif']
+                    },
+                    colors: {
+                        forest: {
+                            850: '#0d261e',
+                            900: '#081b15',
+                            950: '#04100c'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', 'Noto Sans Myanmar', sans-serif;
+            overflow-x: hidden;
+        }
+        .myanmar-text {
+            line-height: 1.9;
+            letter-spacing: 0.01em;
+        }
+        .glass-panel {
+            background: rgba(8, 27, 21, 0.80);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(16, 185, 129, 0.22);
+        }
+        .formula-box {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(245, 158, 11, 0.08));
+            border-left: 4px solid #10b981;
+        }
+        .gold-box {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(16, 185, 129, 0.06));
+            border-left: 4px solid #f59e0b;
+        }
+        /* Custom Range Slider (Emerald & Gold) */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 18px;
+            width: 18px;
+            border-radius: 50%;
+            background: #f59e0b;
+            border: 2px solid #fef3c7;
+            cursor: pointer;
+            margin-top: -6px;
+            box-shadow: 0 0 10px rgba(245, 158, 11, 0.65);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            background: #13392d;
+            border-radius: 3px;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #04100c; }
+        ::-webkit-scrollbar-thumb { background: #13392d; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #10b981; }
+    </style>
+</head>
+<body class="bg-forest-950 text-emerald-50 min-h-screen flex flex-col">
+
+    <!-- Sticky Top Navigation Bar -->
+    <nav class="sticky top-0 z-50 bg-forest-950/90 backdrop-blur-md border-b border-emerald-900/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 gap-2">
+                <!-- Left: Back to Index & Chapter 1 -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <a href="index.html" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-forest-900 hover:bg-emerald-900/60 border border-emerald-800/80 text-xs sm:text-sm font-medium text-emerald-300 transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"></path></svg>
+                        <span>မာတိကာ <span class="hidden md:inline text-emerald-400/70">(Index)</span></span>
+                    </a>
+                    <a href="chapter1.html" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-forest-900 hover:bg-emerald-900/60 border border-emerald-800/60 text-xs font-medium text-amber-300 transition" title="Previous: Chapter 1">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                        <span>Ch 1</span>
+                    </a>
+                </div>
+
+                <!-- Center: Quick Section Jump Pills (Desktop) -->
+                <div class="hidden lg:flex items-center space-x-1.5 bg-forest-900/90 p-1.5 rounded-xl border border-emerald-900">
+                    <a href="#sec-2-1" class="px-3 py-1 rounded-lg text-xs font-medium text-emerald-200/80 hover:text-amber-300 hover:bg-emerald-900/50 transition">2.1 Sig Figs & Units</a>
+                    <a href="#sec-2-2" class="px-3 py-1 rounded-lg text-xs font-medium text-emerald-200/80 hover:text-amber-300 hover:bg-emerald-900/50 transition">2.2 Mole & Hydrates</a>
+                    <a href="#sec-2-3" class="px-3 py-1 rounded-lg text-xs font-medium text-emerald-200/80 hover:text-amber-300 hover:bg-emerald-900/50 transition">2.3 3D Limiting Reactant</a>
+                    <a href="#sec-2-4" class="px-3 py-1 rounded-lg text-xs font-medium text-emerald-200/80 hover:text-amber-300 hover:bg-emerald-900/50 transition">2.4 3D Titration Lab</a>
+                    <a href="#sec-2-5" class="px-3 py-1 rounded-lg text-xs font-medium text-emerald-200/80 hover:text-amber-300 hover:bg-emerald-900/50 transition">Concept Map & Quiz</a>
+                </div>
+
+                <!-- Right: Next Chapter -->
+                <a href="chapter3.html" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-amber-600 hover:from-emerald-500 hover:to-amber-500 text-xs sm:text-sm font-semibold text-white shadow-md shadow-emerald-600/25 transition shrink-0">
+                    <span>Chapter 3 <span class="hidden sm:inline">: Redox</span></span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                </a>
+            </div>
+
+            <!-- Mobile Section Jump Bar -->
+            <div class="flex lg:hidden overflow-x-auto py-2 space-x-2 border-t border-emerald-900/60 text-xs">
+                <a href="#sec-2-1" class="px-3 py-1.5 rounded-lg bg-forest-900 text-amber-300 whitespace-nowrap border border-emerald-900">2.1 Sig Figs</a>
+                <a href="#sec-2-2" class="px-3 py-1.5 rounded-lg bg-forest-900 text-emerald-200 whitespace-nowrap border border-emerald-900">2.2 Mole & Hydrates</a>
+                <a href="#sec-2-3" class="px-3 py-1.5 rounded-lg bg-forest-900 text-emerald-200 whitespace-nowrap border border-emerald-900">2.3 3D Limiting Reactant</a>
+                <a href="#sec-2-4" class="px-3 py-1.5 rounded-lg bg-forest-900 text-emerald-200 whitespace-nowrap border border-emerald-900">2.4 3D Titration</a>
+                <a href="#sec-2-5" class="px-3 py-1.5 rounded-lg bg-forest-900 text-emerald-200 whitespace-nowrap border border-emerald-900">Quiz</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Chapter Header Banner -->
+    <header class="relative overflow-hidden border-b border-emerald-900/80 bg-gradient-to-b from-forest-900 via-forest-950 to-forest-950 py-12 sm:py-16">
+        <!-- Decorative Background Glow -->
+        <div class="absolute -top-24 right-10 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 left-10 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-wrap items-center gap-3 mb-4">
+                <span class="px-3 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-mono text-xs font-bold uppercase tracking-wider">
+                    CHAPTER 02 • GRADE 11 CHEMISTRY
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-medium">
+                    Quantitative Chemistry Lab
+                </span>
+                <span class="text-xs text-emerald-300/70">Textbook Reference: Pages 29 – 60</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+                Stoichiometry
+            </h1>
+            <h2 class="text-xl sm:text-2xl font-bold text-amber-400 mt-2 myanmar-text">
+                ဓာတုသင်္ချာနှင့် ဓာတ်ပြုပစ္စည်း အချိုးအစား တွက်ချက်ခြင်း
+            </h2>
+
+            <p class="mt-5 text-emerald-100/90 text-sm sm:text-base myanmar-text max-w-4xl">
+                <strong>Stoichiometry</strong> ဟူသော စကားလုံးသည် ဂရိဘာသာစကား <em>stoicheion</em> (ဒြပ်စင်) နှင့် <em>metron</em> (တိုင်းတာခြင်း) တို့မှ ဆင်းသက်လာပြီး ဓာတုဓာတ်ပြုမှုတစ်ခုအတွင်း ပါဝင်ဓာတ်ပြုသည့် ပစ္စည်းများနှင့် ဖြစ်ပေါ်လာသော ထွက်ကုန်ပစ္စည်းများ၏ ဒြပ်ထု၊ မိုးလ် (Mole) နှင့် ထုထည် အချိုးအစားများကို တိကျစွာ တွက်ချက်သော ပညာရပ်ဖြစ်ပါသည်။ ဤအခန်းတွင် <strong>3D Molecular Limiting Reactant Lab</strong> နှင့် <strong>3D Acid-Base Titration Lab</strong> တို့ဖြင့် လက်တွေ့မြင်သာအောင် လေ့လာကြပါမည်ဗျာ။
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Conceptual Content -->
+    <main class="max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-16">
+
+        <!-- =========================================================
+             SECTION 2.1: MEASURABLE STANDARD VARIABLES & SIG FIGS
+             ========================================================= -->
+        <section id="sec-2-1" class="scroll-mt-24 space-y-6">
+            <div class="flex items-center gap-3 border-b border-emerald-900 pb-3">
+                <span class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-mono font-bold flex items-center justify-center">2.1</span>
+                <div>
+                    <h2 class="text-2xl font-bold text-white">Measurable Standard Variables & Significant Figures</h2>
+                    <p class="text-sm text-amber-300 myanmar-text">စံသတ်မှတ်ထားသော တိုင်းတာမှုယူနစ်များနှင့် အရာရောက်ဂဏန်းများ</p>
+                </div>
+            </div>
+
+            <!-- SI Units & Prefixes Table -->
+            <div class="glass-panel rounded-2xl p-6 space-y-5">
+                <p class="text-emerald-100 text-sm sm:text-base myanmar-text">
+                    သိပ္ပံပညာရှင်များသည် တစ်ကမ္ဘာလုံး တစ်ပြေးညီ နားလည်စေရန် <strong>SI Base Units</strong> (အခြေခံယူနစ် ၇ မျိုး) နှင့် အတိုင်းအတာ အကြီး/အသေး ပြောင်းလဲရန် <strong>Metric Prefixes</strong> များကို အသုံးပြုကြပါသည်-
+                </p>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-center font-mono text-xs">
+                    <div class="p-3 rounded-xl bg-forest-900 border border-emerald-800/80">
+                        <div class="text-amber-400 font-bold text-sm">kilo (k)</div>
+                        <div class="text-white mt-1">10³</div>
+                        <div class="text-[10px] text-emerald-300/70 mt-0.5">1000</div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-forest-900 border border-emerald-800/80">
+                        <div class="text-emerald-400 font-bold text-sm">deci (d)</div>
+                        <div class="text-white mt-1">10⁻¹</div>
+                        <div class="text-[10px] text-emerald-300/70 mt-0.5">0.1</div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-forest-900 border border-emerald-800/80">
+                        <div class="text-emerald-400 font-bold text-sm">centi (c)</div>
+                        <div class="text-white mt-1">10⁻²</div>
+                        <div class="text-[10px] text-emerald-300/70 mt-0.5">0.01</div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-forest-900 border border-emerald-800/80">
+                        <div class="text-emerald-400 font-bold text-sm">milli (m)</div>
+                        <div class="text-white mt-1">10⁻³</div>
+                        <div class="text-[10px] text-emerald-300/70 mt-0.5">0.001</div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-forest-900 border border-emerald-800/80">
+                        <div class="text-amber-400 font-bold text-sm">micro (μ)</div>
+                        <div class="text-white mt-1">10⁻⁶</div>
+                        <div class="text-[10px] text-emerald-300/70 mt-0.5">0.000001</div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-forest-900 border border-emerald-800/80">
+                        <div class="text-amber-400 font-bold text-sm">nano (n)</div>
+                        <div class="text-white mt-1">10⁻⁹</div>
+                        <div class="text-[10px] text-emerald-300/70 mt-0.5">10⁻⁹</div>
+                    </div>
+                </div>
+
+                <!-- 5 Rules of Significant Figures -->
+                <div class="pt-3 border-t border-emerald-900/80 space-y-3">
+                    <h3 class="text-lg font-bold text-white">Rules for Significant Figures (အရာရောက်ဂဏန်း သတ်မှတ်ခြင်း စည်းမျဉ်း ၅ ချက်)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs sm:text-sm">
+                        <div class="p-3.5 rounded-xl bg-forest-900/90 border border-emerald-800/70 myanmar-text">
+                            <span class="text-amber-400 font-bold">1. Non-zero digits:</span> သုညမဟုတ်သော ဂဏန်းတိုင်း (1–9) သည် အရာရောက်ဂဏန်း ဖြစ်သည်။ <br><code class="text-emerald-300">24.85 → 4 sig figs</code>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-forest-900/90 border border-emerald-800/70 myanmar-text">
+                            <span class="text-amber-400 font-bold">2. Captive zeros:</span> သုညမဟုတ်သော ဂဏန်းနှစ်ခုကြားရှိ သုညတိုင်းသည် အရာရောက်ဂဏန်း ဖြစ်သည်။ <br><code class="text-emerald-300">3005 → 4 sig figs</code>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-forest-900/90 border border-emerald-800/70 myanmar-text">
+                            <span class="text-amber-400 font-bold">3. Leading zeros:</span> ဂဏန်း၏ ရှေ့ဆုံးမှ သုညများသည် အရာရောက်ဂဏန်း <strong>မဟုတ်ပါ</strong> (နေရာပြရုံသာ)။ <br><code class="text-emerald-300">0.0042 → 2 sig figs</code>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-forest-900/90 border border-emerald-800/70 myanmar-text">
+                            <span class="text-amber-400 font-bold">4. Trailing zeros (with decimal):</span> ဒသမပါသော ကိန်း၏ နောက်ဆုံးသုညများသည် အရာရောက်ဂဏန်း ဖြစ်သည်။ <br><code class="text-emerald-300">12.00 → 4 sig figs</code>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-forest-900/90 border border-emerald-800/70 md:col-span-2 myanmar-text">
+                            <span class="text-amber-400 font-bold">5. Trailing zeros (without decimal):</span> ဒသမမပါသော ကိန်းပြည့်၏ နောက်ဆုံးသုညများသည် မသေချာသဖြင့် Scientific Notation ဖြင့် ရေးသားရသည်။ <br><code class="text-emerald-300">2.50 × 10³ → 3 sig figs</code>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- INTERACTIVE WIDGET: SIGNIFICANT FIGURES ANALYZER -->
+                <div class="p-5 rounded-2xl bg-forest-950 border border-amber-500/30 space-y-3">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <span class="text-xs font-mono font-bold uppercase text-amber-400">Interactive Tool</span>
+                            <h4 class="text-base font-bold text-white">Significant Figures Analyzer (အရာရောက်ဂဏန်း စစ်ဆေးစက်)</h4>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 text-xs">
+                            <button onclick="testSigFig('0.00450')" class="px-2.5 py-1 rounded-lg bg-forest-900 hover:bg-emerald-900 border border-emerald-800 font-mono text-emerald-300">0.00450</button>
+                            <button onclick="testSigFig('105.08')" class="px-2.5 py-1 rounded-lg bg-forest-900 hover:bg-emerald-900 border border-emerald-800 font-mono text-emerald-300">105.08</button>
+                            <button onclick="testSigFig('7000')" class="px-2.5 py-1 rounded-lg bg-forest-900 hover:bg-emerald-900 border border-emerald-800 font-mono text-emerald-300">7000</button>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
+                        <input type="text" id="sigfig-input" value="0.00450" placeholder="Enter a number (e.g., 0.02050)" 
+                            class="flex-grow px-4 py-2.5 rounded-xl bg-forest-900 border border-emerald-700 font-mono text-base text-white focus:outline-none focus:border-amber-400">
+                        <div id="sigfig-result" class="px-4 py-2.5 rounded-xl bg-emerald-950/90 border border-emerald-500/40 font-mono text-sm text-amber-300 flex items-center justify-between gap-4">
+                            <!-- Filled by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 2.2: COMPOSITION STOICHIOMETRY (MOLE & HYDRATES)
+             ========================================================= -->
+        <section id="sec-2-2" class="scroll-mt-24 space-y-6">
+            <div class="flex items-center gap-3 border-b border-emerald-900 pb-3">
+                <span class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-300 font-mono font-bold flex items-center justify-center">2.2</span>
+                <div>
+                    <h2 class="text-2xl font-bold text-white">Composition Stoichiometry: The Mole & Hydrated Salts</h2>
+                    <p class="text-sm text-emerald-300 myanmar-text">မိုးလ် (Mole) သဘောတရား၊ မိုလာဒြပ်ထုနှင့် ပုံဆောင်ရေပါဆားများ</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Mole Concept Explanation -->
+                <div class="lg:col-span-6 glass-panel rounded-2xl p-6 space-y-4">
+                    <h3 class="text-lg font-bold text-white">1. The Mole Concept & Avogadro's Constant</h3>
+                    <p class="text-xs sm:text-sm text-emerald-100 myanmar-text">
+                        အက်တမ်နှင့် မော်လီကျူးများသည် အလွန်သေးငယ်လွန်းသဖြင့် ဓာတုဗေဒတွင် အရေအတွက်ကို တိုင်းတာရန် <strong>Mole ($\text{mol}$)</strong> ယူနစ်ကို အသုံးပြုပါသည်။ $1\text{ mole}$ တိုင်းတွင် <strong>Avogadro's Number ($N_A = 6.02 \times 10^{23}$)</strong> မျှသော အမှုန် (Atoms, Molecules, or Ions) အရေအတွက် ပါဝင်ပါသည်။
+                    </p>
+                    <div class="formula-box p-3.5 rounded-xl font-mono text-xs sm:text-sm text-emerald-200 space-y-1.5">
+                        <div>• Moles (n) = Mass (m) / Molar Mass (M)</div>
+                        <div>• Particles (N) = n × 6.02 × 10²³</div>
+                        <div>• Gas Volume at STP = n × 22.4 dm³</div>
+                    </div>
+                    <p class="text-xs text-emerald-200/80 myanmar-text">
+                        <strong>ဥပမာ-</strong> ရေ ($\text{H}_2\text{O}$) $1\text{ mol}$ ($18\text{ g}$) တွင် $\text{H}_2\text{O}$ မော်လီကျူးပေါင်း $6.02 \times 10^{23}$ ခု ပါဝင်ပါသည်။
+                    </p>
+                </div>
+
+                <!-- SVG Diagram: The Mole Bridge (Mass <-> Moles <-> Particles / Gas Vol) -->
+                <div class="lg:col-span-6 glass-panel rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-base font-bold text-amber-300 mb-1">The Central Mole Bridge (မိုးလ် ဆက်သွယ်မှု တံတား)</h3>
+                        <p class="text-xs text-emerald-200/80 myanmar-text mb-3">
+                            မည်သည့်ယူနစ်သို့ ပြောင်းလဲတွက်ချက်သည်ဖြစ်စေ <strong>Mole ($n$)</strong> ကို ဗဟိုထား၍ ဖြတ်သန်းတွက်ချက်ရပါမည်-
+                        </p>
+                    </div>
+                    <div class="bg-forest-950 rounded-xl p-3 border border-emerald-900">
+                        <svg viewBox="0 0 420 210" class="w-full h-auto">
+                            <!-- Center Node: MOLES -->
+                            <rect x="155" y="78" width="110" height="50" rx="12" fill="#059669" stroke="#fbbf24" stroke-width="2.5"/>
+                            <text x="210" y="102" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle">MOLES (n)</text>
+                            <text x="210" y="118" fill="#fef3c7" font-size="9" text-anchor="middle">Central Hub</text>
+
+                            <!-- Left Node: MASS (g) -->
+                            <rect x="12" y="78" width="95" height="50" rx="10" fill="#0d261e" stroke="#34d399" stroke-width="1.5"/>
+                            <text x="60" y="102" fill="#34d399" font-size="12" font-weight="bold" text-anchor="middle">MASS (g)</text>
+                            <text x="60" y="117" fill="#a7f3d0" font-size="9" text-anchor="middle">Grams</text>
+
+                            <!-- Right Node: PARTICLES -->
+                            <rect x="313" y="78" width="95" height="50" rx="10" fill="#0d261e" stroke="#fbbf24" stroke-width="1.5"/>
+                            <text x="360" y="102" fill="#fbbf24" font-size="11" font-weight="bold" text-anchor="middle">PARTICLES</text>
+                            <text x="360" y="117" fill="#fde68a" font-size="9" text-anchor="middle">Atoms / Molecules</text>
+
+                            <!-- Bottom Node: GAS VOLUME (STP) -->
+                            <rect x="145" y="162" width="130" height="40" rx="10" fill="#0d261e" stroke="#38bdf8" stroke-width="1.5"/>
+                            <text x="210" y="182" fill="#38bdf8" font-size="11" font-weight="bold" text-anchor="middle">GAS VOL (dm³)</text>
+                            <text x="210" y="195" fill="#bae6fd" font-size="8.5" text-anchor="middle">at STP (22.4 dm³)</text>
+
+                            <!-- Arrows Left <-> Center -->
+                            <line x1="108" y1="94" x2="152" y2="94" stroke="#34d399" stroke-width="1.5"/>
+                            <polygon points="154,94 147,90 147,98" fill="#34d399"/>
+                            <text x="130" y="88" fill="#a7f3d0" font-size="9" text-anchor="middle" font-family="JetBrains Mono">÷ M</text>
+
+                            <line x1="152" y1="112" x2="108" y2="112" stroke="#34d399" stroke-width="1.5"/>
+                            <polygon points="106,112 113,108 113,116" fill="#34d399"/>
+                            <text x="130" y="124" fill="#a7f3d0" font-size="9" text-anchor="middle" font-family="JetBrains Mono">× M</text>
+
+                            <!-- Arrows Center <-> Right -->
+                            <line x1="266" y1="94" x2="310" y2="94" stroke="#fbbf24" stroke-width="1.5"/>
+                            <polygon points="312,94 305,90 305,98" fill="#fbbf24"/>
+                            <text x="288" y="88" fill="#fde68a" font-size="9" text-anchor="middle" font-family="JetBrains Mono">× N_A</text>
+
+                            <line x1="310" y1="112" x2="266" y2="112" stroke="#fbbf24" stroke-width="1.5"/>
+                            <polygon points="264,112 271,108 271,116" fill="#fbbf24"/>
+                            <text x="288" y="124" fill="#fde68a" font-size="9" text-anchor="middle" font-family="JetBrains Mono">÷ N_A</text>
+
+                            <!-- Arrows Center <-> Bottom -->
+                            <line x1="200" y1="129" x2="200" y2="159" stroke="#38bdf8" stroke-width="1.5"/>
+                            <polygon points="200,161 196,154 204,154" fill="#38bdf8"/>
+                            <text x="176" y="148" fill="#bae6fd" font-size="8.5" font-family="JetBrains Mono">×22.4</text>
+
+                            <line x1="220" y1="159" x2="220" y2="129" stroke="#38bdf8" stroke-width="1.5"/>
+                            <polygon points="220,127 216,134 224,134" fill="#38bdf8"/>
+                            <text x="245" y="148" fill="#bae6fd" font-size="8.5" font-family="JetBrains Mono">÷22.4</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hydrated Salts & Water of Crystallisation Diagram -->
+            <div class="glass-panel rounded-2xl p-6">
+                <h3 class="text-lg font-bold text-white mb-1">2. Hydrated Salts & Water of Crystallisation (ပုံဆောင်ရေပါဆားများ)</h3>
+                <p class="text-xs sm:text-sm text-emerald-100 myanmar-text mb-4">
+                    အချို့သော အိုင်းယွန်းဆားပုံဆောင်ခဲများတွင် ရေမော်လီကျူးများ တိကျသော အချိုးအစားဖြင့် ပေါင်းစပ်ပါဝင်နေတတ်သည် (<strong>Hydrated Salts</strong>)။ ၎င်းတို့ကို အပူပေးလိုက်သောအခါ ပုံဆောင်ရေ (<strong>Water of Crystallisation</strong>) များ အငွေ့ပျံထွက်သွားပြီး ရေမဲ့ဆားမှုန့် (<strong>Anhydrous Salt</strong>) အဖြစ်သို့ ပြောင်းလဲသွားပါသည်-
+                </p>
+
+                <div class="bg-forest-950 rounded-xl p-4 border border-emerald-900 overflow-x-auto">
+                    <svg viewBox="0 0 660 130" class="w-full min-w-[540px] h-auto">
+                        <!-- Left: Blue Hydrated CuSO4.5H2O -->
+                        <rect x="20" y="18" width="180" height="82" rx="12" fill="#1d4ed8" fill-opacity="0.25" stroke="#3b82f6" stroke-width="2"/>
+                        <polygon points="90,45 110,35 130,45 125,70 95,70" fill="#2563eb" stroke="#93c5fd" stroke-width="1.5"/>
+                        <text x="110" y="90" fill="#93c5fd" font-size="11" font-weight="bold" text-anchor="middle">CuSO₄ · 5H₂O (Blue Crystal)</text>
+
+                        <!-- Arrow with Heat -->
+                        <line x1="215" y1="58" x2="315" y2="58" stroke="#f59e0b" stroke-width="2.5"/>
+                        <polygon points="320,58 310,52 310,64" fill="#f59e0b"/>
+                        <text x="265" y="46" fill="#fbbf24" font-size="11" font-weight="bold" text-anchor="middle">🔥 Heat (Δ)</text>
+                        <text x="265" y="76" fill="#a7f3d0" font-size="9.5" text-anchor="middle">- 5H₂O (steam)</text>
+
+                        <!-- Right: White Anhydrous CuSO4 + 5H2O -->
+                        <rect x="335" y="18" width="175" height="82" rx="12" fill="#334155" fill-opacity="0.35" stroke="#e2e8f0" stroke-width="2"/>
+                        <path d="M 390 70 Q 422 45 455 70 Z" fill="#f8fafc"/>
+                        <text x="422" y="90" fill="#f8fafc" font-size="11" font-weight="bold" text-anchor="middle">CuSO₄ (White Powder)</text>
+
+                        <text x="530" y="63" fill="#fbbf24" font-size="16" font-weight="bold">+</text>
+
+                        <rect x="550" y="28" width="95" height="62" rx="10" fill="#065f46" fill-opacity="0.3" stroke="#34d399" stroke-width="1.5"/>
+                        <text x="597" y="56" fill="#34d399" font-size="12" font-weight="bold" text-anchor="middle">5 H₂O (g)</text>
+                        <text x="597" y="73" fill="#a7f3d0" font-size="9" text-anchor="middle">Evaporated</text>
+                    </svg>
+                    <div class="text-center text-xs font-mono text-amber-300 mt-1">
+                        % Water of Crystallisation = [ Mass of Water Lost / Mass of Hydrated Salt ] × 100%
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 2.3: REACTION STOICHIOMETRY & 3D LIMITING REACTANT LAB
+             ========================================================= -->
+        <section id="sec-2-3" class="scroll-mt-24 space-y-6">
+            <div class="flex items-center gap-3 border-b border-emerald-900 pb-3">
+                <span class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-mono font-bold flex items-center justify-center">2.3</span>
+                <div>
+                    <h2 class="text-2xl font-bold text-white">Reaction Stoichiometry & Limiting Reactants</h2>
+                    <p class="text-sm text-amber-300 myanmar-text">ဓာတုနိယာမ (၃) ခု၊ ကန့်သတ်ဓာတ်ပြုပစ္စည်း (Limiting Reactant) နှင့် အထွက်နှုန်းရာခိုင်နှုန်း</p>
+                </div>
+            </div>
+
+            <!-- Three Chemical Laws -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="glass-panel rounded-2xl p-5">
+                    <div class="text-xs font-mono font-bold text-emerald-400 mb-1">LAW 01</div>
+                    <h3 class="text-base font-bold text-white">Conservation of Mass</h3>
+                    <p class="text-xs text-emerald-100/85 myanmar-text mt-2">
+                        ဓာတုဓာတ်ပြုမှုတစ်ခုတွင် ဒြပ်ထုကို အသစ်ဖန်တီး၍မရသလို ဖျက်ဆီး၍လည်း မရပါ။ ဓာတ်ပြုပစ္စည်းများ၏ စုစုပေါင်းဒြပ်ထုနှင့် ထွက်ကုန်များ၏ စုစုပေါင်းဒြပ်ထု အမြဲတူညီသည်။
+                    </p>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-5">
+                    <div class="text-xs font-mono font-bold text-amber-400 mb-1">LAW 02</div>
+                    <h3 class="text-base font-bold text-white">Definite Proportions</h3>
+                    <p class="text-xs text-emerald-100/85 myanmar-text mt-2">
+                        ဓာတုဒြပ်ပေါင်းတစ်ခုတည်းတွင် ပါဝင်သော ဒြပ်စင်များသည် မည်သည့်နေရာမှ ရရှိသည်ဖြစ်စေ တူညီသော ဒြပ်ထုအချိုးဖြင့်သာ အမြဲပေါင်းစပ်ပါဝင်သည်။ (ဥပမာ- $\text{H}_2\text{O}$ တွင် $\text{H}:\text{O} = 1:8$)
+                    </p>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-5">
+                    <div class="text-xs font-mono font-bold text-emerald-400 mb-1">LAW 03</div>
+                    <h3 class="text-base font-bold text-white">Multiple Proportions</h3>
+                    <p class="text-xs text-emerald-100/85 myanmar-text mt-2">
+                        ဒြပ်စင်နှစ်မျိုး ပေါင်းစပ်၍ ဒြပ်ပေါင်းတစ်မျိုးထက်ပို၍ ဖြစ်ပေါ်လျှင် ပထမဒြပ်စင်၏ ကိန်းသေဒြပ်ထုနှင့် ပေါင်းစပ်သော ဒုတိယဒြပ်စင်၏ ဒြပ်ထုများသည် ကိန်းပြည့်အချိုးငယ်များ ဖြစ်ကြသည်။ (ဥပမာ- $\text{CO}$ နှင့် $\text{CO}_2$)
+                    </p>
+                </div>
+            </div>
+
+            <!-- Limiting Reactant & Percentage Yield Conceptual Article -->
+            <div class="glass-panel rounded-2xl p-6 space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-2">
+                        <h3 class="text-lg font-bold text-amber-300">Limiting Reactant vs. Excess Reactant</h3>
+                        <p class="text-xs sm:text-sm text-emerald-100 myanmar-text">
+                            • <strong>Limiting Reactant (ကန့်သတ်ဓာတ်ပြုပစ္စည်း):</strong> ဓာတ်ပြုမှုအတွင်း <strong>အရင်ဆုံး ကုန်ခမ်းသွားသော</strong> ဓာတ်ပြုပစ္စည်း ဖြစ်သည်။ ၎င်းကုန်သွားသည်နှင့် ဓာတ်ပြုမှု ရပ်တန့်သွားသဖြင့် ထွက်ကုန်ပမာဏကို ၎င်းကသာ ဆုံးဖြတ်ပေးပါသည်။<br>
+                            • <strong>Excess Reactant (ပိုလျှံဓာတ်ပြုပစ္စည်း):</strong> ဓာတ်ပြုမှု ပြီးဆုံးသည့်အခါ ဓာတ်မပြုဘဲ <strong>ကျန်ရှိနေသော</strong> ပစ္စည်း ဖြစ်သည်။
+                        </p>
+                    </div>
+                    <div class="space-y-3">
+                        <h3 class="text-lg font-bold text-emerald-300">Percentage Yield & Percentage Purity</h3>
+                        <div class="formula-box p-3 rounded-xl font-mono text-xs text-emerald-200 space-y-1.5">
+                            <div>% Yield = (Actual Yield / Theoretical Yield) × 100%</div>
+                            <div>% Purity = (Mass of Pure Substance / Mass of Sample) × 100%</div>
+                        </div>
+                        <p class="text-xs text-emerald-200/80 myanmar-text">
+                            လက်တွေ့ဓာတ်ခွဲခန်းတွင် ထွက်ရှိသော ပမာဏ (Actual Yield) သည် ဘေးထွက်ဓာတ်ပြုမှုများနှင့် အလေအလွင့်များကြောင့် သီအိုရီအရ တွက်ချက်ရရှိသော ပမာဏ (Theoretical Yield) ထက် အမြဲနည်းပါးလေ့ရှိသည်။
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- INTERACTIVE 3D SIMULATION #1: LIMITING REACTANT MOLECULAR CHAMBER (N2 + 3H2 -> 2NH3) -->
+            <div class="glass-panel rounded-2xl overflow-hidden border border-amber-500/35 shadow-2xl">
+                <div class="bg-forest-900/95 px-6 py-4 border-b border-emerald-900 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-wider text-amber-400 font-bold">Interactive 3D Lab 01 • Haber Synthesis</span>
+                        <h3 class="text-lg font-bold text-white">3D Limiting Reactant Chamber: $\text{N}_2 + 3\text{H}_2 \rightarrow 2\text{NH}_3$</h3>
+                    </div>
+                    <div class="text-xs text-emerald-300/80 flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+                        <span>Drag to rotate 3D reactor chamber</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    <!-- 3D Canvas -->
+                    <div class="lg:col-span-7 relative bg-forest-950 min-h-[360px] sm:min-h-[410px] flex flex-col">
+                        <div id="limiting-canvas" class="w-full h-full flex-grow cursor-grab active:cursor-grabbing"></div>
+                        
+                        <!-- Legend Overlay -->
+                        <div class="absolute top-3 left-3 flex flex-wrap gap-2 pointer-events-none text-xs">
+                            <span class="px-2.5 py-1 rounded-lg bg-forest-900/90 border border-emerald-700/80 flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-blue-400 inline-block"></span> $\text{N}_2$ (Blue)
+                            </span>
+                            <span class="px-2.5 py-1 rounded-lg bg-forest-900/90 border border-emerald-700/80 flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-amber-300 inline-block"></span> $\text{H}_2$ (Gold)
+                            </span>
+                            <span class="px-2.5 py-1 rounded-lg bg-forest-900/90 border border-emerald-700/80 flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span> $\text{NH}_3$ Product
+                            </span>
+                        </div>
+
+                        <!-- Reaction Result Banner -->
+                        <div id="limiting-banner" class="absolute bottom-3 left-3 right-3 px-3.5 py-2 rounded-xl bg-forest-900/95 border border-amber-500/40 text-xs text-emerald-100 backdrop-blur-sm myanmar-text">
+                            <!-- Updated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Controls & Stoichiometry Breakdown -->
+                    <div class="lg:col-span-5 p-5 sm:p-6 bg-forest-900/60 border-t lg:border-t-0 lg:border-l border-emerald-900 flex flex-col justify-between space-y-4">
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="font-medium text-blue-300">Initial Nitrogen ($\text{N}_2$):</span>
+                                    <span id="label-n2" class="font-mono font-bold text-blue-300">3 mol</span>
+                                </div>
+                                <input type="range" id="slider-n2" min="1" max="6" step="1" value="3" class="w-full">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="font-medium text-amber-300">Initial Hydrogen ($\text{H}_2$):</span>
+                                    <span id="label-h2" class="font-mono font-bold text-amber-300">6 mol</span>
+                                </div>
+                                <input type="range" id="slider-h2" min="1" max="15" step="1" value="6" class="w-full">
+                            </div>
+
+                            <!-- Live Stoichiometry Calculation Card -->
+                            <div class="p-4 rounded-xl bg-forest-950 border border-emerald-800/80 space-y-2 text-xs font-mono">
+                                <div class="flex justify-between">
+                                    <span class="text-emerald-300/80">Limiting Reactant:</span>
+                                    <span id="out-limiting" class="font-bold text-rose-400">H₂ (Hydrogen)</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-emerald-300/80">Excess Leftover:</span>
+                                    <span id="out-excess" class="font-bold text-amber-300">1 mol N₂ remaining</span>
+                                </div>
+                                <div class="flex justify-between border-t border-emerald-900 pt-2">
+                                    <span class="text-emerald-300/80">Product Formed ($\text{NH}_3$):</span>
+                                    <span id="out-product" class="font-bold text-emerald-400">4 mol NH₃</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button onclick="triggerStoichReaction()" id="btn-react-now" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-amber-500 hover:from-emerald-400 hover:to-amber-400 text-forest-950 font-bold text-sm shadow-lg shadow-emerald-500/20 transition flex items-center justify-center gap-2">
+                            <span>⚡ Synthesize $\text{NH}_3$ Molecules</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 2.4: SOLUTION STOICHIOMETRY & 3D TITRATION LAB
+             ========================================================= -->
+        <section id="sec-2-4" class="scroll-mt-24 space-y-6">
+            <div class="flex items-center gap-3 border-b border-emerald-900 pb-3">
+                <span class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-300 font-mono font-bold flex items-center justify-center">2.4</span>
+                <div>
+                    <h2 class="text-2xl font-bold text-white">Solution Stoichiometry & Volumetric Analysis</h2>
+                    <p class="text-sm text-emerald-300 myanmar-text">ပျော်ရည်ပြင်းအား (Molarity)၊ ရေရောစပ်ခြင်း (Dilution) နှင့် Titration ခွဲခြမ်းစိတ်ဖြာမှု</p>
+                </div>
+            </div>
+
+            <!-- Molarity & Dilution Diagram -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="glass-panel rounded-2xl p-6 space-y-4">
+                    <h3 class="text-lg font-bold text-white">1. Molarity ($M$) & Dilution Principle</h3>
+                    <p class="text-xs sm:text-sm text-emerald-100 myanmar-text">
+                        • <strong>Molarity ($M$):</strong> ပျော်ရည် $1\text{ dm}^3$ ($1\text{ L}$) အတွင်း ပျော်ဝင်နေသော ပျော်ဝင်ပစ္စည်း၏ မိုးလ်အရေအတွက် ဖြစ်သည်။<br>
+                        • <strong>Dilution (ရေရောစပ်ခြင်း):</strong> ပြင်းအားများသော ပျော်ရည်ထဲသို့ ရေသန့်ထပ်ထည့်လိုက်သည့်အခါ ထုထည်ကျယ်ပြန့်လာပြီး ပြင်းအားလျော့ကျသွားသော်လည်း <strong>ပျော်ဝင်ပစ္စည်း၏ မိုးလ်အရေအတွက် ($n$) မှာ လုံးဝမပြောင်းလဲပါ</strong>။
+                    </p>
+                    <div class="formula-box p-3.5 rounded-xl font-mono text-sm font-bold text-amber-300 flex flex-wrap justify-around gap-2">
+                        <span>M = n / V(dm³)</span>
+                        <span class="text-emerald-700">|</span>
+                        <span>M₁V₁ = M₂V₂</span>
+                    </div>
+
+                    <!-- SVG Dilution Diagram -->
+                    <div class="bg-forest-950 rounded-xl p-3 border border-emerald-900">
+                        <svg viewBox="0 0 380 115" class="w-full h-auto">
+                            <!-- Beaker 1: Concentrated -->
+                            <path d="M 30 25 L 30 90 Q 30 96 36 96 L 94 96 Q 100 96 100 90 L 100 25" fill="none" stroke="#94a3b8" stroke-width="2"/>
+                            <rect x="32" y="55" width="66" height="39" rx="2" fill="#10b981" fill-opacity="0.7"/>
+                            <circle cx="48" cy="70" r="3" fill="#fbbf24"/><circle cx="65" cy="78" r="3" fill="#fbbf24"/>
+                            <circle cx="82" cy="68" r="3" fill="#fbbf24"/><circle cx="55" cy="85" r="3" fill="#fbbf24"/>
+                            <circle cx="78" cy="84" r="3" fill="#fbbf24"/>
+                            <text x="65" y="110" fill="#34d399" font-size="9.5" font-weight="bold" text-anchor="middle">Concentrated (M₁, V₁)</text>
+
+                            <!-- Arrow + Water -->
+                            <line x1="125" y1="62" x2="215" y2="62" stroke="#fbbf24" stroke-width="2"/>
+                            <polygon points="220,62 211,57 211,67" fill="#fbbf24"/>
+                            <text x="170" y="52" fill="#38bdf8" font-size="10" font-weight="bold" text-anchor="middle">+ Pure Water</text>
+                            <text x="170" y="76" fill="#fde68a" font-size="9" text-anchor="middle">Moles (n) = Same!</text>
+
+                            <!-- Beaker 2: Diluted -->
+                            <path d="M 245 25 L 245 90 Q 245 96 251 96 L 329 96 Q 335 96 335 90 L 335 25" fill="none" stroke="#94a3b8" stroke-width="2"/>
+                            <rect x="247" y="34" width="86" height="60" rx="2" fill="#10b981" fill-opacity="0.28"/>
+                            <circle cx="262" cy="48" r="3" fill="#fbbf24"/><circle cx="315" cy="52" r="3" fill="#fbbf24"/>
+                            <circle cx="288" cy="65" r="3" fill="#fbbf24"/><circle cx="265" cy="82" r="3" fill="#fbbf24"/>
+                            <circle cx="312" cy="80" r="3" fill="#fbbf24"/>
+                            <text x="290" y="110" fill="#fbbf24" font-size="9.5" font-weight="bold" text-anchor="middle">Diluted (M₂, V₂)</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Volumetric Analysis Key Terms -->
+                <div class="glass-panel rounded-2xl p-6 space-y-4">
+                    <h3 class="text-lg font-bold text-white">2. Volumetric Analysis (Titration) Key Concepts</h3>
+                    <div class="space-y-3 text-xs sm:text-sm text-emerald-100 myanmar-text">
+                        <div class="p-3 rounded-xl bg-forest-900 border border-emerald-800/70">
+                            <span class="text-amber-400 font-bold">• Standard Solution (စံပျော်ရည်):</span> ပြင်းအား (Molarity) ကို အတိအကျ သိရှိထားသော ပျော်ရည် ဖြစ်သည်။
+                        </div>
+                        <div class="p-3 rounded-xl bg-forest-900 border border-emerald-800/70">
+                            <span class="text-amber-400 font-bold">• Primary Standard:</span> လေထုထဲရှိ ရေငွေ့နှင့် $\text{CO}_2$ ကို စုပ်ယူခြင်းမရှိဘဲ အလွန်သန့်စင်တည်ငြိမ်သော ဒြပ်ပေါင်း (ဥပမာ- Anhydrous $\text{Na}_2\text{CO}_3$, Oxalic acid)။
+                        </div>
+                        <div class="p-3 rounded-xl bg-forest-900 border border-emerald-800/70">
+                            <span class="text-emerald-400 font-bold">• Equivalence Point vs. End Point:</span><br>
+                            <strong>Equivalence Point</strong> သည် အက်ဆစ်နှင့် ဘေ့စ်တို့ ဓာတုအချိုးအစားအတိုင်း အတိအကျ ဓာတ်ပြယ်သွားသော အမှတ်ဖြစ်ပြီး၊ <strong>End Point</strong> သည် Indicator အရောင်ပြောင်းလဲသွားသော လက်တွေ့အမှတ် ဖြစ်ပါသည်။
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- INTERACTIVE 3D SIMULATION #2: ACID-BASE TITRATION LAB -->
+            <div class="glass-panel rounded-2xl overflow-hidden border border-emerald-400/35 shadow-2xl">
+                <div class="bg-forest-900/95 px-6 py-4 border-b border-emerald-900 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-wider text-emerald-400 font-bold">Interactive 3D Lab 02 • Volumetric Analysis</span>
+                        <h3 class="text-lg font-bold text-white">3D Acid-Base Titration Lab ($\text{NaOH}$ vs $\text{HCl}$ + Phenolphthalein)</h3>
+                    </div>
+                    <button onclick="resetTitration()" class="px-3.5 py-1.5 rounded-xl bg-forest-950 hover:bg-emerald-900 border border-emerald-700 text-xs font-semibold text-amber-300 transition self-start sm:self-auto">
+                        ↺ Reset Flask
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    <!-- 3D Burette & Conical Flask Canvas -->
+                    <div class="lg:col-span-6 relative bg-forest-950 min-h-[360px] sm:min-h-[400px] flex flex-col">
+                        <div id="titration-canvas" class="w-full h-full flex-grow cursor-grab active:cursor-grabbing"></div>
+                        
+                        <!-- Live Readout Pills -->
+                        <div class="absolute top-3 left-3 right-3 flex justify-between pointer-events-none text-xs">
+                            <div class="px-3 py-1.5 rounded-xl bg-forest-900/90 border border-emerald-800">
+                                <div class="text-[10px] text-emerald-300/70">Burette Titrant ($\text{NaOH}$)</div>
+                                <div id="titration-vol-display" class="font-mono font-bold text-amber-400 text-sm">0.0 mL</div>
+                            </div>
+                            <div class="px-3 py-1.5 rounded-xl bg-forest-900/90 border border-emerald-800 text-right">
+                                <div class="text-[10px] text-emerald-300/70">Flask Solution pH</div>
+                                <div id="titration-ph-display" class="font-mono font-bold text-emerald-300 text-sm">pH 1.00 (Acidic)</div>
+                            </div>
+                        </div>
+
+                        <div id="titration-status" class="absolute bottom-3 left-3 right-3 px-3.5 py-2 rounded-xl bg-forest-900/95 border border-emerald-700/70 text-xs text-emerald-100 myanmar-text text-center">
+                            Conical Flask ထဲတွင် $0.1\text{ M HCl}$ ($25.0\text{ mL}$) နှင့် Phenolphthalein ပါဝင်သည်။ Burette မှ $\text{NaOH}$ ထည့်၍ <strong>$25.0\text{ mL}$ (End Point)</strong> တွင် ပန်းရောင်ဖျော့ဖျော့ ပြောင်းလဲပုံကို လေ့လာပါ။
+                        </div>
+                    </div>
+
+                    <!-- Titration Controls & Live SVG pH Curve -->
+                    <div class="lg:col-span-6 p-5 sm:p-6 bg-forest-900/60 border-t lg:border-t-0 lg:border-l border-emerald-900 flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="flex justify-between text-xs">
+                                <span class="font-medium text-emerald-100">Volume of $0.1\text{ M NaOH}$ Added:</span>
+                                <span id="slider-titration-label" class="font-mono font-bold text-amber-400">0.0 mL / 50.0 mL</span>
+                            </div>
+                            <input type="range" id="slider-titration" min="0" max="50" step="0.5" value="0" class="w-full">
+                            
+                            <div class="flex gap-2">
+                                <button onclick="addTitrantStep(1.0)" class="flex-1 py-2 rounded-xl bg-forest-950 hover:bg-emerald-900/70 border border-emerald-800 text-xs font-mono text-emerald-300 transition">+1.0 mL</button>
+                                <button onclick="addTitrantStep(0.5)" class="flex-1 py-2 rounded-xl bg-forest-950 hover:bg-emerald-900/70 border border-emerald-800 text-xs font-mono text-amber-300 transition">+0.5 mL (Drop)</button>
+                                <button onclick="jumpToEquivalence()" class="flex-1 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/50 text-xs font-semibold text-amber-300 transition">End Point (25 mL)</button>
+                            </div>
+                        </div>
+
+                        <!-- Live pH Titration Curve SVG -->
+                        <div class="bg-forest-950 rounded-xl p-3 border border-emerald-900">
+                            <div class="text-[11px] font-mono text-emerald-300 mb-1 flex justify-between">
+                                <span>Live pH Titration Curve</span>
+                                <span class="text-pink-400">Indicator Range: pH 8.2 – 10.0</span>
+                            </div>
+                            <svg viewBox="0 0 320 155" class="w-full h-36">
+                                <!-- Phenolphthalein pink transition band (pH 8.2 - 10) -->
+                                <rect x="40" y="34" width="260" height="16" fill="#ec4899" fill-opacity="0.18"/>
+                                <!-- Axes -->
+                                <line x1="40" y1="15" x2="40" y2="130" stroke="#64748b" stroke-width="1.5"/>
+                                <line x1="40" y1="130" x2="300" y2="130" stroke="#64748b" stroke-width="1.5"/>
+                                <!-- Y-axis labels -->
+                                <text x="28" y="22" fill="#94a3b8" font-size="9" text-anchor="end">14</text>
+                                <text x="28" y="74" fill="#34d399" font-size="9" font-weight="bold" text-anchor="end">7</text>
+                                <text x="28" y="130" fill="#94a3b8" font-size="9" text-anchor="end">0</text>
+                                <!-- X-axis labels -->
+                                <text x="40" y="144" fill="#94a3b8" font-size="9" text-anchor="middle">0</text>
+                                <text x="170" y="144" fill="#fbbf24" font-size="9" font-weight="bold" text-anchor="middle">25 mL (Eq. Pt)</text>
+                                <text x="295" y="144" fill="#94a3b8" font-size="9" text-anchor="middle">50 mL</text>
+                                <!-- Equivalence vertical dashed line -->
+                                <line x1="170" y1="15" x2="170" y2="130" stroke="#fbbf24" stroke-width="1" stroke-dasharray="3,2"/>
+                                <!-- S-Curve Path -->
+                                <path d="M 40 122 L 155 114 Q 168 112 170 72 Q 172 32 185 30 L 295 23" fill="none" stroke="#10b981" stroke-width="2.5"/>
+                                <!-- Live Tracking Dot -->
+                                <circle id="ph-curve-dot" cx="40" cy="122" r="5" fill="#f59e0b" stroke="#ffffff" stroke-width="1.5"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 2.5: CONCEPT MAP & INTERACTIVE SELF-CHECK QUIZ
+             ========================================================= -->
+        <section id="sec-2-5" class="scroll-mt-24 space-y-8">
+            <div class="flex items-center gap-3 border-b border-emerald-900 pb-3">
+                <span class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-mono font-bold flex items-center justify-center">2.5</span>
+                <div>
+                    <h2 class="text-2xl font-bold text-white">Chapter 2 Concept Map & Quick Check</h2>
+                    <p class="text-sm text-amber-300 myanmar-text">အခန်း (၂) အနှစ်ချုပ် မြေပုံနှင့် ဉာဏ်စမ်းမေးခွန်းများ</p>
+                </div>
+            </div>
+
+            <!-- Visual SVG Concept Map -->
+            <div class="glass-panel rounded-2xl p-6 overflow-x-auto">
+                <h3 class="text-base font-bold text-white mb-4">Chapter 2 Summary Concept Map</h3>
+                <svg viewBox="0 0 800 310" class="w-full min-w-[680px] h-auto">
+                    <!-- Central Node -->
+                    <rect x="290" y="15" width="220" height="46" rx="12" fill="#059669" stroke="#fbbf24" stroke-width="2"/>
+                    <text x="400" y="36" fill="#ffffff" font-size="14" font-weight="bold" text-anchor="middle">STOICHIOMETRY</text>
+                    <text x="400" y="52" fill="#fef3c7" font-size="10" text-anchor="middle">Quantitative Relationships in Chemistry</text>
+
+                    <!-- Connectors -->
+                    <path d="M 320 61 L 120 105" stroke="#34d399" stroke-width="1.8"/>
+                    <path d="M 400 61 L 400 105" stroke="#fbbf24" stroke-width="1.8"/>
+                    <path d="M 480 61 L 680 105" stroke="#34d399" stroke-width="1.8"/>
+
+                    <!-- Branch 1: Composition -->
+                    <rect x="20" y="105" width="200" height="38" rx="10" fill="#0d261e" stroke="#34d399" stroke-width="1.5"/>
+                    <text x="120" y="128" fill="#34d399" font-size="11.5" font-weight="bold" text-anchor="middle">Composition Stoichiometry</text>
+                    <rect x="20" y="155" width="200" height="135" rx="10" fill="#04100c" stroke="#13392d"/>
+                    <text x="32" y="178" fill="#e2e8f0" font-size="11">• 1 mol = 6.02 × 10²³ particles</text>
+                    <text x="32" y="200" fill="#e2e8f0" font-size="11">• n = Mass / Molar Mass</text>
+                    <text x="32" y="222" fill="#fbbf24" font-size="11">• Hydrated Salts:</text>
+                    <text x="32" y="242" fill="#a7f3d0" font-size="10">  Water of Crystallisation</text>
+                    <text x="32" y="266" fill="#94a3b8" font-size="10">• 5 Significant Figure Rules</text>
+
+                    <!-- Branch 2: Reaction -->
+                    <rect x="260" y="105" width="280" height="38" rx="10" fill="#0d261e" stroke="#fbbf24" stroke-width="1.5"/>
+                    <text x="400" y="128" fill="#fbbf24" font-size="11.5" font-weight="bold" text-anchor="middle">Reaction Stoichiometry</text>
+                    <rect x="260" y="155" width="280" height="135" rx="10" fill="#04100c" stroke="#13392d"/>
+                    <text x="275" y="178" fill="#34d399" font-size="11">• Conservation of Mass & Proportions</text>
+                    <text x="275" y="200" fill="#fbbf24" font-size="11" font-weight="bold">• Limiting vs. Excess Reactant</text>
+                    <text x="275" y="222" fill="#e2e8f0" font-size="10.5" font-family="JetBrains Mono">• % Yield = (Actual/Theor.)×100</text>
+                    <text x="275" y="244" fill="#e2e8f0" font-size="10.5" font-family="JetBrains Mono">• % Purity = (Pure/Sample)×100</text>
+                    <text x="275" y="266" fill="#a7f3d0" font-size="10">• Sequential Reactions</text>
+
+                    <!-- Branch 3: Solution -->
+                    <rect x="580" y="105" width="200" height="38" rx="10" fill="#0d261e" stroke="#34d399" stroke-width="1.5"/>
+                    <text x="680" y="128" fill="#34d399" font-size="11.5" font-weight="bold" text-anchor="middle">Solution Stoichiometry</text>
+                    <rect x="580" y="155" width="200" height="135" rx="10" fill="#04100c" stroke="#13392d"/>
+                    <text x="592" y="180" fill="#fbbf24" font-size="11" font-family="JetBrains Mono">• Molarity: M = n / V(dm³)</text>
+                    <text x="592" y="204" fill="#34d399" font-size="11" font-family="JetBrains Mono">• Dilution: M₁V₁ = M₂V₂</text>
+                    <text x="592" y="228" fill="#e2e8f0" font-size="11">• Titration & Primary Standard</text>
+                    <text x="592" y="252" fill="#a7f3d0" font-size="10">• Equivalence vs. End Point</text>
+                </svg>
+            </div>
+
+            <!-- Interactive Quick Check Quiz -->
+            <div class="glass-panel rounded-2xl p-6 space-y-5">
+                <div>
+                    <h3 class="text-lg font-bold text-white">Conceptual Quick Check (နားလည်မှု စစ်ဆေးရန် မေးခွန်းများ)</h3>
+                    <p class="text-xs text-emerald-300/70 myanmar-text">အဖြေမှန်ကို ရွေးချယ်နှိပ်ကြည့်ပါ။</p>
+                </div>
+
+                <div id="quiz-container" class="space-y-4">
+                    <!-- Quiz injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Bottom Chapter Navigation -->
+        <div class="pt-6 border-t border-emerald-900 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <a href="chapter1.html" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-forest-900 hover:bg-emerald-900/60 border border-emerald-800 text-sm font-medium text-emerald-200 flex items-center justify-center gap-2 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                <span>Previous: Chapter 1 — Behaviour of Gases</span>
+            </a>
+
+            <a href="chapter3.html" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-amber-600 hover:from-emerald-500 hover:to-amber-500 text-sm font-bold text-white shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-2 transition">
+                <span>Next: Chapter 3 — Oxidation and Reduction</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+            </a>
+        </div>
+    </main>
+
+    <footer class="border-t border-emerald-900/80 py-6 mt-10 text-center text-xs text-emerald-400/60">
+        Grade 11 Chemistry Conceptual Notes & 3D Lab • Chapter 2: Stoichiometry
+    </footer>
+
+    <!-- =========================================================
+         JAVASCRIPT: SIG FIG ANALYZER, 3D SIMULATIONS & QUIZ
+         ========================================================= -->
+    <script>
+        /* ---------------------------------------------------------
+           0. SIGNIFICANT FIGURES ANALYZER WIDGET
+           --------------------------------------------------------- */
+        const sigFigInput = document.getElementById('sigfig-input');
+        const sigFigResult = document.getElementById('sigfig-result');
+
+        function analyzeSigFigs(rawStr) {
+            const str = rawStr.trim();
+            if (!str || isNaN(Number(str))) {
+                sigFigResult.innerHTML = `<span class="text-rose-400">Invalid number</span>`;
+                return;
+            }
+            // Strip sign and scientific notation exponent if present
+            let mantissa = str.replace(/^[+-]/, '').split(/[eE]/)[0];
+            const hasDecimal = mantissa.includes('.');
+            let digits = mantissa.replace('.', '');
+
+            // Find first non-zero index
+            let firstNonZero = -1;
+            for (let i = 0; i < digits.length; i++) {
+                if (digits[i] !== '0') { firstNonZero = i; break; }
+            }
+
+            if (firstNonZero === -1) {
+                sigFigResult.innerHTML = `<span>Count: <strong class="text-white">1</strong> sig fig (Zero)</span>`;
+                return;
+            }
+
+            let lastSigIndex = digits.length - 1;
+            if (!hasDecimal) {
+                while (lastSigIndex > firstNonZero && digits[lastSigIndex] === '0') {
+                    lastSigIndex--;
+                }
+            }
+
+            const count = lastSigIndex - firstNonZero + 1;
+
+            // Build highlighted string
+            let highlighted = '';
+            let digitPos = 0;
+            for (let ch of mantissa) {
+                if (ch === '.') {
+                    highlighted += `<span class="text-white">.</span>`;
+                } else {
+                    if (digitPos >= firstNonZero && digitPos <= lastSigIndex) {
+                        highlighted += `<span class="text-amber-300 font-extrabold underline decoration-emerald-400">${ch}</span>`;
+                    } else {
+                        highlighted += `<span class="text-slate-500">${ch}</span>`;
+                    }
+                    digitPos++;
+                }
+            }
+
+            sigFigResult.innerHTML = `
+                <div>${highlighted}</div>
+                <div class="px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">${count} sig fig${count > 1 ? 's' : ''}</div>
+            `;
+        }
+
+        window.testSigFig = function(val) {
+            sigFigInput.value = val;
+            analyzeSigFigs(val);
+        };
+
+        sigFigInput.addEventListener('input', (e) => analyzeSigFigs(e.target.value));
+        analyzeSigFigs('0.00450');
+
+        /* ---------------------------------------------------------
+           1. THREE.JS SIMULATION #1: 3D LIMITING REACTANT (N2 + 3H2 -> 2NH3)
+           --------------------------------------------------------- */
+        const sliderN2 = document.getElementById('slider-n2');
+        const sliderH2 = document.getElementById('slider-h2');
+        const labelN2 = document.getElementById('label-n2');
+        const labelH2 = document.getElementById('label-h2');
+        const outLimiting = document.getElementById('out-limiting');
+        const outExcess = document.getElementById('out-excess');
+        const outProduct = document.getElementById('out-product');
+        const limitingBanner = document.getElementById('limiting-banner');
+
+        let reactorGroup, reactorMolecules = [];
+        let isReactedState = false;
+
+        function computeStoichiometry() {
+            const n2 = parseInt(sliderN2.value);
+            const h2 = parseInt(sliderH2.value);
+            labelN2.textContent = `${n2} mol`;
+            labelH2.textContent = `${h2} mol`;
+
+            // Reaction: N2 + 3H2 -> 2NH3
+            const maxRxnFromN2 = n2;
+            const maxRxnFromH2 = Math.floor(h2 / 3);
+            const rxnExtent = Math.min(maxRxnFromN2, maxRxnFromH2);
+
+            const nh3Formed = rxnExtent * 2;
+            const n2Left = n2 - rxnExtent;
+            const h2Left = h2 - (rxnExtent * 3);
+
+            if (n2 / 1 < h2 / 3) {
+                outLimiting.textContent = "N₂ (Nitrogen)";
+                outExcess.textContent = `${h2Left} mol H₂ remaining`;
+                limitingBanner.innerHTML = `<strong>Limiting Reactant = N₂:</strong> $\text{N}_2$ ($${n2}\\text{ mol}$) အရင်ကုန်သွားပြီး $\text{NH}_3$ ($${nh3Formed}\\text{ mol}$) ထွက်ရှိကာ $\text{H}_2$ ($${h2Left}\\text{ mol}$) ပိုလျှံကျန်ရှိပါသည်။`;
+            } else if (h2 / 3 < n2 / 1) {
+                outLimiting.textContent = "H₂ (Hydrogen)";
+                outExcess.textContent = `${n2Left} mol N₂ remaining`;
+                limitingBanner.innerHTML = `<strong>Limiting Reactant = H₂:</strong> $\text{H}_2$ ($${h2}\\text{ mol}$) အရင်ကုန်သွားပြီး $\text{NH}_3$ ($${nh3Formed}\\text{ mol}$) ထွက်ရှိကာ $\text{N}_2$ ($${n2Left}\\text{ mol}$) ပိုလျှံကျန်ရှိပါသည်။`;
+            } else {
+                outLimiting.textContent = "Exact Ratio (Both!)";
+                outExcess.textContent = "0 mol (None left)";
+                limitingBanner.innerHTML = `<strong>Stoichiometric Exact Ratio (1 : 3):</strong> $\text{N}_2$ နှင့် $\text{H}_2$ နှစ်မျိုးလုံး အကြွင်းမရှိ ဓာတ်ပြုပြီး $\text{NH}_3$ ($${nh3Formed}\\text{ mol}$) အပြည့်အဝ ထွက်ရှိပါသည်။`;
+            }
+            outProduct.textContent = `${nh3Formed} mol NH₃`;
+
+            return { n2, h2, rxnExtent, nh3Formed, n2Left, h2Left };
+        }
+
+        function createDiatomicMesh(colorHex, radius) {
+            const g = new THREE.Group();
+            const geo = new THREE.SphereGeometry(radius, 16, 16);
+            const mat = new THREE.MeshStandardMaterial({ color: colorHex, roughness: 0.25, metalness: 0.2 });
+            const a1 = new THREE.Mesh(geo, mat); a1.position.x = -radius * 0.75;
+            const a2 = new THREE.Mesh(geo, mat); a2.position.x = radius * 0.75;
+            g.add(a1, a2);
+            return g;
+        }
+
+        function createNH3Mesh() {
+            const g = new THREE.Group();
+            const nMat = new THREE.MeshStandardMaterial({ color: 0x10b981, roughness: 0.25 });
+            const hMat = new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.25 });
+            const nAtom = new THREE.Mesh(new THREE.SphereGeometry(0.24, 16, 16), nMat);
+            g.add(nAtom);
+
+            // Trigonal pyramidal H atoms
+            const hGeo = new THREE.SphereGeometry(0.13, 12, 12);
+            const angles = [0, (2 * Math.PI) / 3, (4 * Math.PI) / 3];
+            angles.forEach(ang => {
+                const h = new THREE.Mesh(hGeo, hMat);
+                h.position.set(Math.cos(ang) * 0.26, -0.14, Math.sin(ang) * 0.26);
+                g.add(h);
+            });
+            return g;
+        }
+
+        function populateReactorMolecules(reacted) {
+            if (!reactorGroup) return;
+            reactorMolecules.forEach(m => reactorGroup.remove(m.mesh));
+            reactorMolecules = [];
+
+            const { n2, h2, nh3Formed, n2Left, h2Left } = computeStoichiometry();
+
+            const spawn = (mesh) => {
+                mesh.position.set(
+                    (Math.random() - 0.5) * 4.2,
+                    (Math.random() - 0.5) * 3.0,
+                    (Math.random() - 0.5) * 3.0
+                );
+                const vel = new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).normalize().multiplyScalar(0.025);
+                reactorGroup.add(mesh);
+                reactorMolecules.push({ mesh, vel });
+            };
+
+            if (!reacted) {
+                for (let i = 0; i < n2; i++) spawn(createDiatomicMesh(0x60a5fa, 0.21));
+                for (let i = 0; i < h2; i++) spawn(createDiatomicMesh(0xfbbf24, 0.14));
+            } else {
+                for (let i = 0; i < nh3Formed; i++) spawn(createNH3Mesh());
+                for (let i = 0; i < n2Left; i++) spawn(createDiatomicMesh(0x60a5fa, 0.21));
+                for (let i = 0; i < h2Left; i++) spawn(createDiatomicMesh(0xfbbf24, 0.14));
+            }
+        }
+
+        window.triggerStoichReaction = function() {
+            isReactedState = !isReactedState;
+            const btn = document.getElementById('btn-react-now');
+            if (isReactedState) {
+                btn.innerHTML = `<span>↺ Reset to Initial Reactants</span>`;
+            } else {
+                btn.innerHTML = `<span>⚡ Synthesize $\\text{NH}_3$ Molecules</span>`;
+            }
+            populateReactorMolecules(isReactedState);
+        };
+
+        sliderN2.addEventListener('input', () => {
+            isReactedState = false;
+            document.getElementById('btn-react-now').innerHTML = `<span>⚡ Synthesize $\\text{NH}_3$ Molecules</span>`;
+            populateReactorMolecules(false);
+        });
+        sliderH2.addEventListener('input', () => {
+            isReactedState = false;
+            document.getElementById('btn-react-now').innerHTML = `<span>⚡ Synthesize $\\text{NH}_3$ Molecules</span>`;
+            populateReactorMolecules(false);
+        });
+
+        function initLimiting3D() {
+            const container = document.getElementById('limiting-canvas');
+            if (!container || typeof THREE === 'undefined') return;
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100);
+            camera.position.set(0, 0.5, 9.2);
+
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            container.appendChild(renderer.domElement);
+
+            scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+            const dirLight = new THREE.DirectionalLight(0xffffff, 0.9);
+            dirLight.position.set(6, 8, 6);
+            scene.add(dirLight);
+
+            reactorGroup = new THREE.Group();
+            scene.add(reactorGroup);
+
+            // Translucent Glass Reactor Box
+            const boxGeo = new THREE.BoxGeometry(5.4, 4.0, 4.0);
+            const edges = new THREE.EdgesGeometry(boxGeo);
+            const lineMat = new THREE.LineBasicMaterial({ color: 0x10b981, transparent: true, opacity: 0.6 });
+            reactorGroup.add(new THREE.LineSegments(edges, lineMat));
+
+            const boxMat = new THREE.MeshPhysicalMaterial({
+                color: 0x059669,
+                transparent: true,
+                opacity: 0.08,
+                side: THREE.DoubleSide
+            });
+            reactorGroup.add(new THREE.Mesh(boxGeo, boxMat));
+
+            populateReactorMolecules(false);
+
+            // Drag rotation
+            let isDragging = false, prevX = 0, prevY = 0;
+            container.addEventListener('mousedown', (e) => { isDragging = true; prevX = e.clientX; prevY = e.clientY; });
+            window.addEventListener('mouseup', () => { isDragging = false; });
+            window.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                reactorGroup.rotation.y += (e.clientX - prevX) * 0.01;
+                reactorGroup.rotation.x = Math.max(-0.5, Math.min(0.5, reactorGroup.rotation.x + (e.clientY - prevY) * 0.01));
+                prevX = e.clientX; prevY = e.clientY;
+            });
+
+            window.addEventListener('resize', () => {
+                if (!container.clientWidth) return;
+                camera.aspect = container.clientWidth / container.clientHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(container.clientWidth, container.clientHeight);
+            });
+
+            function animate() {
+                requestAnimationFrame(animate);
+                reactorMolecules.forEach(m => {
+                    m.mesh.position.add(m.vel);
+                    m.mesh.rotation.x += 0.015;
+                    m.mesh.rotation.y += 0.015;
+                    if (Math.abs(m.mesh.position.x) > 2.2) m.vel.x *= -1;
+                    if (Math.abs(m.mesh.position.y) > 1.5) m.vel.y *= -1;
+                    if (Math.abs(m.mesh.position.z) > 1.5) m.vel.z *= -1;
+                });
+                renderer.render(scene, camera);
+            }
+            animate();
+        }
+
+        /* ---------------------------------------------------------
+           2. THREE.JS SIMULATION #2: 3D ACID-BASE TITRATION LAB
+           --------------------------------------------------------- */
+        const sliderTitration = document.getElementById('slider-titration');
+        const sliderTitrationLabel = document.getElementById('slider-titration-label');
+        const titrationVolDisplay = document.getElementById('titration-vol-display');
+        const titrationPhDisplay = document.getElementById('titration-ph-display');
+        const titrationStatus = document.getElementById('titration-status');
+        const phCurveDot = document.getElementById('ph-curve-dot');
+
+        let flaskLiquidMat, buretteLiquidMesh, stirBarMesh;
+
+        function computeTitrationPH(volNaOH) {
+            // 25.0 mL of 0.1 M HCl titrated with 0.1 M NaOH
+            const vAcid = 25.0;
+            const cAcid = 0.1;
+            const cBase = 0.1;
+            const totalVol = vAcid + volNaOH;
+
+            if (volNaOH < 24.99) {
+                const molesH = (vAcid * cAcid - volNaOH * cBase) / 1000;
+                const concH = molesH / (totalVol / 1000);
+                return -Math.log10(concH);
+            } else if (Math.abs(volNaOH - 25.0) <= 0.05) {
+                return 7.00;
+            } else {
+                const molesOH = (volNaOH * cBase - vAcid * cAcid) / 1000;
+                const concOH = molesOH / (totalVol / 1000);
+                const pOH = -Math.log10(concOH);
+                return 14.0 - pOH;
+            }
+        }
+
+        function updateTitrationLab() {
+            const vol = parseFloat(sliderTitration.value);
+            const pH = computeTitrationPH(vol);
+
+            sliderTitrationLabel.textContent = `${vol.toFixed(1)} mL / 50.0 mL`;
+            titrationVolDisplay.textContent = `${vol.toFixed(1)} mL`;
+
+            let stateText = "Acidic";
+            if (pH >= 6.8 && pH <= 7.2) stateText = "Neutral (Equivalence!)";
+            else if (pH > 7.2) stateText = "Basic (Pink)";
+            titrationPhDisplay.textContent = `pH ${pH.toFixed(2)} (${stateText})`;
+
+            // Update 3D Burette liquid height
+            if (buretteLiquidMesh) {
+                const remainingRatio = Math.max(0.05, (50 - vol) / 50);
+                buretteLiquidMesh.scale.y = remainingRatio;
+                buretteLiquidMesh.position.y = 1.35 - (1 - remainingRatio) * 1.45;
+            }
+
+            // Update 3D Conical Flask Solution Color (Phenolphthalein: colorless below pH 8.2, pale pink at 25mL, deep magenta above)
+            if (flaskLiquidMat) {
+                if (vol < 25.0) {
+                    flaskLiquidMat.color.setHex(0xd1fae5); // Clear pale tint
+                    flaskLiquidMat.opacity = 0.35;
+                } else if (vol === 25.0) {
+                    flaskLiquidMat.color.setHex(0xf472b6); // Pale pink End Point!
+                    flaskLiquidMat.opacity = 0.65;
+                } else {
+                    flaskLiquidMat.color.setHex(0xdb2777); // Deep pink excess base
+                    flaskLiquidMat.opacity = 0.80;
+                }
+            }
+
+            // Update Status Message
+            if (vol < 25.0) {
+                titrationStatus.innerHTML = `အက်ဆစ် ($\text{HCl}$) ပိုများနေသေးသဖြင့် Phenolphthalein သည် <strong>အရောင်မဲ့ (Colorless)</strong> ဖြစ်နေပါသည်။`;
+            } else if (vol === 25.0) {
+                titrationStatus.innerHTML = `🎯 <strong>End Point ရောက်ရှိပါပြီ! ($25.0\text{ mL}$)</strong> $n(\text{HCl}) = n(\text{NaOH})$ ဖြစ်ပြီး ပျော်ရည်သည် <strong>ပန်းရောင်ဖျော့ဖျော့ (Pale Pink)</strong> သို့ ပြောင်းသွားပါသည်။`;
+            } else {
+                titrationStatus.innerHTML = `⚠️ <strong>Over-titrated!</strong> $\text{NaOH}$ ပိုလျှံသွားသဖြင့် ပျော်ရည်သည် <strong>ပန်းရောင်ရင့် (Deep Pink)</strong> ဖြစ်သွားပါပြီ။`;
+            }
+
+            // Update SVG pH Curve Dot
+            if (phCurveDot) {
+                const cx = 40 + (vol / 50) * 255;
+                const cy = 130 - (pH / 14) * 112;
+                phCurveDot.setAttribute('cx', cx.toFixed(1));
+                phCurveDot.setAttribute('cy', cy.toFixed(1));
+            }
+        }
+
+        window.addTitrantStep = function(step) {
+            sliderTitration.value = Math.min(50, parseFloat(sliderTitration.value) + step);
+            updateTitrationLab();
+        };
+        window.jumpToEquivalence = function() {
+            sliderTitration.value = 25.0;
+            updateTitrationLab();
+        };
+        window.resetTitration = function() {
+            sliderTitration.value = 0;
+            updateTitrationLab();
+        };
+
+        sliderTitration.addEventListener('input', updateTitrationLab);
+
+        function initTitration3D() {
+            const container = document.getElementById('titration-canvas');
+            if (!container || typeof THREE === 'undefined') return;
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(42, container.clientWidth / container.clientHeight, 0.1, 100);
+            camera.position.set(0, 0.3, 8.8);
+
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            container.appendChild(renderer.domElement);
+
+            scene.add(new THREE.AmbientLight(0xffffff, 0.8));
+            const dirLight = new THREE.DirectionalLight(0xffffff, 0.9);
+            dirLight.position.set(5, 8, 6);
+            scene.add(dirLight);
+
+            const labRig = new THREE.Group();
+            scene.add(labRig);
+
+            // Magnetic Stirrer Base
+            const stirrerGeo = new THREE.BoxGeometry(2.8, 0.35, 2.4);
+            const stirrerMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.5, roughness: 0.4 });
+            const stirrer = new THREE.Mesh(stirrerGeo, stirrerMat);
+            stirrer.position.y = -2.4;
+            labRig.add(stirrer);
+
+            // Conical (Erlenmeyer) Flask Glass
+            const flaskGeo = new THREE.CylinderGeometry(0.42, 1.35, 2.2, 32, 1, true);
+            const glassMat = new THREE.MeshPhysicalMaterial({
+                color: 0xa7f3d0,
+                transparent: true,
+                opacity: 0.22,
+                roughness: 0.1,
+                side: THREE.DoubleSide
+            });
+            const flaskMesh = new THREE.Mesh(flaskGeo, glassMat);
+            flaskMesh.position.y = -1.1;
+            labRig.add(flaskMesh);
+
+            // Liquid inside Conical Flask
+            const liqGeo = new THREE.CylinderGeometry(0.85, 1.30, 1.05, 32);
+            flaskLiquidMat = new THREE.MeshStandardMaterial({
+                color: 0xd1fae5,
+                transparent: true,
+                opacity: 0.35,
+                roughness: 0.2
+            });
+            const flaskLiquid = new THREE.Mesh(liqGeo, flaskLiquidMat);
+            flaskLiquid.position.y = -1.68;
+            labRig.add(flaskLiquid);
+
+            // Magnetic Stir Bar spinning inside flask
+            const barGeo = new THREE.CylinderGeometry(0.06, 0.06, 0.55, 12);
+            barGeo.rotateZ(Math.PI / 2);
+            stirBarMesh = new THREE.Mesh(barGeo, new THREE.MeshStandardMaterial({ color: 0xffffff }));
+            stirBarMesh.position.y = -2.12;
+            labRig.add(stirBarMesh);
+
+            // Burette Tube above Flask
+            const buretteGeo = new THREE.CylinderGeometry(0.22, 0.22, 3.0, 24, 1, true);
+            const buretteMesh = new THREE.Mesh(buretteGeo, glassMat);
+            buretteMesh.position.y = 1.65;
+            labRig.add(buretteMesh);
+
+            // Burette Titrant Liquid (NaOH)
+            const bLiqGeo = new THREE.CylinderGeometry(0.19, 0.19, 2.9, 24);
+            const bLiqMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.65 });
+            buretteLiquidMesh = new THREE.Mesh(bLiqGeo, bLiqMat);
+            buretteLiquidMesh.position.y = 1.65;
+            labRig.add(buretteLiquidMesh);
+
+            // Burette Stopcock Valve
+            const valveGeo = new THREE.BoxGeometry(0.65, 0.14, 0.14);
+            const valveMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b });
+            const valve = new THREE.Mesh(valveGeo, valveMat);
+            valve.position.y = 0.05;
+            labRig.add(valve);
+
+            updateTitrationLab();
+
+            // Drag rotation
+            let isDragging = false, prevX = 0;
+            container.addEventListener('mousedown', (e) => { isDragging = true; prevX = e.clientX; });
+            window.addEventListener('mouseup', () => { isDragging = false; });
+            window.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                labRig.rotation.y += (e.clientX - prevX) * 0.012;
+                prevX = e.clientX;
+            });
+
+            window.addEventListener('resize', () => {
+                if (!container.clientWidth) return;
+                camera.aspect = container.clientWidth / container.clientHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(container.clientWidth, container.clientHeight);
+            });
+
+            function animate() {
+                requestAnimationFrame(animate);
+                if (stirBarMesh) stirBarMesh.rotation.y += 0.15;
+                renderer.render(scene, camera);
+            }
+            animate();
+        }
+
+        /* ---------------------------------------------------------
+           3. INTERACTIVE CONCEPTUAL QUIZ
+           --------------------------------------------------------- */
+        const quizData = [
+            {
+                q: "1. 0.00520 တွင် အရာရောက်ဂဏန်း (Significant Figures) မည်မျှ ပါဝင်သနည်း။",
+                options: [
+                    "၂ လုံး (2 sig figs)",
+                    "၃ လုံး (3 sig figs)",
+                    "၅ လုံး (5 sig figs)"
+                ],
+                correct: 1,
+                explanation: "ရှေ့ဆုံးမှ သုညများ (0.00) သည် အရာရောက်ဂဏန်း မဟုတ်ပါ။ သို့သော် ဒသမပါသောကြောင့် နောက်ဆုံးသုည (0) သည် အရာရောက်ဂဏန်း ဖြစ်သဖြင့် 5, 2, 0 စုစုပေါင်း ၃ လုံး ဖြစ်ပါသည်။"
+            },
+            {
+                q: "2. ဓာတုဓာတ်ပြုမှုတစ်ခုတွင် အရင်ဆုံး ကုန်ခမ်းသွားပြီး ထွက်ကုန်ပမာဏကို ဆုံးဖြတ်ပေးသော ဓာတ်ပြုပစ္စည်းကို မည်သို့ခေါ်သနည်း။",
+                options: [
+                    "Excess Reactant (ပိုလျှံဓာတ်ပြုပစ္စည်း)",
+                    "Limiting Reactant (ကန့်သတ်ဓာတ်ပြုပစ္စည်း)",
+                    "Primary Standard (စံဒြပ်ပေါင်း)"
+                ],
+                correct: 1,
+                explanation: "Limiting Reactant သည် ဓာတ်ပြုမှုတွင် အရင်ဆုံး ကုန်ခမ်းသွားပြီး ဓာတ်ပြုမှုကို ရပ်တန့်စေသဖြင့် ထွက်ကုန်ပမာဏ (Theoretical Yield) ကို ဆုံးဖြတ်ပေးပါသည်။"
+            },
+            {
+                q: "3. ပြင်းအားများသော ပျော်ရည်တစ်ခုထဲသို့ ရေသန့်ထပ်ရော (Dilution) လိုက်သောအခါ မည်သည့်အရာ ကိန်းသေ (Constant) ရှိနေသနည်း။",
+                options: [
+                    "ပျော်ရည်၏ ပြင်းအား (Molarity)",
+                    "ပျော်ရည်၏ စုစုပေါင်း ထုထည် (Volume)",
+                    "ပျော်ဝင်ပစ္စည်း၏ မိုးလ်အရေအတွက် (Moles of Solute)"
+                ],
+                correct: 2,
+                explanation: "ရေသန့်ထပ်ထည့်လိုက်သော်လည်း ပျော်ဝင်နေသော ပစ္စည်း၏ မိုးလ်အရေအတွက် (n = MV) မှာ မပြောင်းလဲဘဲ တူညီနေသောကြောင့် M₁V₁ = M₂V₂ ညီမျှခြင်း ဖြစ်ပေါ်လာပါသည်။"
+            },
+            {
+                q: "4. Titration ပြုလုပ်ရာတွင် Indicator အရောင် စတင်ပြောင်းလဲသွားသော လက်တွေ့အမှတ်ကို မည်သို့ခေါ်သနည်း။",
+                options: [
+                    "End Point",
+                    "Equivalence Point",
+                    "Absolute Zero"
+                ],
+                correct: 0,
+                explanation: "Indicator အရောင်ပြောင်းလဲသွားသော လက်တွေ့အမှတ်ကို End Point ဟုခေါ်ပြီး အက်ဆစ်နှင့် ဘေ့စ် အတိအကျ ဓာတ်ပြယ်သော သီအိုရီအမှတ်ကို Equivalence Point ဟု ခေါ်ပါသည်။"
+            }
+        ];
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = quizData.map((item, qIdx) => `
+                <div class="p-4 sm:p-5 rounded-xl bg-forest-900/90 border border-emerald-900 space-y-3">
+                    <div class="text-sm sm:text-base font-semibold text-white myanmar-text">${item.q}</div>
+                    <div class="grid grid-cols-1 gap-2">
+                        ${item.options.map((opt, oIdx) => `
+                            <button onclick="checkQuizAnswer(${qIdx}, ${oIdx}, this)" 
+                                class="quiz-opt-${qIdx} text-left px-4 py-2.5 rounded-xl bg-forest-950 hover:bg-emerald-950 border border-emerald-800/80 text-xs sm:text-sm text-emerald-100 myanmar-text transition">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="quiz-exp-${qIdx}" class="hidden p-3 rounded-xl text-xs sm:text-sm myanmar-text"></div>
+                </div>
+            `).join('');
+        }
+
+        window.checkQuizAnswer = function(qIdx, oIdx, btnEl) {
+            const item = quizData[qIdx];
+            const expEl = document.getElementById(`quiz-exp-${qIdx}`);
+            const allBtns = document.querySelectorAll(`.quiz-opt-${qIdx}`);
+
+            allBtns.forEach((b, idx) => {
+                b.classList.remove('border-emerald-400', 'bg-emerald-500/20', 'border-rose-500', 'bg-rose-500/20');
+                if (idx === item.correct) {
+                    b.classList.add('border-emerald-400', 'bg-emerald-500/20', 'text-emerald-200');
+                }
+            });
+
+            if (oIdx === item.correct) {
+                expEl.className = "p-3 rounded-xl bg-emerald-950/80 border border-emerald-500/50 text-emerald-200 text-xs sm:text-sm myanmar-text";
+                expEl.innerHTML = `✅ <strong>မှန်ကန်ပါသည်!</strong> ${item.explanation}`;
+            } else {
+                btnEl.classList.add('border-rose-500', 'bg-rose-500/20', 'text-rose-200');
+                expEl.className = "p-3 rounded-xl bg-rose-950/80 border border-rose-500/50 text-rose-200 text-xs sm:text-sm myanmar-text";
+                expEl.innerHTML = `❌ <strong>ပြန်လည်စဉ်းစားကြည့်ပါဗျာ။</strong> ${item.explanation}`;
+            }
+            expEl.classList.remove('hidden');
+        };
+
+        window.addEventListener('load', () => {
+            initLimiting3D();
+            initTitration3D();
+            renderQuiz();
+        });
+    </script>
+</body>
+</html>
